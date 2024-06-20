@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "target": "ESNext",
+    "module": "ESNext",
+    "lib": [
+      "ESNext",
+      "DOM"
+    ],
+    "moduleResolution": "nodenext",
+    "esModuleInterop": true,
+    "outDir": "lib",
+    "sourceMap": true,
+    "experimentalDecorators": true
+  }
+}

@@ -1,0 +1,4 @@
+export class Dungeon {
+  update() {
+  }
+}

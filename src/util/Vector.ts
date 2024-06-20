@@ -87,10 +87,10 @@ export class Vector {
 
   // Transforms from coordinate system to another. Canvas <-> grid coordinates.
   transform(
-    oldOrigin: Vector, oldSize: Vector, newOrigin: Vector, newSize: Vector) {
+      oldOrigin: Vector, oldSize: Vector, newOrigin: Vector, newSize: Vector) {
     return this.subtract(oldOrigin)
-      .transformScale(oldSize, newSize)
-      .add(newOrigin);
+        .transformScale(oldSize, newSize)
+        .add(newOrigin);
   }
 
   transformScale(oldSize: Vector, newSize: Vector) {

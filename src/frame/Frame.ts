@@ -19,7 +19,7 @@ export abstract class Frame extends Ui {
         }
       });
       button.addListener('hoverEnd', () =>
-        textBox.container.visible = false);
+          textBox.container.visible = false);
     });
 
     return textBox;

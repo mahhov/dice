@@ -1,4 +1,10 @@
-import {Binding, BlurBinding, KeyBinding, MouseBinding, MultiBinding} from './Binding.js';
+import {
+  Binding,
+  BlurBinding,
+  KeyBinding,
+  MouseBinding,
+  MultiBinding,
+} from './Binding.js';
 import {MouseButton} from './Input.js';
 
 export const controls = {

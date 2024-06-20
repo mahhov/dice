@@ -22,5 +22,5 @@ export const clamp = (value: number, min: number, max: number) => Math.min(Math.
 export const unique = (arr: any[]) => arr.filter((v, i) => arr.indexOf(v) === i);
 
 export const enumEntries = <T>(t: Record<string, string | T>): [string, T][] => Object.entries(t)
-  .filter(([key, value]) => typeof value === 'number') as [string, T][];
+    .filter(([key, value]) => typeof value === 'number') as [string, T][];
 

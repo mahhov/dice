@@ -22,7 +22,10 @@ export class TextBox extends Ui {
       this.container.removeChild(this.texts.pop()!.container);
 
     while (this.texts.length < lines.length) {
-      let text = new TextUi('text', new Vector(), new Vector(), {fill: '#fff', fontSize: 14});
+      let text = new TextUi('text', new Vector(), new Vector(), {
+        fill: '#fff',
+        fontSize: 14,
+      });
       this.texts.push(text);
       this.container.addChild(text.container);
     }

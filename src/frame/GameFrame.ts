@@ -1,6 +1,6 @@
-import {controls} from '../input/Control.js';
 import {Dungeon} from '../game/Dungeon.js';
 import {DungeonStarter} from '../game/DungeonStarter.js';
+import {controls} from '../input/Control.js';
 import {Input} from '../input/Input.js';
 import {Frame} from './Frame.js';
 

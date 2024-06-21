@@ -7,7 +7,7 @@ export class TextUi extends Ui {
 
   constructor(string: string | number, position: Vector, anchor: Vector, style: Partial<PIXI.TextStyle>) {
     super();
-    this.text = new PIXI.Text(string, style);
+    this.text = new PIXI.Text({text: string, style});
     this.text.scale = new Vector(.001);
     this.text.anchor.set(...anchor.array);
     this.container.position = position;

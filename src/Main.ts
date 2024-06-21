@@ -1,7 +1,7 @@
 import * as PIXI from 'pixi.js';
+import {DungeonStarter} from './dungeon/DungeonStarter.js';
 import {Frame} from './frame/Frame.js';
 import {GameFrame} from './frame/GameFrame.js';
-import {DungeonStarter} from './game/DungeonStarter.js';
 import {Input} from './input/Input.js';
 import {Vector} from './util/Vector.js';
 
@@ -32,7 +32,6 @@ class Main {
       this.activeFrame.update(input);
       input.update();
     });
-
   }
 
   private activateFrame(frame: Frame) {

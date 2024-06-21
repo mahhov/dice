@@ -1,21 +1,21 @@
-import {Dungeon} from '../game/Dungeon.js';
-import {DungeonStarter} from '../game/DungeonStarter.js';
+import {DungeonStarter} from '../dungeon/DungeonStarter.js';
+import {Game} from '../game/Game.js';
 import {controls} from '../input/Control.js';
 import {Input} from '../input/Input.js';
 import {Frame} from './Frame.js';
 
 export class GameFrame extends Frame {
-  dungeon?: Dungeon;
+  game?: Game;
 
   init(input: Input, dungeonStarter: DungeonStarter) {
     this.container.removeChildren();
-    this.dungeon = new Dungeon(/*input, this.container, dungeonStarter*/);
+    this.game = new Game(input, this.container, dungeonStarter);
   }
 
   override update(input: Input) {
     if (controls.pause.get(input))
       this.emit('pause');
     else
-      this.dungeon!.update();
+      this.game!.update();
   }
 }

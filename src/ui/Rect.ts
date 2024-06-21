@@ -34,9 +34,10 @@ export class Rect extends Ui {
   }
 
   private refresh() {
-    this.graphics.clear();
-    this.graphics.lineStyle(.002, this.outlineColor);
-    this.graphics.beginFill(this.fillColor_);
-    this.graphics.drawRoundedRect(0, 0, ...this.size_.array, .003);
+    this.graphics
+        .clear()
+        .roundRect(0, 0, ...this.size_.array, .003)
+        .fill(this.fillColor_);
+    // .stroke(.002)
   }
 }

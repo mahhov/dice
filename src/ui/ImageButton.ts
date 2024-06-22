@@ -5,9 +5,11 @@ import {Button} from './Button.js';
 export class ImageButton extends Button {
   private texturePath_: string = '';
   private sprite?: PIXI.Sprite;
+  private margin: Vector;
 
-  constructor(position: Vector, size: Vector) {
+  constructor(position: Vector, size: Vector, margin = new Vector(.01)) {
     super('', position, size);
+    this.margin = margin;
   }
 
   set texturePath(texturePath: string) {
@@ -23,9 +25,8 @@ export class ImageButton extends Button {
         if (this.sprite)
           this.container.removeChild(this.sprite);
         this.sprite = new PIXI.Sprite(texture);
-        let margin = new Vector(.01);
-        this.sprite.position = this.position.add(margin);
-        [this.sprite.width, this.sprite.height] = this.size.subtract(margin.scale(2)).array;
+        this.sprite.position = this.position.add(this.margin);
+        [this.sprite.width, this.sprite.height] = this.size.subtract(this.margin.scale(2)).array;
         this.container.addChild(this.sprite);
       });
   }

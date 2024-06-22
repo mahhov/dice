@@ -37,7 +37,7 @@ export class Rect extends Ui {
     this.graphics
         .clear()
         .roundRect(0, 0, ...this.size_.array, .003)
-        .fill(this.fillColor_);
-    // .stroke(.002)
+        .fill(this.fillColor_)
+        .stroke({color: this.outlineColor, width: .004});
   }
 }

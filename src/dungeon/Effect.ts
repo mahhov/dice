@@ -7,18 +7,56 @@ export enum EffectType {
   POISON,
 }
 
-export enum EffectTrigger {
-  NONE,
+export enum EffectTriggerType {
   TURN_END,
+  DAMAGE_RECEIVED,
+  HEALTH_BECOMES,
+  HEALTH_IS,
 }
 
 export class Effect {
-  readonly type: EffectType;
-  readonly
-  readonly amount: number;
+  effectType: EffectType;
+  effectValue: number;
+  triggerType: EffectTriggerType;
+  triggerValue: number;
 
-  constructor(type: EffectType, amount: number) {
-    this.type = type;
-    this.amount = amount;
+  constructor(effectType: EffectType, effectValue: number, triggerType: EffectTriggerType = EffectTriggerType.TURN_END, triggerValue: number = 0) {
+    this.effectType = effectType;
+    this.effectValue = effectValue;
+    this.triggerType = triggerType;
+    this.triggerValue = triggerValue;
+  }
+}
+
+export class EffectList {
+  effects: Effect[];
+
+  constructor(effects: Effect[] = []) {
+    this.effects = effects;
+  }
+
+  add(effect: Effect) {
+    this.effects.push(effect);
+  }
+
+  merge(effectsList: EffectList) {
+    this.effects = this.effects.concat(effectsList.effects);
+    effectsList.effects = [];
+  }
+
+  filterType(effectType: EffectType) {
+    return new EffectList(this.effects.filter(effect => effect.effectType === effectType));
+  }
+
+  filterTrigger(triggerType: EffectTriggerType, triggerValue: number) {
+    return new EffectList(this.effects.filter(effect => effect.triggerType === triggerType && effect.triggerValue === triggerValue));
+  }
+
+  removeAllType(effectType: EffectType) {
+    this.effects = this.effects.filter(effect => effect.effectType === effectType);
+  }
+
+  sum() {
+    return this.effects.reduce((sum, effect) => sum + effect.effectValue, 0);
   }
 }

@@ -1,23 +1,37 @@
 import {Entity} from '../game/Entity.js';
 import {Rect} from '../ui/Rect.js';
-import {Geometry} from '../util/Geometry.js';
 import {Vector} from '../util/Vector.js';
+import {Hero} from './Hero.js';
+import {Team} from './Team.js';
 
 export class Dungeon extends Entity {
+  playerTeam: Team;
+  opponentTeam: Team;
+
   constructor() {
-    super(true, false, new Geometry(new Vector(.25), new Vector(.25)));
+    super(true, false);
 
-    // this.addSpriteAndAdjustSize('../resources/item.png', false);
+    this.playerTeam = new Team();
+    this.playerTeam.addHero(Hero.createPeasant());
+    this.playerTeam.addHero(Hero.createPeasant());
 
+    this.opponentTeam = new Team();
+    this.opponentTeam.addHero(Hero.createPeasant());
 
-    // this.container.scale.x = .5;
-    // console.log(this.container!.width);
+    let margin = new Vector(.01);
+    let rectPosition = margin.setY(.3);
+    let rectSize = rectPosition.flipY(1).subtract(margin.setX(0)).setX(.4);
+    this.container!.addChild(new Rect(rectPosition, rectSize, '#99c', '#0000').container);
+    this.container!.addChild(new Rect(rectPosition.flipX(1).subtract(rectSize.setY(0)), rectSize, '#c99', '#0000').container);
 
-    // let textUi = new TextUi('Dungeon', new Vector(0), new Vector(0), {fill: '#fff'});
-    // this.container!.addChild(textUi.container);
-
-    let rect = new Rect(new Vector(0), new Vector(.2), '#fff', '#f00');
-    this.container!.addChild(rect.container);
+    [this.playerTeam, this.opponentTeam].forEach((team, teamI) =>
+        team.heroes.forEach((hero, i) => {
+          let heroSize = rectSize.subtract(margin.scale(2)).setY(.1);
+          let heroPosition = rectPosition.add(margin).add(heroSize.add(margin).setX(0).scale(i));
+          if (teamI)
+            heroPosition = heroPosition.flipX(1).subtract(heroSize.setY(0));
+          this.container!.addChild(new Rect(heroPosition, heroSize, '#99c', '#0000').container);
+        }));
   }
 
   // override update(game: Game) {

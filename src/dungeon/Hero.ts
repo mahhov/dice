@@ -1,40 +1,49 @@
 import {Dice} from './Dice.js';
-import {EffectType} from './Effect.js';
+import {DiceSide, TargetType} from './DiceSide.js';
+import {Effect, EffectList, EffectType} from './Effect.js';
 
 export class Hero {
   readonly dice: Dice;
-  statusEffects: Partial<Record<EffectType, number[]>> = {};
-  pendingStatusEffects: Partial<Record<EffectType, number[]>> = {};
+  effects: EffectList = new EffectList();
+  pendingEffects: EffectList = new EffectList();
 
   constructor(dice: Dice, maxHealth: number) {
     this.dice = dice;
-    this.statusEffects[EffectType.MAX_HEALTH] = [maxHealth];
-    this.statusEffects[EffectType.HEALTH] = [maxHealth];
+    this.effects.add(new Effect(EffectType.MAX_HEALTH, maxHealth));
+    this.effects.add(new Effect(EffectType.HEALTH, maxHealth));
   }
 
-  applyStatusEffects() {
-
-
-
-    this.statusEffects = this.statusEffects
-        .concat(this.pendingStatusEffects)
-        .filter(effect => {
-          switch (effect.type) {
-            case EffectType.DAMAGE:
-              this.onTakeDamage(effect.amount);
-              damageReceived++;
-          }
-          return true;
-        });
-    this.pendingStatusEffects = [];
+  static createPeasant() {
+    let dice = new Dice([
+      new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
+      new DiceSide([], TargetType.NONE),
+      new DiceSide([], TargetType.NONE),
+    ]);
+    return new Hero(dice, 3);
   }
 
-  onTakeDamage(amount: number) {
-    this.health -= amount;
-    if (this.health <= 0)
-      this.onDeath();
-  }
+  onTurnEnd() {
+    this.effects.merge(this.pendingEffects);
 
-  onDeath() {
+    let maxHealth = this.effects.filterType(EffectType.MAX_HEALTH).sum();
+    let health = this.effects.filterType(EffectType.HEALTH).sum();
+    let shield = this.effects.filterType(EffectType.SHIELD).sum();
+    let heal = this.effects.filterType(EffectType.HEAL).sum();
+    let damage = this.effects.filterType(EffectType.DAMAGE).sum();
+    let poison = this.effects.filterType(EffectType.POISON).sum();
+
+    health = Math.min(health + heal, maxHealth);
+    damage = Math.max(damage - shield, 0);
+    health = Math.max(health - damage - poison, 0);
+
+    this.effects.removeAllType(EffectType.HEALTH);
+    this.effects.removeAllType(EffectType.SHIELD);
+    this.effects.removeAllType(EffectType.HEAL);
+    this.effects.removeAllType(EffectType.DAMAGE);
+
+    this.effects.add(new Effect(EffectType.HEALTH, health));
   }
 }

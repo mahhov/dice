@@ -2,53 +2,56 @@ import {Vector} from '../util/Vector.js';
 import {Ui} from './Ui.js';
 
 class Item {
-  readonly ui: Ui;
+  readonly ui?: Ui;
   readonly size: Vector;
-  readonly margin: Vector;
 
-  constructor(ui: Ui, size: Vector, margin: Vector) {
+  constructor(ui: Ui | undefined, size: Vector) {
     this.ui = ui;
     this.size = size;
-    this.margin = margin;
   }
 }
 
 export class FlowGrid extends Ui {
   private readonly margin: Vector;
-  private readonly outerMargin: Vector;
-  private items: Item[][] = [[]];
+  private items: Item[][] = [];
   size: Vector = new Vector();
 
-  constructor(margin: Vector, outerMargin = margin) {
+  constructor(margin: Vector = new Vector()) {
     super();
     this.margin = margin;
-    this.outerMargin = outerMargin;
+    this.addRow();
   }
 
-  addUi(ui: Ui, size: Vector, margin: Vector = this.margin) {
-    this.items[this.items.length - 1].push(new Item(ui, size, margin));
+  addUi(ui: Ui, size: Vector, marginLeft = this.margin.x) {
+    this.addWhitespace(new Vector(marginLeft, 0));
+    this.items[this.items.length - 1].push(new Item(ui, size));
     this.container.addChild(ui.container);
   }
 
-  nextRow() {
+  addRow(marginAbove = this.margin.y) {
     this.items.push([]);
+    this.addWhitespace(new Vector(0, marginAbove));
+    if (marginAbove)
+      this.items.push([]);
+  }
+
+  addWhitespace(size: Vector) {
+    if (!size.zero)
+      this.items[this.items.length - 1].push(new Item(undefined, size));
   }
 
   generate() {
-    let position = this.outerMargin;
-
+    let position = new Vector();
     this.items.forEach((row, y) => {
-      let rowHeight = 0;
       row.forEach((item, x) => {
-        item.ui.container.position = position;
+        if (item.ui)
+          item.ui.container.position = position;
         position = position.add(item.size.setY(0));
-        if (x !== row.length - 1)
-          position = position.add(item.margin.setY(0));
-        rowHeight = Math.max(item.size.y, rowHeight);
       });
+      let rowHeight = Math.max(...row.map(item => item.size.y));
       position = position.add(new Vector(0, rowHeight));
-      this.size = this.size.clamp(position.add(this.outerMargin), new Vector(Infinity));
-      position = position.setX(0).add(this.outerMargin.setY(0)).add(this.margin.setX(0));
+      this.size = this.size.clamp(position, new Vector(Infinity));
+      position = position.setX(0);
     });
   }
 }

@@ -1,6 +1,7 @@
-import {DungeonUi} from './ui/DungeonUi.js';
+import {enumEntries} from '../util/util.js';
 import {Hero} from './Hero.js';
 import {Team} from './Team.js';
+import {DungeonUi} from './ui/DungeonUi.js';
 
 export enum Stage {
   TURN_START,
@@ -25,6 +26,14 @@ export class Dungeon {
     let opponentTeam = new Team();
     opponentTeam.addHero(Hero.createPeasant());
     this.addTeam(opponentTeam);
+
+    this.dungeonUi.addListener('next-stage', () => this.nextStage());
+    this.updateUi();
+  }
+
+  static stageToTurnText(stage: Stage) {
+    let text = enumEntries(Stage)[stage][0].replaceAll('_', ' ').toLowerCase();
+    return text[0].toUpperCase() + text.slice(1);
   }
 
   addTeam(team: Team) {
@@ -54,9 +63,11 @@ export class Dungeon {
         this.teams.forEach(team => team.heroes.forEach(hero => hero.onTurnEnd()));
         break;
     }
+    this.updateUi();
   }
 
   updateUi() {
+    this.dungeonUi.setStageText(Dungeon.stageToTurnText(this.stage));
     this.teams.forEach(team => team.updateUi());
   }
 }

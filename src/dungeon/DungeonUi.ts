@@ -4,10 +4,19 @@ import {Rect} from '../ui/Rect.js';
 import {Ui} from '../ui/Ui.js';
 import {Vector} from '../util/Vector.js';
 
-let margin = new Vector(.01);
-let heroLargeRectSize = new Vector(.08);
-let heroSize = heroLargeRectSize.multiply(new Vector(13 / 3, 1)).add(margin.multiply(new Vector(8, 2)));
-let teamRectSize = heroSize.multiply(new Vector(1, 6)).add(margin.multiply(new Vector(2, 5)));
+const colors = {
+  blue: '#3ca5de',
+  cyan: '#3cdbde',
+  red: '#de3c5f',
+  lightRed: '#d18093',
+  orange: '#de873c',
+  none: '#0000',
+};
+
+const margin = new Vector(.01);
+const heroLargeRectSize = new Vector(.08);
+const heroSize = heroLargeRectSize.multiply(new Vector(13 / 3, 1)).add(margin.multiply(new Vector(8, 2)));
+const teamRectSize = heroSize.multiply(new Vector(1, 6)).add(margin.multiply(new Vector(2, 5)));
 
 export class DungeonUi extends Ui {
   private readonly teamUis: TeamUi[] = [];
@@ -28,7 +37,7 @@ export class TeamUi extends FlowGrid {
 
   constructor() {
     super();
-    this.addUi(new Rect(new Vector(), teamRectSize, '#3ca5de', '#0000'), new Vector());
+    this.addUi(new Rect(new Vector(), teamRectSize, colors.blue, colors.none), new Vector());
     this.generate();
   }
 
@@ -41,11 +50,15 @@ export class TeamUi extends FlowGrid {
 }
 
 export class HeroUi extends FlowGrid {
+  private readonly heartGrid = new FlowGrid();
+  private readonly diceSideImageButtons: ImageButton[] = [];
+  private readonly diceImageButton: ImageButton;
+
   constructor() {
     super(margin.setY(0));
 
     // outline
-    this.addUi(new Rect(new Vector(), heroSize, '#3cdbde', '#0000'), new Vector(), 0);
+    this.addUi(new Rect(new Vector(), heroSize, colors.cyan, colors.none), new Vector(), 0);
     this.addRow(margin.y);
 
     // portrait
@@ -54,39 +67,63 @@ export class HeroUi extends FlowGrid {
     this.addUi(portrait, new Vector());
 
     // portrait outline
-    this.addUi(new Rect(new Vector(), heroLargeRectSize, '#de3c5f', '#0000'), heroLargeRectSize, 0);
+    this.addUi(new Rect(new Vector(), heroLargeRectSize, colors.red, colors.none), heroLargeRectSize, 0);
 
     // hearts
-    let heartGrid = new FlowGrid(new Vector());
-    let heartSize = heroLargeRectSize.subtract(margin.scale(4)).scale(1 / 5);
-    for (let y = 0; y < 5; y++) {
-      for (let x = 0; x < 5; x++)
-        heartGrid.addUi(new Rect(new Vector(), heartSize, '#de3c5f', '#0000'), heartSize, x ? margin.x : 0);
-      heartGrid.addRow(margin.y);
-    }
-    heartGrid.generate();
-    this.addUi(heartGrid, heartGrid.size);
+    this.setHearts(0, 25);
+    this.addUi(this.heartGrid, this.heartGrid.size);
+    this.setHearts(0, 0);
 
 
     // dice sides
-    let diceGrid = new FlowGrid(new Vector());
-    let diceSize = heroLargeRectSize.scale(1 / 3);
-    diceGrid.addWhitespace(diceSize);
-    diceGrid.addUi(new Rect(new Vector(), diceSize, '#de873c', '#0000'), diceSize);
-    diceGrid.addRow();
-    diceGrid.addUi(new Rect(new Vector(), diceSize, '#de873c', '#0000'), diceSize);
-    diceGrid.addUi(new Rect(new Vector(), diceSize, '#de873c', '#0000'), diceSize);
-    diceGrid.addUi(new Rect(new Vector(), diceSize, '#de873c', '#0000'), diceSize);
-    diceGrid.addUi(new Rect(new Vector(), diceSize, '#de873c', '#0000'), diceSize);
-    diceGrid.addRow();
-    diceGrid.addWhitespace(diceSize);
-    diceGrid.addUi(new Rect(new Vector(), diceSize, '#de873c', '#0000'), diceSize);
-    diceGrid.generate();
-    this.addUi(diceGrid, diceGrid.size, margin.x * 4);
+    let diceSideGrid = new FlowGrid();
+    let diceSideSize = heroLargeRectSize.scale(1 / 3);
+    diceSideGrid.addWhitespace(diceSideSize);
+    this.addDiceSideUi(diceSideGrid, diceSideSize);
+    diceSideGrid.addRow();
+    this.addDiceSideUi(diceSideGrid, diceSideSize);
+    this.addDiceSideUi(diceSideGrid, diceSideSize);
+    this.addDiceSideUi(diceSideGrid, diceSideSize);
+    this.addDiceSideUi(diceSideGrid, diceSideSize);
+    diceSideGrid.addRow();
+    diceSideGrid.addWhitespace(diceSideSize);
+    this.addDiceSideUi(diceSideGrid, diceSideSize);
+    diceSideGrid.generate();
+    this.addUi(diceSideGrid, diceSideGrid.size, margin.x * 4);
 
     // dice
-    this.addUi(new Rect(new Vector(), heroLargeRectSize, '#de873c', '#0000'), heroLargeRectSize);
+    this.diceImageButton = new ImageButton(new Vector(), heroLargeRectSize, new Vector());
+    this.addUi(this.diceImageButton, new Vector());
+    this.addUi(new Rect(new Vector(), heroLargeRectSize, colors.orange, colors.none), heroLargeRectSize, 0);
 
     this.generate();
+  }
+
+  private addDiceSideUi(diceGrid: FlowGrid, size: Vector) {
+    let imageButton = new ImageButton(new Vector(), size, new Vector());
+    this.diceSideImageButtons.push(imageButton);
+    diceGrid.addUi(imageButton, new Vector(), 0);
+    diceGrid.addUi(new Rect(new Vector(), size, colors.orange, colors.none), size);
+  }
+
+  setHearts(value: number, max: number) {
+    this.heartGrid.reset();
+    let heartSize = heroLargeRectSize.subtract(margin.scale(4)).scale(1 / 5);
+    for (let i = 0; i < max; i++) {
+      let x = i % 5;
+      let filled = i < value;
+      this.heartGrid.addUi(new Rect(new Vector(), heartSize, filled ? colors.red : colors.lightRed, filled ? colors.red : colors.none), heartSize, x ? margin.x : 0);
+      if (x === 4)
+        this.heartGrid.addRow(margin.y);
+    }
+    this.heartGrid.generate();
+  }
+
+  setDiceSides(texturePaths: string[]) {
+    this.diceSideImageButtons.forEach((diceImageButton, i) => diceImageButton.texturePath = texturePaths[i]);
+  }
+
+  setDice(texturePath: string) {
+    this.diceImageButton.texturePath = texturePath);
   }
 }

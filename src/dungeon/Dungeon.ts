@@ -18,5 +18,16 @@ export class Dungeon {
     this.teams.push(opponentTeam);
 
     this.teams.forEach(team => this.dungeonUi.addTeamUi(team.teamUi));
+
+    this.teams[0].heroes[0].heroUi.setHearts(3, 11);
+    this.teams[0].heroes[0].heroUi.setDiceSides([
+      '../resources/sword.png',
+      '../resources/sword.png',
+      '../resources/sword.png',
+      '../resources/sword.png',
+      '../resources/sword.png',
+      '../resources/sword.png',
+    ]);
+    this.teams[0].heroes[0].heroUi.setDice('../resources/sword.png');
   }
 }

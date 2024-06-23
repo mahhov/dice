@@ -19,7 +19,7 @@ export class FlowGrid extends Ui {
   constructor(margin: Vector = new Vector()) {
     super();
     this.margin = margin;
-    this.addRow();
+    this.reset();
   }
 
   addUi(ui: Ui, size: Vector, marginLeft = this.margin.x) {
@@ -38,6 +38,12 @@ export class FlowGrid extends Ui {
   addWhitespace(size: Vector) {
     if (!size.zero)
       this.items[this.items.length - 1].push(new Item(undefined, size));
+  }
+
+  reset() {
+    this.items = [];
+    this.container.removeChildren();
+    this.addRow();
   }
 
   generate() {

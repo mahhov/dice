@@ -1,31 +1,27 @@
-import * as PIXI from 'pixi.js';
 import {FlowGrid} from '../ui/FlowGrid.js';
 import {ImageButton} from '../ui/ImageButton.js';
 import {Rect} from '../ui/Rect.js';
+import {Ui} from '../ui/Ui.js';
 import {Vector} from '../util/Vector.js';
-import {Dungeon} from './Dungeon.js';
 
 let margin = new Vector(.01);
 let heroLargeRectSize = new Vector(.08);
 let heroSize = heroLargeRectSize.multiply(new Vector(13 / 3, 1)).add(margin.multiply(new Vector(8, 2)));
 let teamRectSize = heroSize.multiply(new Vector(1, 6)).add(margin.multiply(new Vector(2, 5)));
 
-export const createDungeonUi = (dungeon: Dungeon) => {
-  let container = new PIXI.Container();
+export class DungeonUi extends Ui {
+  private readonly teamUis: TeamUi[] = [];
 
-  [dungeon.playerTeam, dungeon.opponentTeam].forEach((team, i) => {
+  addTeamUi(teamUi: TeamUi) {
     let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
-    if (i)
+    if (this.teamUis.length)
       position = position.flipX(1).subtract(teamRectSize.setY(0));
 
-    let teamUi = new TeamUi();
-    team.heroes.forEach(() => teamUi.addHeroUi(new HeroUi()));
+    this.teamUis.push(teamUi);
     teamUi.container.position = position;
-    container.addChild(teamUi.container);
-  });
-
-  return container;
-};
+    this.container.addChild(teamUi.container);
+  }
+}
 
 export class TeamUi extends FlowGrid {
   private readonly heroUis: HeroUi[] = [];

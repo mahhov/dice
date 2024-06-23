@@ -1,22 +1,22 @@
-import {Entity} from '../game/Entity.js';
-import {createDungeonUi} from './DungeonUi.js';
+import {DungeonUi} from './DungeonUi.js';
 import {Hero} from './Hero.js';
 import {Team} from './Team.js';
 
-export class Dungeon extends Entity {
-  playerTeam: Team;
-  opponentTeam: Team;
+export class Dungeon {
+  private readonly teams: Team[] = [];
+
+  readonly dungeonUi = new DungeonUi();
 
   constructor() {
-    super(true, false);
+    let playerTeam = new Team();
+    playerTeam.addHero(Hero.createPeasant());
+    playerTeam.addHero(Hero.createPeasant());
+    this.teams.push(playerTeam);
 
-    this.playerTeam = new Team();
-    this.playerTeam.addHero(Hero.createPeasant());
-    this.playerTeam.addHero(Hero.createPeasant());
+    let opponentTeam = new Team();
+    opponentTeam.addHero(Hero.createPeasant());
+    this.teams.push(opponentTeam);
 
-    this.opponentTeam = new Team();
-    this.opponentTeam.addHero(Hero.createPeasant());
-
-    this.container!.addChild(createDungeonUi(this));
+    this.teams.forEach(team => this.dungeonUi.addTeamUi(team.teamUi));
   }
 }

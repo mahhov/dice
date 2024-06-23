@@ -1,11 +1,14 @@
 import {Dice} from './Dice.js';
 import {DiceSide, TargetType} from './DiceSide.js';
+import {HeroUi} from './DungeonUi.js';
 import {Effect, EffectList, EffectType} from './Effect.js';
 
 export class Hero {
   readonly dice: Dice;
   effects: EffectList = new EffectList();
   pendingEffects: EffectList = new EffectList();
+
+  readonly heroUi: HeroUi = new HeroUi();
 
   constructor(dice: Dice, maxHealth: number) {
     this.dice = dice;

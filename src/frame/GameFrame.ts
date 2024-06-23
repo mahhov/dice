@@ -1,6 +1,5 @@
 import {DungeonStarter} from '../dungeon/DungeonStarter.js';
 import {Game} from '../game/Game.js';
-import {controls} from '../input/Control.js';
 import {Input} from '../input/Input.js';
 import {Frame} from './Frame.js';
 
@@ -13,9 +12,9 @@ export class GameFrame extends Frame {
   }
 
   override update(input: Input) {
-    if (controls.pause.get(input))
-      this.emit('pause');
-    else
-      this.game!.update();
+    // if (controls.pause.get(input))
+    //   this.emit('pause');
+    // else
+    //   this.game!.update();
   }
 }

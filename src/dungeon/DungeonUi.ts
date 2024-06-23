@@ -50,6 +50,7 @@ export class TeamUi extends FlowGrid {
 }
 
 export class HeroUi extends FlowGrid {
+  private readonly portraitImageButton: ImageButton;
   private readonly heartGrid = new FlowGrid();
   private readonly diceSideImageButtons: ImageButton[] = [];
   private readonly diceImageButton: ImageButton;
@@ -62,9 +63,8 @@ export class HeroUi extends FlowGrid {
     this.addRow(margin.y);
 
     // portrait
-    let portrait = new ImageButton(new Vector(), heroLargeRectSize, new Vector());
-    portrait.texturePath = '../resources/peasantHero.png';
-    this.addUi(portrait, new Vector());
+    this.portraitImageButton = new ImageButton(new Vector(), heroLargeRectSize, new Vector());
+    this.addUi(this.portraitImageButton, new Vector());
 
     // portrait outline
     this.addUi(new Rect(new Vector(), heroLargeRectSize, colors.red, colors.none), heroLargeRectSize, 0);
@@ -106,6 +106,10 @@ export class HeroUi extends FlowGrid {
     diceGrid.addUi(new Rect(new Vector(), size, colors.orange, colors.none), size);
   }
 
+  setPortrait(texturePath: string) {
+    this.portraitImageButton.texturePath = texturePath;
+  }
+
   setHearts(value: number, max: number) {
     this.heartGrid.reset();
     let heartSize = heroLargeRectSize.subtract(margin.scale(4)).scale(1 / 5);
@@ -124,6 +128,6 @@ export class HeroUi extends FlowGrid {
   }
 
   setDice(texturePath: string) {
-    this.diceImageButton.texturePath = texturePath);
+    this.diceImageButton.texturePath = texturePath;
   }
 }

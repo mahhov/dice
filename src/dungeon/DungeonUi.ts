@@ -14,24 +14,37 @@ let teamRectSize = heroSize.multiply(new Vector(1, 6)).add(margin.multiply(new V
 
 export const createDungeonUi = (dungeon: Dungeon) => {
   let container = new PIXI.Container();
-  [dungeon.playerTeam, dungeon.opponentTeam].forEach((team, i) =>
-      container!.addChild(createTeamUi(team, i)));
+
+  [dungeon.playerTeam, dungeon.opponentTeam].forEach((team, i) => {
+    let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
+    if (i)
+      position = position.flipX(1).subtract(teamRectSize.setY(0));
+
+    let teamGrid = createTeamUi(team);
+    teamGrid.container.position = position;
+    container.addChild(teamGrid.container);
+  });
+
   return container;
 };
 
-export const createTeamUi = (team: Team, teamI: number) => {
-  let container = new PIXI.Container();
-  let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
-  if (teamI)
-    position = position.flipX(1).subtract(teamRectSize.setY(0));
-  container.addChild(new Rect(position, teamRectSize, '#3ca5de', '#0000').container);
-  team.heroes.forEach((hero, heroI) => container.addChild(createHeroUi(position, hero, heroI)));
-  return container;
+export const createTeamUi = (team: Team) => {
+  let grid = new FlowGrid(new Vector());
+
+  grid.addUi(new Rect(new Vector(), teamRectSize, '#3ca5de', '#0000'), new Vector());
+  team.heroes
+      .forEach(hero => {
+        let heroGrid = createHeroUi(hero);
+        grid.addRow(margin.y);
+        grid.addUi(heroGrid, heroGrid.size, margin.x);
+      });
+
+  grid.generate();
+  return grid;
 };
 
-export const createHeroUi = (teamRectPosition: Vector, hero: Hero, heroI: number) => {
+export const createHeroUi = (hero: Hero) => {
   let grid = new FlowGrid(margin.setY(0));
-  grid.container.position = teamRectPosition.add(margin).add(margin.add(heroSize).setX(0).scale(heroI));
 
   // outline
   grid.addUi(new Rect(new Vector(), heroSize, '#3cdbde', '#0000'), new Vector(), 0);
@@ -77,5 +90,5 @@ export const createHeroUi = (teamRectPosition: Vector, hero: Hero, heroI: number
   grid.addUi(new Rect(new Vector(), heroLargeRectSize, '#de873c', '#0000'), heroLargeRectSize);
 
   grid.generate();
-  return grid.container;
+  return grid;
 };

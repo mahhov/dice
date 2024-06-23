@@ -6,10 +6,12 @@ export enum TargetType {
 }
 
 export class Target {
+  targetType: TargetType;
   team: number;
   hero: number;
 
-  constructor(team: number, hero: number) {
+  constructor(targetType: TargetType, team: number, hero: number) {
+    this.targetType = targetType;
     this.team = team;
     this.hero = hero;
   }

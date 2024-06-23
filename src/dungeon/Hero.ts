@@ -1,4 +1,5 @@
 import {randInt} from '../util/util.js';
+import {Vector} from '../util/Vector.js';
 import {DiceSide} from './DiceSide.js';
 import {Effect, EffectList, EffectType} from './Effect.js';
 import {Target, TargetType} from './Target.js';
@@ -11,7 +12,7 @@ export class Hero {
   effects: EffectList = new EffectList();
   pendingEffects: EffectList = new EffectList();
   rolled: number = 0;
-  target: Target = new Target(0, 0);
+  target: Target = new Target(TargetType.NONE, 0, 0);
   readonly heroUi: HeroUi = new HeroUi();
 
   constructor(dice: DiceSide[], maxHealth: number) {
@@ -58,18 +59,23 @@ export class Hero {
   }
 
   targetRandom(teams: Team[], selfTeam: number) {
-    switch (this.dice[this.rolled].targetType) {
+    let targetType = this.dice[this.rolled].targetType;
+    switch (targetType) {
       case TargetType.NONE:
       case TargetType.SELF:
-        this.target = new Target(0, 0);
+        this.target = new Target(targetType, 0, 0);
         break;
       case TargetType.SAME_TEAM:
-        this.target = new Target(selfTeam, randInt(teams[selfTeam].heroes.length));
+        this.target = new Target(targetType, selfTeam, randInt(teams[selfTeam].heroes.length));
         break;
       case TargetType.OTHER_TEAM:
-        this.target = new Target(1 - selfTeam, randInt(teams[1 - selfTeam].heroes.length));
+        this.target = new Target(targetType, 1 - selfTeam, randInt(teams[1 - selfTeam].heroes.length));
         break;
     }
+  }
+
+  addDiceEffects() {
+    // todo
   }
 
   onTurnEnd() {
@@ -92,6 +98,8 @@ export class Hero {
     this.effects.removeAllType(EffectType.DAMAGE);
 
     this.effects.add(new Effect(EffectType.HEALTH, health));
+
+    this.target = new Target(TargetType.NONE, 0, 0);
   }
 
   private getEffectTypeSum(effectType: EffectType) {
@@ -102,5 +110,10 @@ export class Hero {
     this.heroUi.setHearts(this.getEffectTypeSum(EffectType.HEALTH), this.getEffectTypeSum(EffectType.MAX_HEALTH));
     this.heroUi.setDiceSides(this.dice.map(Hero.mapDiceSideToTexturePath));
     this.heroUi.setDice(Hero.mapDiceSideToTexturePath(this.dice[this.rolled]));
+    if (this.target.targetType === TargetType.OTHER_TEAM)
+        // todo
+      this.heroUi.setTargetLine(new Vector(), new Vector(1));
+    else
+      this.heroUi.clearTargetLine();
   }
 }

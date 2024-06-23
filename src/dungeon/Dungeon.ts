@@ -60,6 +60,7 @@ export class Dungeon {
         this.teams[0].heroes.forEach(hero => hero.targetRandom(this.teams, 0));
         break;
       case Stage.APPLYING_TURN_END:
+        this.teams.forEach(team => team.heroes.forEach(hero => hero.addDiceEffects()));
         this.teams.forEach(team => team.heroes.forEach(hero => hero.onTurnEnd()));
         break;
     }

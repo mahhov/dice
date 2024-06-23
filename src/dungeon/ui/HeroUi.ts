@@ -1,5 +1,6 @@
 import {FlowGrid} from '../../ui/FlowGrid.js';
 import {ImageButton} from '../../ui/ImageButton.js';
+import {Line} from '../../ui/Line.js';
 import {Rect} from '../../ui/Rect.js';
 import {Vector} from '../../util/Vector.js';
 import {colors, heroLargeRectSize, heroSize, margin} from './constants.js';
@@ -9,6 +10,7 @@ export class HeroUi extends FlowGrid {
   private readonly heartGrid = new FlowGrid();
   private readonly diceSideImageButtons: ImageButton[] = [];
   private readonly diceImageButton: ImageButton;
+  private readonly targetLine: Line;
 
   constructor() {
     super(margin.setY(0));
@@ -51,6 +53,10 @@ export class HeroUi extends FlowGrid {
     this.addUi(this.diceImageButton, new Vector());
     this.addUi(new Rect(new Vector(), heroLargeRectSize, colors.orange, colors.none), heroLargeRectSize, 0);
 
+    // target line
+    this.targetLine = new Line(new Vector(), new Vector(), '#fbb');
+    this.container.addChild(this.targetLine.container);
+
     this.generate();
   }
 
@@ -84,5 +90,15 @@ export class HeroUi extends FlowGrid {
 
   setDice(texturePath: string) {
     this.diceImageButton.texturePath = texturePath;
+  }
+
+  clearTargetLine() {
+    this.targetLine.container.visible = false;
+  }
+
+  setTargetLine(start: Vector, end: Vector) {
+    this.targetLine.start = start;
+    this.targetLine.end = end;
+    this.targetLine.container.visible = true;
   }
 }

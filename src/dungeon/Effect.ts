@@ -53,7 +53,7 @@ export class EffectList {
   }
 
   removeAllType(effectType: EffectType) {
-    this.effects = this.effects.filter(effect => effect.effectType === effectType);
+    this.effects = this.effects.filter(effect => effect.effectType !== effectType);
   }
 
   sum() {

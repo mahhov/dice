@@ -1,53 +1,8 @@
-import {FlowGrid} from '../ui/FlowGrid.js';
-import {ImageButton} from '../ui/ImageButton.js';
-import {Rect} from '../ui/Rect.js';
-import {Ui} from '../ui/Ui.js';
-import {Vector} from '../util/Vector.js';
-
-const colors = {
-  blue: '#3ca5de',
-  cyan: '#3cdbde',
-  red: '#de3c5f',
-  lightRed: '#d18093',
-  orange: '#de873c',
-  none: '#0000',
-};
-
-const margin = new Vector(.01);
-const heroLargeRectSize = new Vector(.08);
-const heroSize = heroLargeRectSize.multiply(new Vector(13 / 3, 1)).add(margin.multiply(new Vector(8, 2)));
-const teamRectSize = heroSize.multiply(new Vector(1, 6)).add(margin.multiply(new Vector(2, 5)));
-
-export class DungeonUi extends Ui {
-  private readonly teamUis: TeamUi[] = [];
-
-  addTeamUi(teamUi: TeamUi) {
-    let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
-    if (this.teamUis.length)
-      position = position.flipX(1).subtract(teamRectSize.setY(0));
-
-    this.teamUis.push(teamUi);
-    teamUi.container.position = position;
-    this.container.addChild(teamUi.container);
-  }
-}
-
-export class TeamUi extends FlowGrid {
-  private readonly heroUis: HeroUi[] = [];
-
-  constructor() {
-    super();
-    this.addUi(new Rect(new Vector(), teamRectSize, colors.blue, colors.none), new Vector());
-    this.generate();
-  }
-
-  addHeroUi(heroUi: HeroUi) {
-    this.heroUis.push(heroUi);
-    this.addRow(margin.y);
-    this.addUi(heroUi, heroUi.size, margin.x);
-    this.generate();
-  }
-}
+import {FlowGrid} from '../../ui/FlowGrid.js';
+import {ImageButton} from '../../ui/ImageButton.js';
+import {Rect} from '../../ui/Rect.js';
+import {Vector} from '../../util/Vector.js';
+import {colors, heroLargeRectSize, heroSize, margin} from './constants.js';
 
 export class HeroUi extends FlowGrid {
   private readonly portraitImageButton: ImageButton;

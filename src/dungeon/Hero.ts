@@ -1,33 +1,36 @@
-import {Dice} from './Dice.js';
-import {DiceSide, TargetType} from './DiceSide.js';
-import {HeroUi} from './DungeonUi.js';
+import {randInt} from '../util/util.js';
+import {DiceSide} from './DiceSide.js';
 import {Effect, EffectList, EffectType} from './Effect.js';
+import {Target, TargetType} from './Target.js';
+import {Team} from './Team.js';
+import {HeroUi} from './ui/HeroUi.js';
+
 
 export class Hero {
-  readonly dice: Dice;
+  readonly dice: DiceSide[];
   effects: EffectList = new EffectList();
   pendingEffects: EffectList = new EffectList();
-
+  rolled: number = 0;
+  target: Target = new Target(0, 0);
   readonly heroUi: HeroUi = new HeroUi();
 
-  constructor(dice: Dice, maxHealth: number) {
+  constructor(dice: DiceSide[], maxHealth: number) {
     this.dice = dice;
     this.effects.add(new Effect(EffectType.MAX_HEALTH, maxHealth));
     this.effects.add(new Effect(EffectType.HEALTH, maxHealth));
   }
 
   static createPeasant() {
-    let dice = new Dice([
+    let diceSides = [
       new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
       new DiceSide([], TargetType.NONE),
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
-    ]);
-    let hero = new Hero(dice, 3);
+    ];
+    let hero = new Hero(diceSides, 3);
     hero.heroUi.setPortrait('../resources/peasantHero.png');
-    hero.updateUi();
     return hero;
   }
 
@@ -47,6 +50,25 @@ export class Hero {
         return '../resources/dice/heal.png';
       case EffectType.POISON:
         return '../resources/dice/poison.png';
+    }
+  }
+
+  roll() {
+    this.rolled = randInt(6);
+  }
+
+  targetRandom(teams: Team[], selfTeam: number) {
+    switch (this.dice[this.rolled].targetType) {
+      case TargetType.NONE:
+      case TargetType.SELF:
+        this.target = new Target(0, 0);
+        break;
+      case TargetType.SAME_TEAM:
+        this.target = new Target(selfTeam, randInt(teams[selfTeam].heroes.length));
+        break;
+      case TargetType.OTHER_TEAM:
+        this.target = new Target(1 - selfTeam, randInt(teams[1 - selfTeam].heroes.length));
+        break;
     }
   }
 
@@ -78,7 +100,7 @@ export class Hero {
 
   updateUi() {
     this.heroUi.setHearts(this.getEffectTypeSum(EffectType.HEALTH), this.getEffectTypeSum(EffectType.MAX_HEALTH));
-    this.heroUi.setDiceSides(this.dice.sides.map(Hero.mapDiceSideToTexturePath));
-    this.heroUi.setDice(Hero.mapDiceSideToTexturePath(this.dice.sides[0]));
+    this.heroUi.setDiceSides(this.dice.map(Hero.mapDiceSideToTexturePath));
+    this.heroUi.setDice(Hero.mapDiceSideToTexturePath(this.dice[this.rolled]));
   }
 }

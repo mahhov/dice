@@ -1,11 +1,5 @@
 import {Effect} from './Effect.js';
-
-export enum TargetType {
-  NONE,
-  SELF,
-  SAME_TEAM,
-  OTHER_TEAM,
-}
+import {TargetType} from './Target.js';
 
 export class DiceSide {
   readonly effects: Effect[];

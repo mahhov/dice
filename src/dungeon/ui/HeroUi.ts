@@ -1,24 +1,29 @@
 import {FlowGrid} from '../../ui/FlowGrid.js';
 import {ImageButton} from '../../ui/ImageButton.js';
+import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect} from '../../ui/Rect.js';
+import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Vector} from '../../util/Vector.js';
 import {Color, heroLargeRectSize, heroSize, margin} from './constants.js';
 
 export class HeroUi extends FlowGrid {
-  private readonly portraitImageButton: ImageButton;
+  private readonly outlineButton: SelectableButton2;
+  private readonly portraitImageButton: ImageUi2;
   private readonly heartGrid = new FlowGrid();
   private readonly diceSideImageButtons: ImageButton[] = [];
-  private readonly diceImageButton: ImageButton;
+  private readonly diceImageButton: ImageUi2;
 
   constructor() {
     super(margin.setY(0));
 
     // outline
-    this.addUi(new Rect(new Vector(), heroSize, Color.CYAN, Color.NONE), new Vector(), 0);
+    this.outlineButton = new SelectableButton2('', heroSize, Color.CYAN);
+    this.outlineButton.addListener('click', () => this.emit('click'));
+    this.addUi(this.outlineButton, new Vector(), 0);
     this.addRow(margin.y);
 
     // portrait
-    this.portraitImageButton = new ImageButton(new Vector(), heroLargeRectSize, new Vector());
+    this.portraitImageButton = new ImageUi2(heroLargeRectSize);
     this.addUi(this.portraitImageButton, new Vector());
 
     // portrait outline
@@ -47,7 +52,7 @@ export class HeroUi extends FlowGrid {
     this.addUi(diceSideGrid, diceSideGrid.size, margin.x * 4);
 
     // dice
-    this.diceImageButton = new ImageButton(new Vector(), heroLargeRectSize, new Vector());
+    this.diceImageButton = new ImageUi2(heroLargeRectSize);
     this.addUi(this.diceImageButton, new Vector());
     this.addUi(new Rect(new Vector(), heroLargeRectSize, Color.ORANGE, Color.NONE), heroLargeRectSize, 0);
 
@@ -55,6 +60,14 @@ export class HeroUi extends FlowGrid {
     this.addWhitespace(margin.setY(0));
 
     this.generate();
+  }
+
+  set selectable(selectable: boolean) {
+    this.outlineButton.enabled = selectable;
+  }
+
+  set selected(selected: boolean) {
+    this.outlineButton.selected = selected;
   }
 
   private addDiceSideUi(diceGrid: FlowGrid, size: Vector) {

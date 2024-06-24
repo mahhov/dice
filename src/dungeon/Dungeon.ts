@@ -1,6 +1,6 @@
 import {enumEntries} from '../util/util.js';
 import {Hero} from './Hero.js';
-import {TargetType} from './Target.js';
+import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
 import {DungeonUi} from './ui/DungeonUi.js';
 
@@ -16,6 +16,7 @@ export enum Stage {
 export class Dungeon {
   private readonly teams: Team[] = [];
   private stage: Stage = Stage.TURN_START;
+  private selectedHero: Target = new Target(TargetType.NONE, 0, 0);
   readonly dungeonUi = new DungeonUi();
 
   constructor() {
@@ -29,7 +30,26 @@ export class Dungeon {
     this.addTeam(opponentTeam);
 
     this.dungeonUi.addListener('next-stage', () => this.nextStage());
+    this.dungeonUi.addListener('click-hero', (teamI: number, heroI: number) => {
+      if (this.selectedHero.targetType === TargetType.NONE && !teamI)
+        this.selectedHero = new Target(TargetType.SAME_TEAM, 0, heroI);
+      else if (this.selectedHero.targetType === TargetType.SAME_TEAM) {
+        let selectedHero = this.teams[0].heroes[this.selectedHero.hero];
+        let targetType = teamI ? TargetType.OTHER_TEAM : TargetType.SAME_TEAM;
+        if (targetType === selectedHero.dice[selectedHero.rolled].targetType)
+          selectedHero.target = new Target(targetType, teamI, heroI);
+        this.selectedHero = new Target(TargetType.NONE, 0, 0);
+        this.checkDonePlayerTargeting();
+      }
+      this.updateUi();
+    });
+    this.heroesSelectable = false;
     this.updateUi();
+  }
+
+  set heroesSelectable(selectable: boolean) {
+    this.dungeonUi.enableNextStageButton(!selectable);
+    this.teams.forEach(team => team.heroes.forEach(hero => hero.heroUi.selectable = selectable));
   }
 
   static stageToTurnText(stage: Stage) {
@@ -43,7 +63,7 @@ export class Dungeon {
   }
 
   nextStage() {
-    this.dungeonUi.enableNextStageButton(true);
+    this.heroesSelectable = false;
     this.stage = (this.stage + 1) % (Stage.APPLYING_TURN_END + 1);
     switch (this.stage) {
       case Stage.TURN_START:
@@ -59,15 +79,14 @@ export class Dungeon {
         break;
       case Stage.PLAYER_TARGETING:
         this.dungeonUi.enableNextStageButton(false);
+        this.heroesSelectable = true;
+        this.checkDonePlayerTargeting();
         break;
       case Stage.APPLYING_TURN_END:
         this.teams.forEach(team => team.heroes.forEach(hero => {
           let effects = hero.dice[hero.rolled].effects;
           switch (hero.target.targetType) {
             case TargetType.NONE:
-              // todo
-              break;
-            case TargetType.SELF:
               // todo
               break;
             case TargetType.SAME_TEAM:
@@ -83,6 +102,11 @@ export class Dungeon {
     this.updateUi();
   }
 
+  checkDonePlayerTargeting() {
+    if (this.teams[0].heroes.every(hero => hero.target.targetType === hero.dice[hero.rolled].targetType))
+      this.nextStage();
+  }
+
   updateUi() {
     this.dungeonUi.setStageText(Dungeon.stageToTurnText(this.stage));
     this.teams.forEach(team => team.updateUi());
@@ -91,6 +115,8 @@ export class Dungeon {
     this.teams.forEach((team, teamI) => team.heroes.forEach((hero, heroI) => {
       if (hero.target.targetType === TargetType.OTHER_TEAM)
         this.dungeonUi.addTargetLine(teamI, heroI, hero.target.team, hero.target.hero);
+
+      hero.heroUi.selected = this.selectedHero.targetType !== TargetType.NONE && teamI === this.selectedHero.team && heroI === this.selectedHero.hero;
     }));
   }
 }

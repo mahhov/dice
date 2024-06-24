@@ -1,6 +1,5 @@
 export enum TargetType {
   NONE,
-  SELF,
   SAME_TEAM,
   OTHER_TEAM,
 }

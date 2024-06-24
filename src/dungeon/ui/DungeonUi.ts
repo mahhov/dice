@@ -22,6 +22,9 @@ export class DungeonUi extends Ui {
   }
 
   addTeamUi(teamUi: TeamUi) {
+    let index = this.teamUis.length;
+    teamUi.addListener('click-hero', (heroI: number) => this.emit('click-hero', index, heroI));
+
     let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
     if (this.teamUis.length)
       position = position.flipX(1).subtract(teamRectSize.setY(0));

@@ -62,7 +62,6 @@ export class Hero {
     let targetType = this.dice[this.rolled].targetType;
     switch (targetType) {
       case TargetType.NONE:
-      case TargetType.SELF:
         this.target = new Target(targetType, 0, 0);
         break;
       case TargetType.SAME_TEAM:

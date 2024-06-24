@@ -35,8 +35,8 @@ export class EffectList {
     this.effects = effects;
   }
 
-  add(effect: Effect) {
-    this.effects.push(effect);
+  add(effects: Effect[]) {
+    this.effects = this.effects.concat(effects);
   }
 
   merge(effectsList: EffectList) {

@@ -10,3 +10,15 @@ export class DiceSide {
     this.targetType = targetType;
   }
 }
+
+// todo
+//  +2 to all attack
+//  +1 poison to all attack
+//  x3 all attack; x2 all team attacks
+//  +3 health
+//  uniques:
+//  damage bypasses shields; damage hurts yourself
+//  damage vampires; can't heal otherwise
+//  x2 health; can't cause damage
+//  x4 2 all effects, only 1 ability item
+//  all attacks cleave; 1 self damage per turn

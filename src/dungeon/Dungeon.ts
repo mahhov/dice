@@ -43,6 +43,7 @@ export class Dungeon {
   }
 
   nextStage() {
+    this.dungeonUi.enableNextStageButton(true);
     this.stage = (this.stage + 1) % (Stage.APPLYING_TURN_END + 1);
     switch (this.stage) {
       case Stage.TURN_START:
@@ -57,12 +58,26 @@ export class Dungeon {
         this.teams[0].heroes.forEach(hero => hero.roll());
         break;
       case Stage.PLAYER_TARGETING:
-        // todo
-        this.teams[0].heroes.forEach(hero => hero.targetRandom(this.teams, 0));
+        this.dungeonUi.enableNextStageButton(false);
         break;
       case Stage.APPLYING_TURN_END:
-        this.teams.forEach(team => team.heroes.forEach(hero => hero.addDiceEffects()));
+        this.teams.forEach(team => team.heroes.forEach(hero => {
+          let effects = hero.dice[hero.rolled].effects;
+          switch (hero.target.targetType) {
+            case TargetType.NONE:
+              // todo
+              break;
+            case TargetType.SELF:
+              // todo
+              break;
+            case TargetType.SAME_TEAM:
+            case TargetType.OTHER_TEAM:
+              this.teams[hero.target.team].heroes[hero.target.hero].addDiceEffects(effects);
+              break;
+          }
+        }));
         this.teams.forEach(team => team.heroes.forEach(hero => hero.onTurnEnd()));
+        // todo death
         break;
     }
     this.updateUi();

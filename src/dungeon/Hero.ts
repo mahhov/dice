@@ -5,19 +5,20 @@ import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
 import {HeroUi} from './ui/HeroUi.js';
 
-
 export class Hero {
   readonly dice: DiceSide[];
-  effects: EffectList = new EffectList();
-  pendingEffects: EffectList = new EffectList();
+  private effects: EffectList = new EffectList();
+  private pendingEffects: EffectList = new EffectList();
   rolled: number = 0;
   target: Target = new Target(TargetType.NONE, 0, 0);
   readonly heroUi: HeroUi = new HeroUi();
 
   constructor(dice: DiceSide[], maxHealth: number) {
     this.dice = dice;
-    this.effects.add(new Effect(EffectType.MAX_HEALTH, maxHealth));
-    this.effects.add(new Effect(EffectType.HEALTH, maxHealth));
+    this.effects.add([
+      new Effect(EffectType.MAX_HEALTH, maxHealth),
+      new Effect(EffectType.HEALTH, maxHealth),
+    ]);
   }
 
   static createPeasant() {
@@ -73,8 +74,8 @@ export class Hero {
     }
   }
 
-  addDiceEffects() {
-    // todo
+  addDiceEffects(effects: Effect[]) {
+    this.pendingEffects.add(effects);
   }
 
   onTurnEnd() {
@@ -96,7 +97,7 @@ export class Hero {
     this.effects.removeAllType(EffectType.HEAL);
     this.effects.removeAllType(EffectType.DAMAGE);
 
-    this.effects.add(new Effect(EffectType.HEALTH, health));
+    this.effects.add([new Effect(EffectType.HEALTH, health)]);
 
     this.target = new Target(TargetType.NONE, 0, 0);
   }

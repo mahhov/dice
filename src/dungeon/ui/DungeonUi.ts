@@ -35,6 +35,10 @@ export class DungeonUi extends Ui {
     this.stageText.string = text;
   }
 
+  enableNextStageButton(enable: boolean) {
+    this.nextStageButton.enabled = enable;
+  }
+
   clearTargetLines() {
     this.targetLines.forEach(line => this.container.removeChild(line.container));
     this.targetLines = [];

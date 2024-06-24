@@ -1,22 +1,20 @@
 import {FlowGrid} from '../../ui/FlowGrid.js';
 import {ImageButton} from '../../ui/ImageButton.js';
-import {Line} from '../../ui/Line.js';
 import {Rect} from '../../ui/Rect.js';
 import {Vector} from '../../util/Vector.js';
-import {colors, heroLargeRectSize, heroSize, margin} from './constants.js';
+import {Color, heroLargeRectSize, heroSize, margin} from './constants.js';
 
 export class HeroUi extends FlowGrid {
   private readonly portraitImageButton: ImageButton;
   private readonly heartGrid = new FlowGrid();
   private readonly diceSideImageButtons: ImageButton[] = [];
   private readonly diceImageButton: ImageButton;
-  private readonly targetLine: Line;
 
   constructor() {
     super(margin.setY(0));
 
     // outline
-    this.addUi(new Rect(new Vector(), heroSize, colors.cyan, colors.none), new Vector(), 0);
+    this.addUi(new Rect(new Vector(), heroSize, Color.CYAN, Color.NONE), new Vector(), 0);
     this.addRow(margin.y);
 
     // portrait
@@ -24,7 +22,7 @@ export class HeroUi extends FlowGrid {
     this.addUi(this.portraitImageButton, new Vector());
 
     // portrait outline
-    this.addUi(new Rect(new Vector(), heroLargeRectSize, colors.red, colors.none), heroLargeRectSize, 0);
+    this.addUi(new Rect(new Vector(), heroLargeRectSize, Color.RED, Color.NONE), heroLargeRectSize, 0);
 
     // hearts
     this.setHearts(0, 25);
@@ -51,11 +49,10 @@ export class HeroUi extends FlowGrid {
     // dice
     this.diceImageButton = new ImageButton(new Vector(), heroLargeRectSize, new Vector());
     this.addUi(this.diceImageButton, new Vector());
-    this.addUi(new Rect(new Vector(), heroLargeRectSize, colors.orange, colors.none), heroLargeRectSize, 0);
+    this.addUi(new Rect(new Vector(), heroLargeRectSize, Color.ORANGE, Color.NONE), heroLargeRectSize, 0);
 
-    // target line
-    this.targetLine = new Line(new Vector(), new Vector(), '#fbb');
-    this.container.addChild(this.targetLine.container);
+    // end padding
+    this.addWhitespace(margin.setY(0));
 
     this.generate();
   }
@@ -64,7 +61,7 @@ export class HeroUi extends FlowGrid {
     let imageButton = new ImageButton(new Vector(), size, new Vector());
     this.diceSideImageButtons.push(imageButton);
     diceGrid.addUi(imageButton, new Vector(), 0);
-    diceGrid.addUi(new Rect(new Vector(), size, colors.orange, colors.none), size);
+    diceGrid.addUi(new Rect(new Vector(), size, Color.ORANGE, Color.NONE), size);
   }
 
   setPortrait(texturePath: string) {
@@ -77,7 +74,7 @@ export class HeroUi extends FlowGrid {
     for (let i = 0; i < max; i++) {
       let x = i % 5;
       let filled = i < value;
-      this.heartGrid.addUi(new Rect(new Vector(), heartSize, filled ? colors.red : colors.lightRed, filled ? colors.red : colors.none), heartSize, x ? margin.x : 0);
+      this.heartGrid.addUi(new Rect(new Vector(), heartSize, filled ? Color.RED : Color.LIGHT_RED, filled ? Color.RED : Color.NONE), heartSize, x ? margin.x : 0);
       if (x === 4)
         this.heartGrid.addRow(margin.y);
     }
@@ -90,15 +87,5 @@ export class HeroUi extends FlowGrid {
 
   setDice(texturePath: string) {
     this.diceImageButton.texturePath = texturePath;
-  }
-
-  clearTargetLine() {
-    this.targetLine.container.visible = false;
-  }
-
-  setTargetLine(start: Vector, end: Vector) {
-    this.targetLine.start = start;
-    this.targetLine.end = end;
-    this.targetLine.container.visible = true;
   }
 }

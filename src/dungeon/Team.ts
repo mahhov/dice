@@ -2,8 +2,12 @@ import {Hero} from './Hero.js';
 import {TeamUi} from './ui/TeamUi.js';
 
 export class Team {
-  heroes: Hero[] = [];
-  teamUi: TeamUi = new TeamUi();
+  readonly heroes: Hero[] = [];
+  readonly teamUi: TeamUi;
+
+  constructor() {
+    this.teamUi = new TeamUi();
+  }
 
   addHero(hero: Hero) {
     this.heroes.push(hero);

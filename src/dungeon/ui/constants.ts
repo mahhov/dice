@@ -1,12 +1,12 @@
 import {Vector} from '../../util/Vector.js';
 
-export const colors = {
-  blue: '#3ca5de',
-  cyan: '#3cdbde',
-  red: '#de3c5f',
-  lightRed: '#d18093',
-  orange: '#de873c',
-  none: '#0000',
+export const Color = {
+  BLUE: '#3ca5de',
+  CYAN: '#3cdbde',
+  RED: '#de3c5f',
+  LIGHT_RED: '#d18093',
+  ORANGE: '#de873c',
+  NONE: '#0000',
 };
 
 export const margin = new Vector(.01);

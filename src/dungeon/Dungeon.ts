@@ -1,5 +1,6 @@
 import {enumEntries} from '../util/util.js';
 import {Hero} from './Hero.js';
+import {TargetType} from './Target.js';
 import {Team} from './Team.js';
 import {DungeonUi} from './ui/DungeonUi.js';
 
@@ -70,5 +71,11 @@ export class Dungeon {
   updateUi() {
     this.dungeonUi.setStageText(Dungeon.stageToTurnText(this.stage));
     this.teams.forEach(team => team.updateUi());
+
+    this.dungeonUi.clearTargetLines();
+    this.teams.forEach((team, teamI) => team.heroes.forEach((hero, heroI) => {
+      if (hero.target.targetType === TargetType.OTHER_TEAM)
+        this.dungeonUi.addTargetLine(teamI, heroI, hero.target.team, hero.target.hero);
+    }));
   }
 }

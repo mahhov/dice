@@ -1,5 +1,4 @@
 import {randInt} from '../util/util.js';
-import {Vector} from '../util/Vector.js';
 import {DiceSide} from './DiceSide.js';
 import {Effect, EffectList, EffectType} from './Effect.js';
 import {Target, TargetType} from './Target.js';
@@ -110,10 +109,5 @@ export class Hero {
     this.heroUi.setHearts(this.getEffectTypeSum(EffectType.HEALTH), this.getEffectTypeSum(EffectType.MAX_HEALTH));
     this.heroUi.setDiceSides(this.dice.map(Hero.mapDiceSideToTexturePath));
     this.heroUi.setDice(Hero.mapDiceSideToTexturePath(this.dice[this.rolled]));
-    if (this.target.targetType === TargetType.OTHER_TEAM)
-        // todo
-      this.heroUi.setTargetLine(new Vector(), new Vector(1));
-    else
-      this.heroUi.clearTargetLine();
   }
 }

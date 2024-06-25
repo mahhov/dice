@@ -4,7 +4,13 @@ import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect} from '../../ui/Rect.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Vector} from '../../util/Vector.js';
-import {Color, heroLargeRectSize, heroSize, margin} from './constants.js';
+import {
+  Color,
+  heartSize,
+  heroLargeRectSize,
+  heroSize,
+  margin,
+} from './constants.js';
 
 export class HeroUi extends FlowGrid {
   private readonly outlineButton: SelectableButton2;
@@ -18,6 +24,8 @@ export class HeroUi extends FlowGrid {
 
     // outline
     this.outlineButton = new SelectableButton2('', heroSize, Color.CYAN);
+    this.outlineButton.addListener('hover', () => this.emit('hover'));
+    this.outlineButton.addListener('hover-end', () => this.emit('hover-end'));
     this.outlineButton.addListener('click', () => this.emit('click'));
     this.addUi(this.outlineButton, new Vector(), 0);
     this.addRow(margin.y);
@@ -36,6 +44,7 @@ export class HeroUi extends FlowGrid {
 
 
     // dice sides
+    // todo show values
     let diceSideGrid = new FlowGrid();
     let diceSideSize = heroLargeRectSize.scale(1 / 3);
     diceSideGrid.addWhitespace(diceSideSize);
@@ -83,7 +92,6 @@ export class HeroUi extends FlowGrid {
 
   setHearts(value: number, max: number) {
     this.heartGrid.reset();
-    let heartSize = heroLargeRectSize.subtract(margin.scale(4)).scale(1 / 5);
     for (let i = 0; i < max; i++) {
       let x = i % 5;
       let filled = i < value;

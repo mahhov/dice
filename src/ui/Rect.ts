@@ -4,7 +4,7 @@ import {Ui} from './Ui.js';
 
 export class Rect extends Ui {
   private size_: Vector;
-  private readonly outlineColor: PIXI.ColorSource;
+  private outlineColor_: PIXI.ColorSource;
   private fillColor_: PIXI.ColorSource;
   private readonly graphics: PIXI.Graphics;
 
@@ -12,7 +12,7 @@ export class Rect extends Ui {
     super();
     this.position = position;
     this.size_ = size;
-    this.outlineColor = outlineColor;
+    this.outlineColor_ = outlineColor;
     this.fillColor_ = fillColor;
     this.graphics = new PIXI.Graphics();
     this.container.addChild(this.graphics);
@@ -28,6 +28,11 @@ export class Rect extends Ui {
     this.refresh();
   }
 
+  set outlineColor(outlineColor: PIXI.ColorSource) {
+    this.outlineColor_ = outlineColor;
+    this.refresh();
+  }
+
   set fillColor(fillColor: PIXI.ColorSource) {
     this.fillColor_ = fillColor;
     this.refresh();
@@ -38,6 +43,6 @@ export class Rect extends Ui {
         .clear()
         .roundRect(0, 0, ...this.size_.array, .003)
         .fill(this.fillColor_)
-        .stroke({color: this.outlineColor, width: .004});
+        .stroke({color: this.outlineColor_, width: .004});
   }
 }

@@ -9,8 +9,8 @@ export class Hero {
   readonly dice: DiceSide[];
   private effects: EffectList = new EffectList();
   private pendingEffects: EffectList = new EffectList();
-  rolled: number = 0;
-  target: Target = new Target(TargetType.NONE, 0, 0);
+  private rolledI: number = 0;
+  target: Target = new Target();
   readonly heroUi: HeroUi = new HeroUi();
 
   constructor(dice: DiceSide[], maxHealth: number) {
@@ -19,6 +19,10 @@ export class Hero {
       new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]),
       new Effect(maxHealth, [EffectKeyword.HEALTH]),
     ]);
+  }
+
+  get rolled() {
+    return this.dice[this.rolledI];
   }
 
   static createPeasant() {
@@ -31,7 +35,31 @@ export class Hero {
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
     ];
     let hero = new Hero(diceSides, 3);
-    hero.heroUi.setPortrait('../resources/peasantHero.png');
+    hero.heroUi.setPortrait('../resources/hero/peasant.png');
+    return hero;
+  }
+
+  // todo test:
+  //   shield
+  //   poison
+  //   heal
+  //   heal all allies
+  //   damage & shield self
+  //   damage cleave
+  //   poison all allies & enemies
+  //   enemy that enrages
+
+  static createKnight() {
+    let diceSides = [
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM),
+      new DiceSide([], TargetType.NONE),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
+    ];
+    let hero = new Hero(diceSides, 3);
+    hero.heroUi.setPortrait('../resources/hero/knight.png');
     return hero;
   }
 
@@ -55,20 +83,19 @@ export class Hero {
   }
 
   roll() {
-    this.rolled = randInt(6);
+    this.rolledI = randInt(6);
   }
 
   targetRandom(teams: Team[], selfTeam: number) {
-    let targetType = this.dice[this.rolled].targetType;
-    switch (targetType) {
+    switch (this.rolled.targetType) {
       case TargetType.NONE:
-        this.target = new Target(targetType, 0, 0);
+        this.target = new Target(this.rolled.targetType, 0, 0);
         break;
       case TargetType.SAME_TEAM:
-        this.target = new Target(targetType, selfTeam, randInt(teams[selfTeam].heroes.length));
+        this.target = new Target(this.rolled.targetType, selfTeam, randInt(teams[selfTeam].heroes.length));
         break;
       case TargetType.OTHER_TEAM:
-        this.target = new Target(targetType, 1 - selfTeam, randInt(teams[1 - selfTeam].heroes.length));
+        this.target = new Target(this.rolled.targetType, 1 - selfTeam, randInt(teams[1 - selfTeam].heroes.length));
         break;
     }
   }
@@ -98,7 +125,7 @@ export class Hero {
 
     this.effects.add([new Effect(health, [EffectKeyword.HEALTH])]);
 
-    this.target = new Target(TargetType.NONE, 0, 0);
+    this.target = new Target();
   }
 
   private getEffectSum(effectKeyword: EffectKeyword) {
@@ -112,6 +139,6 @@ export class Hero {
   updateUi() {
     this.heroUi.setHearts(this.getEffectSum(EffectKeyword.HEALTH), this.getEffectSum(EffectKeyword.MAX_HEALTH));
     this.heroUi.setDiceSides(this.dice.map(Hero.mapDiceSideToTexturePath));
-    this.heroUi.setDice(Hero.mapDiceSideToTexturePath(this.dice[this.rolled]));
+    this.heroUi.setDice(Hero.mapDiceSideToTexturePath(this.rolled));
   }
 }

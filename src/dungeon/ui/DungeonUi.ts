@@ -1,9 +1,10 @@
 import {Button} from '../../ui/Button.js';
 import {Line} from '../../ui/Line.js';
+import {Rect} from '../../ui/Rect.js';
 import {TextUi} from '../../ui/TextUi.js';
 import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
-import {Color, margin, teamRectSize} from './constants.js';
+import {Color, heartSize, margin, teamRectSize} from './constants.js';
 import {TeamUi} from './TeamUi.js';
 
 export class DungeonUi extends Ui {
@@ -11,6 +12,7 @@ export class DungeonUi extends Ui {
   private readonly stageText: TextUi;
   private readonly nextStageButton: Button;
   private targetLines: Line[] = [];
+  private targetIndicator: Rect;
 
   constructor() {
     super();
@@ -19,10 +21,15 @@ export class DungeonUi extends Ui {
     this.nextStageButton = new Button('Next stage', new Vector(.5 - .07, .1), new Vector(.14, .05), {fill: Color.CYAN});
     this.nextStageButton.addListener('click', () => this.emit('next-stage'));
     this.container.addChild(this.nextStageButton.container);
+    this.targetIndicator = new Rect(new Vector(), heartSize, Color.RED, Color.NONE);
+    this.hideTargetIndicator();
+    this.container.addChild(this.targetIndicator.container);
   }
 
   addTeamUi(teamUi: TeamUi) {
     let index = this.teamUis.length;
+    teamUi.addListener('hover-hero', (heroI: number) => this.emit('hover-hero', index, heroI));
+    teamUi.addListener('hover-end-hero', (heroI: number) => this.emit('hover-end-hero', index, heroI));
     teamUi.addListener('click-hero', (heroI: number) => this.emit('click-hero', index, heroI));
 
     let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
@@ -59,10 +66,21 @@ export class DungeonUi extends Ui {
     this.targetLines.push(line);
   }
 
+  hideTargetIndicator() {
+    this.targetIndicator.container.visible = false;
+  }
+
+  showTargetIndicator(team: number, hero: number, sameTeam: boolean) {
+    this.targetIndicator.position = this.getHeroPosition(team, hero)
+        .add(margin.scale(2 - 4 * team).setY(0))
+        .subtract(heartSize.scale(.5));
+    this.targetIndicator.outlineColor = sameTeam ? Color.BLUE : Color.RED;
+    this.targetIndicator.container.visible = true;
+  }
+
   private getHeroPosition(teamI: number, heroI: number) {
     let teamUi = this.teamUis[teamI];
     let heroUi = teamUi.heroUis[heroI];
-
     return new Vector(teamUi.container.position.x, teamUi.container.position.y)
         .add(heroUi.container.position as unknown as Vector)
         .add(heroUi.size.multiply(new Vector(1 - teamI, .5)));

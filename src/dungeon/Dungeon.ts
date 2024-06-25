@@ -27,6 +27,8 @@ export class Dungeon {
 
     let opponentTeam = new Team();
     opponentTeam.addHero(Hero.createPeasant());
+    opponentTeam.addHero(Hero.createPeasant());
+    opponentTeam.addHero(Hero.createPeasant());
     this.addTeam(opponentTeam);
 
     this.dungeonUi.addListener('next-stage', () => this.nextStage());
@@ -48,7 +50,6 @@ export class Dungeon {
   }
 
   set heroesSelectable(selectable: boolean) {
-    this.dungeonUi.enableNextStageButton(!selectable);
     this.teams.forEach(team => team.heroes.forEach(hero => hero.heroUi.selectable = selectable));
   }
 
@@ -103,8 +104,7 @@ export class Dungeon {
   }
 
   checkDonePlayerTargeting() {
-    if (this.teams[0].heroes.every(hero => hero.target.targetType === hero.dice[hero.rolled].targetType))
-      this.nextStage();
+    this.dungeonUi.enableNextStageButton(this.teams[0].heroes.every(hero => hero.target.targetType === hero.dice[hero.rolled].targetType));
   }
 
   updateUi() {

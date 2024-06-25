@@ -1,30 +1,33 @@
-export enum EffectType {
+export enum EffectKeyword {
+  // What
   MAX_HEALTH,
   HEALTH,
   DAMAGE,
   SHIELD,
   HEAL,
   POISON,
-}
 
-export enum EffectTriggerType {
-  TURN_END,
-  DAMAGE_RECEIVED,
-  HEALTH_BECOMES,
-  HEALTH_IS,
+  // Target
+  TARGET_SELF,
+  TARGET_CLEAVE,
+  TARGET_ALL_ENEMIES,
+  TARGET_ALL_ALLIES,
+  TARGET_ALL,
+
+  // When
+  ON_TURN_END,
+  ON_DAMAGE_RECEIVED,
+  ON_HEALTH_BECOMES,
+  ON_HEALTH_IS,
 }
 
 export class Effect {
-  effectType: EffectType;
-  effectValue: number;
-  triggerType: EffectTriggerType;
-  triggerValue: number;
+  value: number;
+  keywords: EffectKeyword[];
 
-  constructor(effectType: EffectType, effectValue: number, triggerType: EffectTriggerType = EffectTriggerType.TURN_END, triggerValue: number = 0) {
-    this.effectType = effectType;
-    this.effectValue = effectValue;
-    this.triggerType = triggerType;
-    this.triggerValue = triggerValue;
+  constructor(value: number, keywords: EffectKeyword[]) {
+    this.value = value;
+    this.keywords = keywords;
   }
 }
 
@@ -44,19 +47,23 @@ export class EffectList {
     effectsList.effects = [];
   }
 
-  filterType(effectType: EffectType) {
-    return new EffectList(this.effects.filter(effect => effect.effectType === effectType));
+  containsEvery(keywords: EffectKeyword[]) {
+    return new EffectList(this.effects.filter(effect => keywords.every(keyword => effect.keywords.includes(keyword))));
   }
 
-  filterTrigger(triggerType: EffectTriggerType, triggerValue: number) {
-    return new EffectList(this.effects.filter(effect => effect.triggerType === triggerType && effect.triggerValue === triggerValue));
+  containsSome(keywords: EffectKeyword[]) {
+    return new EffectList(this.effects.filter(effect => keywords.some(keyword => effect.keywords.includes(keyword))));
   }
 
-  removeAllType(effectType: EffectType) {
-    this.effects = this.effects.filter(effect => effect.effectType !== effectType);
+  excludesEvery(keywords: EffectKeyword[]) {
+    return new EffectList(this.effects.filter(effect => !keywords.some(keyword => effect.keywords.includes(keyword))));
+  }
+
+  excludesSome(keywords: EffectKeyword[]) {
+    return new EffectList(this.effects.filter(effect => !keywords.every(keyword => effect.keywords.includes(keyword))));
   }
 
   sum() {
-    return this.effects.reduce((sum, effect) => sum + effect.effectValue, 0);
+    return this.effects.reduce((sum, effect) => sum + effect.value, 0);
   }
 }

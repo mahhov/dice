@@ -1,6 +1,6 @@
 import {randInt} from '../util/util.js';
 import {DiceSide} from './DiceSide.js';
-import {Effect, EffectList, EffectType} from './Effect.js';
+import {Effect, EffectKeyword, EffectList} from './Effect.js';
 import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
 import {HeroUi} from './ui/HeroUi.js';
@@ -16,19 +16,19 @@ export class Hero {
   constructor(dice: DiceSide[], maxHealth: number) {
     this.dice = dice;
     this.effects.add([
-      new Effect(EffectType.MAX_HEALTH, maxHealth),
-      new Effect(EffectType.HEALTH, maxHealth),
+      new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]),
+      new Effect(maxHealth, [EffectKeyword.HEALTH]),
     ]);
   }
 
   static createPeasant() {
     let diceSides = [
-      new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
       new DiceSide([], TargetType.NONE),
       new DiceSide([], TargetType.NONE),
-      new DiceSide([new Effect(EffectType.DAMAGE, 1)], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
     ];
     let hero = new Hero(diceSides, 3);
     hero.heroUi.setPortrait('../resources/peasantHero.png');
@@ -36,22 +36,22 @@ export class Hero {
   }
 
   private static mapDiceSideToTexturePath(diceSide: DiceSide) {
-    if (!diceSide.effects.length)
-      return '../resources/dice/x.png';
-    switch (diceSide.effects[0].effectType) {
-      case EffectType.MAX_HEALTH:
-        return '../resources/dice/maxHealth.png';
-      case EffectType.HEALTH:
-        return '../resources/dice/health.png';
-      case EffectType.DAMAGE:
-        return '../resources/dice/damage.png';
-      case EffectType.SHIELD:
-        return '../resources/dice/shield.png';
-      case EffectType.HEAL:
-        return '../resources/dice/heal.png';
-      case EffectType.POISON:
-        return '../resources/dice/poison.png';
-    }
+    let effectKeywords = diceSide.effects[0]?.keywords || [];
+
+    if (effectKeywords.includes(EffectKeyword.MAX_HEALTH))
+      return '../resources/dice/maxHealth.png';
+    if (effectKeywords.includes(EffectKeyword.HEALTH))
+      return '../resources/dice/health.png';
+    if (effectKeywords.includes(EffectKeyword.DAMAGE))
+      return '../resources/dice/damage.png';
+    if (effectKeywords.includes(EffectKeyword.SHIELD))
+      return '../resources/dice/shield.png';
+    if (effectKeywords.includes(EffectKeyword.HEAL))
+      return '../resources/dice/heal.png';
+    if (effectKeywords.includes(EffectKeyword.POISON))
+      return '../resources/dice/poison.png';
+
+    return '../resources/dice/x.png';
   }
 
   roll() {
@@ -80,33 +80,37 @@ export class Hero {
   onTurnEnd() {
     this.effects.merge(this.pendingEffects);
 
-    let maxHealth = this.getEffectTypeSum(EffectType.MAX_HEALTH);
-    let health = this.getEffectTypeSum(EffectType.HEALTH);
-    let shield = this.getEffectTypeSum(EffectType.SHIELD);
-    let heal = this.getEffectTypeSum(EffectType.HEAL);
-    let damage = this.getEffectTypeSum(EffectType.DAMAGE);
-    let poison = this.getEffectTypeSum(EffectType.POISON);
+    let maxHealth = this.getEffectSum(EffectKeyword.MAX_HEALTH);
+    let health = this.getEffectSum(EffectKeyword.HEALTH);
+    let shield = this.getEffectSum(EffectKeyword.SHIELD);
+    let heal = this.getEffectSum(EffectKeyword.HEAL);
+    let damage = this.getEffectSum(EffectKeyword.DAMAGE);
+    let poison = this.getEffectSum(EffectKeyword.POISON);
 
     health = Math.min(health + heal, maxHealth);
     damage = Math.max(damage - shield, 0);
     health = Math.max(health - damage - poison, 0);
 
-    this.effects.removeAllType(EffectType.HEALTH);
-    this.effects.removeAllType(EffectType.SHIELD);
-    this.effects.removeAllType(EffectType.HEAL);
-    this.effects.removeAllType(EffectType.DAMAGE);
+    this.removeEffect(EffectKeyword.HEALTH);
+    this.removeEffect(EffectKeyword.SHIELD);
+    this.removeEffect(EffectKeyword.HEAL);
+    this.removeEffect(EffectKeyword.DAMAGE);
 
-    this.effects.add([new Effect(EffectType.HEALTH, health)]);
+    this.effects.add([new Effect(health, [EffectKeyword.HEALTH])]);
 
     this.target = new Target(TargetType.NONE, 0, 0);
   }
 
-  private getEffectTypeSum(effectType: EffectType) {
-    return this.effects.filterType(effectType).sum();
+  private getEffectSum(effectKeyword: EffectKeyword) {
+    return this.effects.containsEvery([effectKeyword]).sum();
+  }
+
+  private removeEffect(effectKeyword: EffectKeyword) {
+    this.effects = this.effects.excludesEvery([effectKeyword]);
   }
 
   updateUi() {
-    this.heroUi.setHearts(this.getEffectTypeSum(EffectType.HEALTH), this.getEffectTypeSum(EffectType.MAX_HEALTH));
+    this.heroUi.setHearts(this.getEffectSum(EffectKeyword.HEALTH), this.getEffectSum(EffectKeyword.MAX_HEALTH));
     this.heroUi.setDiceSides(this.dice.map(Hero.mapDiceSideToTexturePath));
     this.heroUi.setDice(Hero.mapDiceSideToTexturePath(this.dice[this.rolled]));
   }

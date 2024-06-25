@@ -16,4 +16,18 @@ export class Target {
   }
 }
 
+export enum DiceTargetType {
+  NONE,
+  SAME_TEAM,
+  OTHER_TEAM,
+}
+
+export enum EffectTargetType {
+  NONE,
+  ALL_TEAM,
+  SINGLE,
+  CLEAVE,
+}
+
+
 // todo distinguish targeting target and applying target

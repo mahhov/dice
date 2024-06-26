@@ -29,7 +29,8 @@ export class FlowGrid extends Ui {
   }
 
   addRow(marginAbove = this.margin.y) {
-    this.items.push([]);
+    if (this.items[this.items.length - 1]?.length !== 0)
+      this.items.push([]);
     this.addWhitespace(new Vector(0, marginAbove));
     if (marginAbove)
       this.items.push([]);
@@ -48,8 +49,8 @@ export class FlowGrid extends Ui {
 
   generate() {
     let position = new Vector();
-    this.items.forEach((row, y) => {
-      row.forEach((item, x) => {
+    this.items.forEach(row => {
+      row.forEach(item => {
         if (item.ui)
           item.ui.container.position = position;
         position = position.add(item.size.setY(0));

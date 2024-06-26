@@ -6,18 +6,22 @@ import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Vector} from '../../util/Vector.js';
 import {
   Color,
+  diceSideSize,
   heartSize,
   heroLargeRectSize,
   heroSize,
   margin,
 } from './constants.js';
+import {DiceValueUi} from './DiceValueUi.js';
 
 export class HeroUi extends FlowGrid {
   private readonly outlineButton: SelectableButton2;
   private readonly portraitImageButton: ImageUi2;
   private readonly heartGrid = new FlowGrid();
   private readonly diceSideImageButtons: ImageButton[] = [];
+  private readonly diceSideValues: DiceValueUi[] = [];
   private readonly diceImageButton: ImageUi2;
+  private readonly diceValue: DiceValueUi;
 
   constructor() {
     super(margin.setY(0));
@@ -44,25 +48,25 @@ export class HeroUi extends FlowGrid {
 
 
     // dice sides
-    // todo show values
     let diceSideGrid = new FlowGrid();
-    let diceSideSize = heroLargeRectSize.scale(1 / 3);
     diceSideGrid.addWhitespace(diceSideSize);
-    this.addDiceSideUi(diceSideGrid, diceSideSize);
+    this.addDiceSideUi(diceSideGrid);
     diceSideGrid.addRow();
-    this.addDiceSideUi(diceSideGrid, diceSideSize);
-    this.addDiceSideUi(diceSideGrid, diceSideSize);
-    this.addDiceSideUi(diceSideGrid, diceSideSize);
-    this.addDiceSideUi(diceSideGrid, diceSideSize);
+    this.addDiceSideUi(diceSideGrid);
+    this.addDiceSideUi(diceSideGrid);
+    this.addDiceSideUi(diceSideGrid);
+    this.addDiceSideUi(diceSideGrid);
     diceSideGrid.addRow();
     diceSideGrid.addWhitespace(diceSideSize);
-    this.addDiceSideUi(diceSideGrid, diceSideSize);
+    this.addDiceSideUi(diceSideGrid);
     diceSideGrid.generate();
     this.addUi(diceSideGrid, diceSideGrid.size, margin.x * 4);
 
     // dice
     this.diceImageButton = new ImageUi2(heroLargeRectSize);
     this.addUi(this.diceImageButton, new Vector());
+    this.diceValue = new DiceValueUi();
+    this.addUi(this.diceValue, new Vector(), 0);
     this.addUi(new Rect(new Vector(), heroLargeRectSize, Color.ORANGE, Color.NONE), heroLargeRectSize, 0);
 
     // end padding
@@ -79,11 +83,16 @@ export class HeroUi extends FlowGrid {
     this.outlineButton.selected = selected;
   }
 
-  private addDiceSideUi(diceGrid: FlowGrid, size: Vector) {
-    let imageButton = new ImageButton(new Vector(), size, new Vector());
+  private addDiceSideUi(grid: FlowGrid) {
+    let imageButton = new ImageButton(new Vector(), diceSideSize, new Vector());
     this.diceSideImageButtons.push(imageButton);
-    diceGrid.addUi(imageButton, new Vector(), 0);
-    diceGrid.addUi(new Rect(new Vector(), size, Color.ORANGE, Color.NONE), size);
+    grid.addUi(imageButton, new Vector(), 0);
+
+    let diceValue = new DiceValueUi();
+    this.diceSideValues.push(diceValue);
+    grid.addUi(diceValue, new Vector(), 0);
+
+    grid.addUi(new Rect(new Vector(), diceSideSize, Color.ORANGE, Color.NONE), diceSideSize);
   }
 
   setPortrait(texturePath: string) {
@@ -102,11 +111,15 @@ export class HeroUi extends FlowGrid {
     this.heartGrid.generate();
   }
 
-  setDiceSides(texturePaths: string[]) {
-    this.diceSideImageButtons.forEach((diceImageButton, i) => diceImageButton.texturePath = texturePaths[i]);
+  setDiceSides(texturePathValueTuples: [string, number][]) {
+    texturePathValueTuples.forEach((tuple, i) => {
+      this.diceSideImageButtons[i].texturePath = tuple[0];
+      this.diceSideValues[i].value = tuple[1];
+    });
   }
 
-  setDice(texturePath: string) {
-    this.diceImageButton.texturePath = texturePath;
+  setDice(texturePathValueTuple: [string, number]) {
+    this.diceImageButton.texturePath = texturePathValueTuple[0];
+    this.diceValue.value = texturePathValueTuple[1];
   }
 }

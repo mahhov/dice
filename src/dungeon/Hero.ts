@@ -63,23 +63,24 @@ export class Hero {
     return hero;
   }
 
-  private static mapDiceSideToTexturePath(diceSide: DiceSide) {
+  private static mapDiceSideToTexturePathValueTuple(diceSide: DiceSide): [string, number] {
     let effectKeywords = diceSide.effects[0]?.keywords || [];
+    let value = diceSide.effects[0]?.value || 0;
 
     if (effectKeywords.includes(EffectKeyword.MAX_HEALTH))
-      return '../resources/dice/maxHealth.png';
+      return ['../resources/dice/maxHealth.png', value];
     if (effectKeywords.includes(EffectKeyword.HEALTH))
-      return '../resources/dice/health.png';
+      return ['../resources/dice/health.png', value];
     if (effectKeywords.includes(EffectKeyword.DAMAGE))
-      return '../resources/dice/damage.png';
+      return ['../resources/dice/damage.png', value];
     if (effectKeywords.includes(EffectKeyword.SHIELD))
-      return '../resources/dice/shield.png';
+      return ['../resources/dice/shield.png', value];
     if (effectKeywords.includes(EffectKeyword.HEAL))
-      return '../resources/dice/heal.png';
+      return ['../resources/dice/heal.png', value];
     if (effectKeywords.includes(EffectKeyword.POISON))
-      return '../resources/dice/poison.png';
+      return ['../resources/dice/poison.png', value];
 
-    return '../resources/dice/x.png';
+    return ['../resources/dice/x.png', 0];
   }
 
   roll() {
@@ -138,7 +139,7 @@ export class Hero {
 
   updateUi() {
     this.heroUi.setHearts(this.getEffectSum(EffectKeyword.HEALTH), this.getEffectSum(EffectKeyword.MAX_HEALTH));
-    this.heroUi.setDiceSides(this.dice.map(Hero.mapDiceSideToTexturePath));
-    this.heroUi.setDice(Hero.mapDiceSideToTexturePath(this.rolled));
+    this.heroUi.setDiceSides(this.dice.map(Hero.mapDiceSideToTexturePathValueTuple));
+    this.heroUi.setDice(Hero.mapDiceSideToTexturePathValueTuple(this.rolled));
   }
 }

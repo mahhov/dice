@@ -61,7 +61,6 @@ export class Dungeon {
             new Target(targetType, teamI, heroI) :
             new Target();
         this.selectedHero = new Target();
-        this.checkDonePlayerTargeting();
       }
       this.updateUi();
     });
@@ -70,6 +69,7 @@ export class Dungeon {
   }
 
   set heroesSelectable(selectable: boolean) {
+    this.dungeonUi.enableNextStageButton(selectable ? 1 : 0);
     this.teams.forEach(team => team.heroes.forEach(hero => hero.heroUi.selectable = selectable));
   }
 
@@ -99,9 +99,7 @@ export class Dungeon {
         this.teams[0].heroes.forEach(hero => hero.roll());
         break;
       case Stage.PLAYER_TARGETING:
-        // this.dungeonUi.enableNextStageButton(false);
         this.heroesSelectable = true;
-        this.checkDonePlayerTargeting();
         break;
       case Stage.APPLYING_TURN_END:
         this.teams.forEach(team => team.heroes.forEach(hero => {
@@ -113,11 +111,6 @@ export class Dungeon {
         break;
     }
     this.updateUi();
-  }
-
-  checkDonePlayerTargeting() {
-    // this.dungeonUi.enableNextStageButton(this.teams[0].heroes.every(hero =>
-    //     hero.target.targetType === hero.rolled.targetType));
   }
 
   updateUi() {

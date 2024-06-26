@@ -10,7 +10,7 @@ import {TeamUi} from './TeamUi.js';
 export class DungeonUi extends Ui {
   private readonly teamUis: TeamUi[] = [];
   private readonly stageText: TextUi;
-  private readonly nextStageButton: Button;
+  private readonly nextStageButtons: Button[] = [];
   private targetLines: Line[] = [];
   private targetIndicator: Rect;
 
@@ -18,9 +18,13 @@ export class DungeonUi extends Ui {
     super();
     this.stageText = new TextUi('', new Vector(.5, .03), new Vector(.5, 0), {fill: Color.CYAN});
     this.container.addChild(this.stageText.container);
-    this.nextStageButton = new Button('Next stage', new Vector(.5 - .07, .1), new Vector(.14, .05), {fill: Color.CYAN});
-    this.nextStageButton.addListener('click', () => this.emit('next-stage'));
-    this.container.addChild(this.nextStageButton.container);
+    for (let i = 0; i < 2; i++) {
+      let size = new Vector(.14, .05);
+      let button = new Button('Next stage', new Vector(.5, .1).add(size.scale(i - 1).add(margin.scale(i + .5)).setY(0)), size, {fill: Color.CYAN});
+      button.addListener('click', () => this.emit('next-stage'));
+      this.container.addChild(button.container);
+      this.nextStageButtons.push(button);
+    }
     this.targetIndicator = new Rect(new Vector(), heartSize, Color.RED, Color.NONE);
     this.hideTargetIndicator();
     this.container.addChild(this.targetIndicator.container);
@@ -45,8 +49,8 @@ export class DungeonUi extends Ui {
     this.stageText.string = text;
   }
 
-  enableNextStageButton(enable: boolean) {
-    this.nextStageButton.enabled = enable;
+  enableNextStageButton(index: number) {
+    this.nextStageButtons.forEach((button, i) => button.container.visible = i === index);
   }
 
   clearTargetLines() {

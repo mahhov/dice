@@ -22,3 +22,5 @@ export class DiceSide {
 //  x2 health; can't cause damage
 //  x4 2 all effects, only 1 ability item
 //  all attacks cleave; 1 self damage per turn
+
+// todo ability granting equipment

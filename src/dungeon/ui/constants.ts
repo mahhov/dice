@@ -6,9 +6,18 @@ export const Color = {
   RED: '#de3c5f',
   LIGHT_RED: '#d18093',
   ORANGE: '#de873c',
+  GREEN: '#75de3c',
   NONE: '#0000',
   BLACK: '#000',
   WHITE: '#fff',
+
+  RED_HSL: 'hsl(347,71%,55%)',
+  PURPLE_HSL: 'hsl(270,71%,55%)',
+  GREEN_HSL: 'hsl(122,71%,55%)',
+  ORANGE_HSL: 'hsl(31,71%,55%)',
+  LIGHT_RED_HSL: 'hsl(347,71%,80%)',
+  BLUE_HSL: 'hsl(219,71%,55%)',
+  LIGHT_BLUE_HSL: 'hsl(219,71%,80%)',
 };
 
 export const margin = new Vector(.01);

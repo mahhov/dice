@@ -1,3 +1,4 @@
+import * as PIXI from 'pixi.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
 import {ImageButton} from '../../ui/ImageButton.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
@@ -42,9 +43,9 @@ export class HeroUi extends FlowGrid {
     this.addUi(new Rect(new Vector(), heroLargeRectSize, Color.RED, Color.NONE), heroLargeRectSize, 0);
 
     // hearts
-    this.setHearts(0, 25);
+    this.setHearts([[25, Color.NONE, Color.NONE]]);
     this.addUi(this.heartGrid, this.heartGrid.size);
-    this.setHearts(0, 0);
+    this.setHearts([[0, Color.NONE, Color.NONE]]);
 
 
     // dice sides
@@ -99,15 +100,17 @@ export class HeroUi extends FlowGrid {
     this.portraitImageButton.texturePath = texturePath;
   }
 
-  setHearts(value: number, max: number) {
+  setHearts(colorCountTuples: [number, PIXI.ColorSource, PIXI.ColorSource][]) {
     this.heartGrid.reset();
-    for (let i = 0; i < max; i++) {
-      let x = i % 5;
-      let filled = i < value;
-      this.heartGrid.addUi(new Rect(new Vector(), heartSize, filled ? Color.RED : Color.LIGHT_RED, filled ? Color.RED : Color.NONE), heartSize, x ? margin.x : 0);
-      if (x === 4)
-        this.heartGrid.addRow(margin.y);
-    }
+    let i = 0;
+    colorCountTuples.forEach(([count, outlineColor, fillColor]) => {
+      for (let j = 0; j < count; j++, i++) {
+        let x = i % 5;
+        this.heartGrid.addUi(new Rect(new Vector(), heartSize, outlineColor, fillColor), heartSize, x ? margin.x : 0);
+        if (x === 4)
+          this.heartGrid.addRow(margin.y);
+      }
+    });
     this.heartGrid.generate();
   }
 

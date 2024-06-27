@@ -1,4 +1,5 @@
 import {enumEntries} from '../util/util.js';
+import {EffectKeyword} from './Effect.js';
 import {Hero} from './Hero.js';
 import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
@@ -48,6 +49,8 @@ export class Dungeon {
     this.dungeonUi.addListener('hover-end-hero', (teamI: number, heroI: number) =>
         this.dungeonUi.hideTargetIndicator());
     this.dungeonUi.addListener('click-hero', (teamI: number, heroI: number) => {
+      if (this.stage !== Stage.PLAYER_TARGETING)
+        return;
       if (this.selectedHero.targetType === TargetType.NONE && !teamI)
         this.selectedHero = new Target(TargetType.SAME_TEAM, 0, heroI);
       else if (this.selectedHero.targetType === TargetType.SAME_TEAM) {
@@ -60,17 +63,13 @@ export class Dungeon {
         selectedHero.target = targetType === selectedHero.rolled.targetType ?
             new Target(targetType, teamI, heroI) :
             new Target();
+        this.setPendingDiceEffects();
         this.selectedHero = new Target();
       }
       this.updateUi();
     });
-    this.heroesSelectable = false;
+    this.dungeonUi.enableNextStageButton(0);
     this.updateUi();
-  }
-
-  set heroesSelectable(selectable: boolean) {
-    this.dungeonUi.enableNextStageButton(selectable ? 1 : 0);
-    this.teams.forEach(team => team.heroes.forEach(hero => hero.heroUi.selectable = selectable));
   }
 
   static stageToTurnText(stage: Stage) {
@@ -84,33 +83,46 @@ export class Dungeon {
   }
 
   nextStage() {
-    this.heroesSelectable = false;
+    this.dungeonUi.enableNextStageButton(0);
     this.stage = (this.stage + 1) % (Stage.APPLYING_TURN_END + 1);
     switch (this.stage) {
       case Stage.TURN_START:
+        this.teams.forEach(team => team.heroes.forEach(hero => hero.onTurnStart()));
         break;
       case Stage.OPPONENT_ROLLING:
         this.teams[1].heroes.forEach(hero => hero.roll());
         break;
       case Stage.OPPONENT_TARGETING:
         this.teams[1].heroes.forEach(hero => hero.targetRandom(this.teams, 1));
+        this.setPendingDiceEffects();
         break;
       case Stage.PLAYER_ROLLING:
         this.teams[0].heroes.forEach(hero => hero.roll());
         break;
       case Stage.PLAYER_TARGETING:
-        this.heroesSelectable = true;
+        this.dungeonUi.enableNextStageButton(1);
         break;
       case Stage.APPLYING_TURN_END:
-        this.teams.forEach(team => team.heroes.forEach(hero => {
-          if (hero.target.targetType !== TargetType.NONE)
-            this.teams[hero.target.team].heroes[hero.target.hero].addDiceEffects(hero.rolled.effects);
-        }));
         this.teams.forEach(team => team.heroes.forEach(hero => hero.onTurnEnd()));
         // todo death
+        // todo apply player effects first, then enemy effects only if they're still alive & not stunned
         break;
     }
     this.updateUi();
+  }
+
+  private setPendingDiceEffects() {
+    this.teams.forEach(team => team.heroes.forEach(hero => hero.clearPendingDiceEffects()));
+    this.teams.forEach(team => team.heroes.forEach(hero => {
+      hero.rolled.effects.forEach(effect => {
+        if (hero.target.targetType === TargetType.NONE)
+          return;
+        if (effect.keywords.includes(EffectKeyword.TARGET_SELF))
+          hero.addPendingDiceEffects([effect]);
+        else
+          this.teams[hero.target.team].heroes[hero.target.hero].addPendingDiceEffects([effect]);
+      });
+    }));
   }
 
   updateUi() {

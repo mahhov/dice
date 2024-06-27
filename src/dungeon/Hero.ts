@@ -3,6 +3,7 @@ import {DiceSide} from './DiceSide.js';
 import {Effect, EffectKeyword, EffectList} from './Effect.js';
 import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
+import {Color} from './ui/constants.js';
 import {HeroUi} from './ui/HeroUi.js';
 
 export class Hero {
@@ -15,14 +16,18 @@ export class Hero {
 
   constructor(dice: DiceSide[], maxHealth: number) {
     this.dice = dice;
-    this.effects.add([
+    this.effects.push([
       new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]),
       new Effect(maxHealth, [EffectKeyword.HEALTH]),
     ]);
   }
 
-  get rolled() {
+  get rolled(): DiceSide {
     return this.dice[this.rolledI];
+  }
+
+  private get combinedEffects(): EffectList {
+    return this.effects.concat(this.pendingEffects.effects);
   }
 
   static createPeasant() {
@@ -39,16 +44,6 @@ export class Hero {
     return hero;
   }
 
-  // todo test:
-  //   shield
-  //   poison
-  //   heal
-  //   heal all allies
-  //   damage & shield self
-  //   damage cleave
-  //   poison all allies & enemies
-  //   enemy that enrages
-
   static createKnight() {
     let diceSides = [
       new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
@@ -64,8 +59,11 @@ export class Hero {
   }
 
   private static mapDiceSideToTexturePathValueTuple(diceSide: DiceSide): [string, number] {
-    let effectKeywords = diceSide.effects[0]?.keywords || [];
+    let effectKeywords = diceSide.effects.flatMap(effect => effect.keywords);
     let value = diceSide.effects[0]?.value || 0;
+
+    if (effectKeywords.includes(EffectKeyword.DAMAGE) && effectKeywords.includes(EffectKeyword.SHIELD))
+      return ['../resources/dice/damageAndShield.png', value];
 
     if (effectKeywords.includes(EffectKeyword.MAX_HEALTH))
       return ['../resources/dice/maxHealth.png', value];
@@ -101,13 +99,19 @@ export class Hero {
     }
   }
 
-  addDiceEffects(effects: Effect[]) {
-    this.pendingEffects.add(effects);
+  onTurnStart() {
+    this.target = new Target();
   }
 
-  onTurnEnd() {
-    this.effects.merge(this.pendingEffects);
+  clearPendingDiceEffects() {
+    this.pendingEffects.effects = [];
+  }
 
+  addPendingDiceEffects(effects: Effect[]) {
+    this.pendingEffects.push(effects);
+  }
+
+  peekPendingDiceEffects() {
     let maxHealth = this.getEffectSum(EffectKeyword.MAX_HEALTH);
     let health = this.getEffectSum(EffectKeyword.HEALTH);
     let shield = this.getEffectSum(EffectKeyword.SHIELD);
@@ -115,22 +119,58 @@ export class Hero {
     let damage = this.getEffectSum(EffectKeyword.DAMAGE);
     let poison = this.getEffectSum(EffectKeyword.POISON);
 
-    health = Math.min(health + heal, maxHealth);
-    damage = Math.max(damage - shield, 0);
-    health = Math.max(health - damage - poison, 0);
+    let applyDangerToProtection = (protection: number, danger: number) => {
+      let protectionLost = Math.min(danger, protection);
+      let protectionRemaining = protection - protectionLost;
+      danger -= protectionLost;
+      return {
+        protectionLost,
+        protectionRemaining,
+        dangerRemaining: danger,
+      };
+    };
+
+    heal = Math.min(heal, maxHealth - health);
+    let shieldDamage = applyDangerToProtection(shield, damage);
+    let healDamage = applyDangerToProtection(heal, shieldDamage.dangerRemaining);
+    let healPoison = applyDangerToProtection(healDamage.protectionRemaining, poison);
+    let healthDamage = applyDangerToProtection(health, healDamage.dangerRemaining);
+    let healthPoison = applyDangerToProtection(healthDamage.protectionRemaining, healPoison.dangerRemaining);
+    let healthHeal = healthPoison.protectionRemaining + healPoison.protectionRemaining;
+
+    return {
+      shieldLostDamage: shieldDamage.protectionLost,
+      shieldRemaining: shieldDamage.protectionRemaining,
+
+      healLostDamage: healDamage.protectionLost,
+      healLostPoison: healPoison.protectionLost,
+      healRemaining: healPoison.protectionRemaining,
+
+      healthLostDamage: healthDamage.protectionLost,
+      healthLostPoison: healthPoison.protectionLost,
+      healthRemaining: healthPoison.protectionRemaining,
+
+      newHealth: healthHeal,
+      missingMaxHealth: maxHealth - healthPoison.protectionRemaining - healthPoison.protectionLost - healthDamage.protectionLost - healPoison.protectionLost - healDamage.protectionLost,
+    };
+  }
+
+  onTurnEnd() {
+    let proposal = this.peekPendingDiceEffects();
+
+    this.effects = this.combinedEffects;
+    this.clearPendingDiceEffects();
 
     this.removeEffect(EffectKeyword.HEALTH);
     this.removeEffect(EffectKeyword.SHIELD);
     this.removeEffect(EffectKeyword.HEAL);
     this.removeEffect(EffectKeyword.DAMAGE);
 
-    this.effects.add([new Effect(health, [EffectKeyword.HEALTH])]);
-
-    this.target = new Target();
+    this.effects.push([new Effect(proposal.newHealth, [EffectKeyword.HEALTH])]);
   }
 
   private getEffectSum(effectKeyword: EffectKeyword) {
-    return this.effects.containsEvery([effectKeyword]).sum();
+    return this.combinedEffects.containsEvery([effectKeyword]).sum();
   }
 
   private removeEffect(effectKeyword: EffectKeyword) {
@@ -138,7 +178,18 @@ export class Hero {
   }
 
   updateUi() {
-    this.heroUi.setHearts(this.getEffectSum(EffectKeyword.HEALTH), this.getEffectSum(EffectKeyword.MAX_HEALTH));
+    let proposal = this.peekPendingDiceEffects();
+    this.heroUi.setHearts([
+      [proposal.healthRemaining, Color.RED_HSL, Color.RED_HSL],
+      [proposal.healRemaining, Color.PURPLE_HSL, Color.PURPLE_HSL],
+      [proposal.healthLostPoison, Color.GREEN_HSL, Color.GREEN_HSL],
+      [proposal.healLostPoison, Color.ORANGE_HSL, Color.ORANGE_HSL],
+      [proposal.healthLostDamage, Color.ORANGE_HSL, Color.ORANGE_HSL],
+      [proposal.healLostDamage, Color.ORANGE_HSL, Color.ORANGE_HSL],
+      [proposal.missingMaxHealth, Color.LIGHT_RED_HSL, Color.NONE],
+      [proposal.shieldRemaining, Color.BLUE_HSL, Color.BLUE_HSL],
+      [proposal.shieldLostDamage, Color.LIGHT_BLUE_HSL, Color.NONE],
+    ]);
     this.heroUi.setDiceSides(this.dice.map(Hero.mapDiceSideToTexturePathValueTuple));
     this.heroUi.setDice(Hero.mapDiceSideToTexturePathValueTuple(this.rolled));
   }

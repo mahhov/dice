@@ -16,5 +16,3 @@ export class Target {
     this.hero = hero;
   }
 }
-
-// todo distinguish targeting target and applying target

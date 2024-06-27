@@ -9,17 +9,26 @@ export enum EffectKeyword {
 
   // Target
   TARGET_SELF,
-  TARGET_CLEAVE,
-  TARGET_ALL_ENEMIES,
-  TARGET_ALL_ALLIES,
-  TARGET_ALL,
-
-  // When
-  ON_TURN_END,
-  ON_DAMAGE_RECEIVED,
-  ON_HEALTH_BECOMES,
-  ON_HEALTH_IS,
+  // TARGET_CLEAVE,
+  // TARGET_ALL_ENEMIES,
+  // TARGET_ALL_ALLIES,
+  // TARGET_ALL,
+  //
+  // // When
+  // ON_TURN_END,
+  // ON_DAMAGE_RECEIVED,
+  // ON_HEALTH_BECOMES,
+  // ON_HEALTH_IS,
 }
+
+// todo test:
+//   poison
+//   heal
+//   heal all allies
+//   damage & shield self
+//   damage cleave
+//   poison all allies & enemies
+//   enemy that enrages
 
 export class Effect {
   value: number;
@@ -38,13 +47,12 @@ export class EffectList {
     this.effects = effects;
   }
 
-  add(effects: Effect[]) {
+  push(effects: Effect[]) {
     this.effects = this.effects.concat(effects);
   }
 
-  merge(effectsList: EffectList) {
-    this.effects = this.effects.concat(effectsList.effects);
-    effectsList.effects = [];
+  concat(effects: Effect[]) {
+    return new EffectList(this.effects.concat(effects));
   }
 
   containsEvery(keywords: EffectKeyword[]) {

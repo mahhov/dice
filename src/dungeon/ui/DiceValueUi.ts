@@ -15,7 +15,7 @@ export class DiceValueUi extends FlowGrid {
   set value(value: number) {
     this.reset();
     this.addRow(margin);
-    for (let i = 0; i < value / 5; i++)
+    for (let i = 0; i < Math.floor(value / 5); i++)
       this.addRect(true);
     for (let i = 0; i < value % 5; i++)
       this.addRect(false);

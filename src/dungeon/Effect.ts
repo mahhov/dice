@@ -22,13 +22,13 @@ export enum EffectKeyword {
 }
 
 // todo test:
-//   poison
 //   heal
 //   heal all allies
 //   damage & shield self
 //   damage cleave
 //   poison all allies & enemies
 //   enemy that enrages
+//   stun
 
 export class Effect {
   value: number;

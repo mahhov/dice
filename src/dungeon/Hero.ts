@@ -58,6 +58,20 @@ export class Hero {
     return hero;
   }
 
+  static createSnake() {
+    let diceSides = [
+      new DiceSide([], TargetType.NONE),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
+      new DiceSide([], TargetType.NONE),
+      new DiceSide([], TargetType.NONE),
+    ];
+    let hero = new Hero(diceSides, 2);
+    hero.heroUi.setPortrait('../resources/hero/snake.png');
+    return hero;
+  }
+
   private static mapDiceSideToTexturePathValueTuple(diceSide: DiceSide): [string, number] {
     let effectKeywords = diceSide.effects.flatMap(effect => effect.keywords);
     let value = diceSide.effects[0]?.value || 0;

@@ -11,7 +11,7 @@ export enum EffectKeyword {
   TARGET_SELF,
   // TARGET_CLEAVE,
   // TARGET_ALL_ENEMIES,
-  // TARGET_ALL_ALLIES,
+  TARGET_ALL_ALLIES,
   // TARGET_ALL,
   //
   // // When
@@ -22,8 +22,6 @@ export enum EffectKeyword {
 }
 
 // todo test:
-//   heal
-//   heal all allies
 //   damage & shield self
 //   damage cleave
 //   poison all allies & enemies

@@ -23,9 +23,9 @@ export class Dungeon {
   constructor() {
     this.addTeam(new Team());
     this.addTeam(new Team());
-    this.teams.forEach(team => {
+    this.teams.forEach((team, teamI) => {
       for (let i = 0; i < 4; i++)
-        team.addHero(Hero.createSnake());
+        team.addHero(teamI ? Hero.createKnight() : Hero.createBard());
     });
 
     // let playerTeam = new Team();
@@ -117,7 +117,9 @@ export class Dungeon {
       hero.rolled.effects.forEach(effect => {
         if (hero.target.targetType === TargetType.NONE)
           return;
-        if (effect.keywords.includes(EffectKeyword.TARGET_SELF))
+        if (effect.keywords.includes(EffectKeyword.TARGET_ALL_ALLIES))
+          team.heroes.forEach(allyHero => allyHero.addPendingDiceEffects([effect]));
+        else if (effect.keywords.includes(EffectKeyword.TARGET_SELF))
           hero.addPendingDiceEffects([effect]);
         else
           this.teams[hero.target.team].heroes[hero.target.hero].addPendingDiceEffects([effect]);

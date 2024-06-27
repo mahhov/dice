@@ -53,7 +53,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
     ];
-    let hero = new Hero(diceSides, 3);
+    let hero = new Hero(diceSides, 4);
     hero.heroUi.setPortrait('../resources/hero/knight.png');
     return hero;
   }
@@ -72,12 +72,29 @@ export class Hero {
     return hero;
   }
 
+  static createBard() {
+    let diceSides = [
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES]), new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+      new DiceSide([new Effect(2, [EffectKeyword.HEAL, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+      new DiceSide([new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+      new DiceSide([], TargetType.NONE),
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+    ];
+    let hero = new Hero(diceSides, 3);
+    hero.heroUi.setPortrait('../resources/hero/snake.png');
+    return hero;
+  }
+
   private static mapDiceSideToTexturePathValueTuple(diceSide: DiceSide): [string, number] {
     let effectKeywords = diceSide.effects.flatMap(effect => effect.keywords);
     let value = diceSide.effects[0]?.value || 0;
 
     if (effectKeywords.includes(EffectKeyword.DAMAGE) && effectKeywords.includes(EffectKeyword.SHIELD))
       return ['../resources/dice/damageAndShield.png', value];
+
+    if (effectKeywords.includes(EffectKeyword.SHIELD) && effectKeywords.includes(EffectKeyword.HEAL))
+      return ['../resources/dice/shieldAndHeal.png', value];
 
     if (effectKeywords.includes(EffectKeyword.MAX_HEALTH))
       return ['../resources/dice/maxHealth.png', value];
@@ -165,7 +182,7 @@ export class Hero {
       healthRemaining: healthPoison.protectionRemaining,
 
       newHealth: healthHeal,
-      missingMaxHealth: maxHealth - healthPoison.protectionRemaining - healthPoison.protectionLost - healthDamage.protectionLost - healPoison.protectionLost - healDamage.protectionLost,
+      missingMaxHealth: maxHealth - healthPoison.protectionRemaining - healPoison.protectionRemaining - healthPoison.protectionLost - healPoison.protectionLost - healthDamage.protectionLost - healDamage.protectionLost,
     };
   }
 
@@ -193,6 +210,21 @@ export class Hero {
 
   updateUi() {
     let proposal = this.peekPendingDiceEffects();
+
+    let total = [
+      proposal.healthRemaining,
+      proposal.healRemaining,
+      proposal.healthLostPoison,
+      proposal.healLostPoison,
+      proposal.healthLostDamage,
+      proposal.healLostDamage,
+      proposal.missingMaxHealth,
+    ].reduce((sum, v) => sum + v);
+    if (total !== this.getEffectSum(EffectKeyword.MAX_HEALTH)) {
+      debugger;
+      this.peekPendingDiceEffects();
+    }
+
     this.heroUi.setHearts([
       [proposal.healthRemaining, Color.RED_HSL, Color.RED_HSL],
       [proposal.healRemaining, Color.PURPLE_HSL, Color.PURPLE_HSL],

@@ -12,7 +12,7 @@ export const Color = {
   WHITE: '#fff',
 
   RED_HSL: 'hsl(347,71%,55%)',
-  PURPLE_HSL: 'hsl(270,71%,55%)',
+  PURPLE_HSL: 'hsl(292,71%,55%)',
   GREEN_HSL: 'hsl(122,71%,38%)',
   ORANGE_HSL: 'hsl(31,71%,55%)',
   LIGHT_RED_HSL: 'hsl(347,71%,80%)',

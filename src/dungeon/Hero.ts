@@ -265,7 +265,7 @@ export class Hero {
       [proposal.shieldRemaining, Color.BLUE_HSL, Color.BLUE_HSL],
       [proposal.shieldLostDamage, Color.LIGHT_BLUE_HSL, Color.NONE],
     ]);
-    this.heroUi.setDiceSides(this.dice.map(Hero.mapDiceSideToTexturePathValueTuple));
-    this.heroUi.setDice(Hero.mapDiceSideToTexturePathValueTuple(this.rolled));
+    this.heroUi.setSmallDiceSides(this.dice.map(Hero.mapDiceSideToTexturePathValueTuple));
+    this.heroUi.setBigDiceSide(Hero.mapDiceSideToTexturePathValueTuple(this.rolled));
   }
 }

@@ -1,6 +1,5 @@
 import * as PIXI from 'pixi.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
-import {ImageButton} from '../../ui/ImageButton.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect} from '../../ui/Rect.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
@@ -13,17 +12,14 @@ import {
   heroSize,
   margin,
 } from './constants.js';
-import {DiceValueUi} from './DiceValueUi.js';
+import {DiceSideUi} from './DiceSideUi.js';
 
 export class HeroUi extends FlowGrid {
   private readonly outlineButton: SelectableButton2;
   private readonly portraitImageButton: ImageUi2;
   private readonly heartGrid = new FlowGrid();
-  private readonly diceSideImageButtons: ImageButton[] = [];
-  private readonly diceSideValues: DiceValueUi[] = [];
-  private readonly diceImageButton: ImageUi2;
-  private readonly diceTargetImageButton2: ImageUi2;
-  private readonly diceValue: DiceValueUi;
+  private readonly smallDiceSides: DiceSideUi[] = [];
+  private readonly bigDiceSide: DiceSideUi;
 
   constructor() {
     super(margin.setY(0));
@@ -49,7 +45,7 @@ export class HeroUi extends FlowGrid {
     this.setHearts([[0, Color.NONE, Color.NONE]]);
 
 
-    // dice sides
+    // small dice
     let diceSideGrid = new FlowGrid();
     diceSideGrid.addWhitespace(diceSideSize);
     this.addDiceSideUi(diceSideGrid);
@@ -64,14 +60,9 @@ export class HeroUi extends FlowGrid {
     diceSideGrid.generate();
     this.addUi(diceSideGrid, diceSideGrid.size, margin.x * 4);
 
-    // dice
-    this.diceImageButton = new ImageUi2(heroLargeRectSize);
-    this.addUi(this.diceImageButton, new Vector());
-    this.diceValue = new DiceValueUi();
-    this.addUi(this.diceValue, new Vector(), 0);
-    this.addUi(new Rect(new Vector(), heroLargeRectSize, Color.ORANGE, Color.NONE), new Vector(), 0);
-    this.diceTargetImageButton2 = new ImageUi2(heroLargeRectSize.scale(.4));
-    this.addUi(this.diceTargetImageButton2, heroLargeRectSize.scale(.4), heroLargeRectSize.scale(.6).x);
+    // big dice
+    this.bigDiceSide = new DiceSideUi(heroLargeRectSize);
+    this.addUi(this.bigDiceSide, heroLargeRectSize);
 
     // end padding
     this.addWhitespace(margin.setY(0));
@@ -79,24 +70,14 @@ export class HeroUi extends FlowGrid {
     this.generate();
   }
 
-  set selectable(selectable: boolean) {
-    this.outlineButton.enabled = selectable;
-  }
-
   set selected(selected: boolean) {
     this.outlineButton.selected = selected;
   }
 
   private addDiceSideUi(grid: FlowGrid) {
-    let imageButton = new ImageButton(new Vector(), diceSideSize, new Vector());
-    this.diceSideImageButtons.push(imageButton);
-    grid.addUi(imageButton, new Vector(), 0);
-
-    let diceValue = new DiceValueUi();
-    this.diceSideValues.push(diceValue);
-    grid.addUi(diceValue, new Vector(), 0);
-
-    grid.addUi(new Rect(new Vector(), diceSideSize, Color.ORANGE, Color.NONE), diceSideSize);
+    let diceSide = new DiceSideUi(diceSideSize);
+    this.smallDiceSides.push(diceSide);
+    grid.addUi(diceSide, diceSideSize);
   }
 
   setPortrait(texturePath: string) {
@@ -117,16 +98,17 @@ export class HeroUi extends FlowGrid {
     this.heartGrid.generate();
   }
 
-  setDiceSides(texturePathValueTuples: [string, string, number][]) {
+  setSmallDiceSides(texturePathValueTuples: [string, string, number][]) {
     texturePathValueTuples.forEach((tuple, i) => {
-      this.diceSideImageButtons[i].texturePath = tuple[0];
-      this.diceSideValues[i].value = tuple[2];
+      this.smallDiceSides[i].texturePath = tuple[0];
+      this.smallDiceSides[i].value = tuple[2];
+      this.smallDiceSides[i].targetTexturePath = tuple[1];
     });
   }
 
-  setDice(texturePathValueTuple: [string, string, number]) {
-    this.diceImageButton.texturePath = texturePathValueTuple[0];
-    this.diceTargetImageButton2.texturePath = texturePathValueTuple[1];
-    this.diceValue.value = texturePathValueTuple[2];
+  setBigDiceSide(texturePathValueTuple: [string, string, number]) {
+    this.bigDiceSide.texturePath = texturePathValueTuple[0];
+    this.bigDiceSide.value = texturePathValueTuple[2];
+    this.bigDiceSide.targetTexturePath = texturePathValueTuple[1];
   }
 }

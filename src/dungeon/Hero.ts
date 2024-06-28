@@ -7,15 +7,15 @@ import {Color} from './ui/constants.js';
 import {HeroUi} from './ui/HeroUi.js';
 
 export class Hero {
-  readonly dice: DiceSide[];
+  readonly diceSides: DiceSide[];
   private effects: EffectList = new EffectList();
   private pendingEffects: EffectList = new EffectList();
   private rolledI: number = 0;
   target: Target = new Target();
   readonly heroUi: HeroUi = new HeroUi();
 
-  constructor(dice: DiceSide[], maxHealth: number) {
-    this.dice = dice;
+  constructor(diceSides: DiceSide[], maxHealth: number) {
+    this.diceSides = diceSides;
     this.effects.push([
       new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]),
       new Effect(maxHealth, [EffectKeyword.HEALTH]),
@@ -23,7 +23,7 @@ export class Hero {
   }
 
   get rolled(): DiceSide {
-    return this.dice[this.rolledI];
+    return this.diceSides[this.rolledI];
   }
 
   get rolledWithPendingDiceEffects(): DiceSide {
@@ -120,45 +120,6 @@ export class Hero {
     let hero = new Hero(diceSides, 5);
     hero.heroUi.setPortrait('../resources/hero/giant.png');
     return hero;
-  }
-
-  private static mapDiceSideToTexturePathValueTuple(diceSide: DiceSide): [string, string, number] {
-    let effectKeywords = diceSide.effects.flatMap(effect => effect.keywords);
-    let value = diceSide.effects[0]?.value || 0;
-
-    let texturePath;
-    if (effectKeywords.includes(EffectKeyword.DAMAGE) && effectKeywords.includes(EffectKeyword.SHIELD))
-      texturePath = '../resources/dice/damageAndShield.png';
-    else if (effectKeywords.includes(EffectKeyword.SHIELD) && effectKeywords.includes(EffectKeyword.HEAL))
-      texturePath = '../resources/dice/shieldAndHeal.png';
-    else if (effectKeywords.includes(EffectKeyword.MAX_HEALTH))
-      texturePath = '../resources/dice/maxHealth.png';
-    else if (effectKeywords.includes(EffectKeyword.HEALTH))
-      texturePath = '../resources/dice/health.png';
-    else if (effectKeywords.includes(EffectKeyword.DAMAGE))
-      texturePath = '../resources/dice/damage.png';
-    else if (effectKeywords.includes(EffectKeyword.SHIELD))
-      texturePath = '../resources/dice/shield.png';
-    else if (effectKeywords.includes(EffectKeyword.HEAL))
-      texturePath = '../resources/dice/heal.png';
-    else if (effectKeywords.includes(EffectKeyword.POISON))
-      texturePath = '../resources/dice/poison.png';
-    else if (effectKeywords.includes(EffectKeyword.STUN))
-      texturePath = '../resources/dice/stun.png';
-    else
-      texturePath = '../resources/dice/x.png';
-
-    let targetTexturePath = '';
-    if (effectKeywords.includes(EffectKeyword.TARGET_CLEAVE))
-      targetTexturePath = '../resources/dice/targetCleave.png';
-    else if (effectKeywords.includes(EffectKeyword.TARGET_ALL_ENEMIES))
-      targetTexturePath = '../resources/dice/targetAllEnemies.png';
-    else if (effectKeywords.includes(EffectKeyword.TARGET_ALL_ALLIES))
-      targetTexturePath = '../resources/dice/targetAllAllies.png';
-    else if (effectKeywords.includes(EffectKeyword.TARGET_ALL))
-      targetTexturePath = '../resources/dice/targetAll.png';
-
-    return [texturePath, targetTexturePath, value];
   }
 
   roll() {
@@ -292,7 +253,7 @@ export class Hero {
       [proposal.shieldRemaining, Color.BLUE_HSL, Color.BLUE_HSL],
       [proposal.shieldLostDamage, Color.LIGHT_BLUE_HSL, Color.NONE],
     ]);
-    this.heroUi.setSmallDiceSides(this.dice.map(Hero.mapDiceSideToTexturePathValueTuple));
-    this.heroUi.setBigDiceSide(Hero.mapDiceSideToTexturePathValueTuple(this.rolled));
+    this.heroUi.setSmallDiceSides(this.diceSides.map(dice => Effect.texturePathValueTuple(dice.effects)));
+    this.heroUi.setBigDiceSide(Effect.texturePathValueTuple(this.rolled.effects));
   }
 }

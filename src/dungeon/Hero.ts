@@ -26,6 +26,13 @@ export class Hero {
     return this.dice[this.rolledI];
   }
 
+  get rolledWithPendingDiceEffects(): DiceSide {
+    let proposal = this.peekPendingDiceEffects();
+    if (proposal.disabled)
+      return new DiceSide([], TargetType.NONE);
+    return this.rolled;
+  }
+
   private get combinedEffects(): EffectList {
     return this.effects.concat(this.pendingEffects.effects);
   }
@@ -100,6 +107,21 @@ export class Hero {
     return hero;
   }
 
+  static createGiant() {
+    let enrage = new Effect(1, [EffectKeyword.ENRAGE]);
+    let diceSides = [
+      new DiceSide([new Effect(1, [EffectKeyword.STUN])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.STUN]), enrage], TargetType.OTHER_TEAM),
+    ];
+    let hero = new Hero(diceSides, 5);
+    hero.heroUi.setPortrait('../resources/hero/giant.png');
+    return hero;
+  }
+
   private static mapDiceSideToTexturePathValueTuple(diceSide: DiceSide): [string, string, number] {
     let effectKeywords = diceSide.effects.flatMap(effect => effect.keywords);
     let value = diceSide.effects[0]?.value || 0;
@@ -121,6 +143,8 @@ export class Hero {
       texturePath = '../resources/dice/heal.png';
     else if (effectKeywords.includes(EffectKeyword.POISON))
       texturePath = '../resources/dice/poison.png';
+    else if (effectKeywords.includes(EffectKeyword.STUN))
+      texturePath = '../resources/dice/stun.png';
     else
       texturePath = '../resources/dice/x.png';
 
@@ -212,6 +236,8 @@ export class Hero {
 
       newHealth: healthHeal,
       missingMaxHealth: maxHealth - healthPoison.protectionRemaining - healPoison.protectionRemaining - healthPoison.protectionLost - healPoison.protectionLost - healthDamage.protectionLost - healDamage.protectionLost,
+
+      disabled: healthHeal <= 0 || this.getEffectSum(EffectKeyword.STUN),
     };
   }
 
@@ -225,6 +251,7 @@ export class Hero {
     this.removeEffect(EffectKeyword.SHIELD);
     this.removeEffect(EffectKeyword.HEAL);
     this.removeEffect(EffectKeyword.DAMAGE);
+    this.removeEffect(EffectKeyword.STUN);
 
     this.effects.push([new Effect(proposal.newHealth, [EffectKeyword.HEALTH])]);
   }

@@ -6,8 +6,10 @@ export enum EffectKeyword {
   SHIELD,
   HEAL,
   POISON,
+  STUN,
+  ENRAGE,
 
-  // Target
+  // Who
   TARGET_SELF,
   TARGET_CLEAVE,
   TARGET_ALL_ENEMIES,
@@ -20,11 +22,6 @@ export enum EffectKeyword {
   // ON_HEALTH_BECOMES,
   // ON_HEALTH_IS,
 }
-
-// todo test:
-//   poison all allies & enemies
-//   enemy that enrages
-//   stun
 
 export class Effect {
   value: number;

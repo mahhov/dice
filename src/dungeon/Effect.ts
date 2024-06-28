@@ -9,12 +9,12 @@ export enum EffectKeyword {
 
   // Target
   TARGET_SELF,
-  // TARGET_CLEAVE,
-  // TARGET_ALL_ENEMIES,
+  TARGET_CLEAVE,
+  TARGET_ALL_ENEMIES,
   TARGET_ALL_ALLIES,
-  // TARGET_ALL,
-  //
-  // // When
+  TARGET_ALL,
+
+  // When
   // ON_TURN_END,
   // ON_DAMAGE_RECEIVED,
   // ON_HEALTH_BECOMES,
@@ -22,8 +22,6 @@ export enum EffectKeyword {
 }
 
 // todo test:
-//   damage & shield self
-//   damage cleave
 //   poison all allies & enemies
 //   enemy that enrages
 //   stun

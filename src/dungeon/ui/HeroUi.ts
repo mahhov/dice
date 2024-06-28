@@ -22,6 +22,7 @@ export class HeroUi extends FlowGrid {
   private readonly diceSideImageButtons: ImageButton[] = [];
   private readonly diceSideValues: DiceValueUi[] = [];
   private readonly diceImageButton: ImageUi2;
+  private readonly diceTargetImageButton2: ImageUi2;
   private readonly diceValue: DiceValueUi;
 
   constructor() {
@@ -68,7 +69,9 @@ export class HeroUi extends FlowGrid {
     this.addUi(this.diceImageButton, new Vector());
     this.diceValue = new DiceValueUi();
     this.addUi(this.diceValue, new Vector(), 0);
-    this.addUi(new Rect(new Vector(), heroLargeRectSize, Color.ORANGE, Color.NONE), heroLargeRectSize, 0);
+    this.addUi(new Rect(new Vector(), heroLargeRectSize, Color.ORANGE, Color.NONE), new Vector(), 0);
+    this.diceTargetImageButton2 = new ImageUi2(heroLargeRectSize.scale(.4));
+    this.addUi(this.diceTargetImageButton2, heroLargeRectSize.scale(.4), heroLargeRectSize.scale(.6).x);
 
     // end padding
     this.addWhitespace(margin.setY(0));
@@ -114,15 +117,16 @@ export class HeroUi extends FlowGrid {
     this.heartGrid.generate();
   }
 
-  setDiceSides(texturePathValueTuples: [string, number][]) {
+  setDiceSides(texturePathValueTuples: [string, string, number][]) {
     texturePathValueTuples.forEach((tuple, i) => {
       this.diceSideImageButtons[i].texturePath = tuple[0];
-      this.diceSideValues[i].value = tuple[1];
+      this.diceSideValues[i].value = tuple[2];
     });
   }
 
-  setDice(texturePathValueTuple: [string, number]) {
+  setDice(texturePathValueTuple: [string, string, number]) {
     this.diceImageButton.texturePath = texturePathValueTuple[0];
-    this.diceValue.value = texturePathValueTuple[1];
+    this.diceTargetImageButton2.texturePath = texturePathValueTuple[1];
+    this.diceValue.value = texturePathValueTuple[2];
   }
 }

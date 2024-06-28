@@ -86,46 +86,75 @@ export class Hero {
     return hero;
   }
 
-  private static mapDiceSideToTexturePathValueTuple(diceSide: DiceSide): [string, number] {
+  static createRock() {
+    let diceSides = [
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL_ENEMIES])], TargetType.SELF),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(3, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.SELF),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
+    ];
+    let hero = new Hero(diceSides, 5);
+    hero.heroUi.setPortrait('../resources/hero/rock.png');
+    return hero;
+  }
+
+  private static mapDiceSideToTexturePathValueTuple(diceSide: DiceSide): [string, string, number] {
     let effectKeywords = diceSide.effects.flatMap(effect => effect.keywords);
     let value = diceSide.effects[0]?.value || 0;
 
+    let texturePath;
     if (effectKeywords.includes(EffectKeyword.DAMAGE) && effectKeywords.includes(EffectKeyword.SHIELD))
-      return ['../resources/dice/damageAndShield.png', value];
+      texturePath = '../resources/dice/damageAndShield.png';
+    else if (effectKeywords.includes(EffectKeyword.SHIELD) && effectKeywords.includes(EffectKeyword.HEAL))
+      texturePath = '../resources/dice/shieldAndHeal.png';
+    else if (effectKeywords.includes(EffectKeyword.MAX_HEALTH))
+      texturePath = '../resources/dice/maxHealth.png';
+    else if (effectKeywords.includes(EffectKeyword.HEALTH))
+      texturePath = '../resources/dice/health.png';
+    else if (effectKeywords.includes(EffectKeyword.DAMAGE))
+      texturePath = '../resources/dice/damage.png';
+    else if (effectKeywords.includes(EffectKeyword.SHIELD))
+      texturePath = '../resources/dice/shield.png';
+    else if (effectKeywords.includes(EffectKeyword.HEAL))
+      texturePath = '../resources/dice/heal.png';
+    else if (effectKeywords.includes(EffectKeyword.POISON))
+      texturePath = '../resources/dice/poison.png';
+    else
+      texturePath = '../resources/dice/x.png';
 
-    if (effectKeywords.includes(EffectKeyword.SHIELD) && effectKeywords.includes(EffectKeyword.HEAL))
-      return ['../resources/dice/shieldAndHeal.png', value];
+    let targetTexturePath = '';
+    if (effectKeywords.includes(EffectKeyword.TARGET_CLEAVE))
+      targetTexturePath = '../resources/dice/targetCleave.png';
+    else if (effectKeywords.includes(EffectKeyword.TARGET_ALL_ENEMIES))
+      targetTexturePath = '../resources/dice/targetAllEnemies.png';
+    else if (effectKeywords.includes(EffectKeyword.TARGET_ALL_ALLIES))
+      targetTexturePath = '../resources/dice/targetAllAllies.png';
+    else if (effectKeywords.includes(EffectKeyword.TARGET_ALL))
+      targetTexturePath = '../resources/dice/targetAll.png';
 
-    if (effectKeywords.includes(EffectKeyword.MAX_HEALTH))
-      return ['../resources/dice/maxHealth.png', value];
-    if (effectKeywords.includes(EffectKeyword.HEALTH))
-      return ['../resources/dice/health.png', value];
-    if (effectKeywords.includes(EffectKeyword.DAMAGE))
-      return ['../resources/dice/damage.png', value];
-    if (effectKeywords.includes(EffectKeyword.SHIELD))
-      return ['../resources/dice/shield.png', value];
-    if (effectKeywords.includes(EffectKeyword.HEAL))
-      return ['../resources/dice/heal.png', value];
-    if (effectKeywords.includes(EffectKeyword.POISON))
-      return ['../resources/dice/poison.png', value];
-
-    return ['../resources/dice/x.png', 0];
+    return [texturePath, targetTexturePath, value];
   }
 
   roll() {
     this.rolledI = randInt(6);
   }
 
-  targetRandom(teams: Team[], selfTeam: number) {
+  targetRandom(teams: Team[], selfTeam: number, selfHero: number, cleave: boolean) {
+    let cleaveN = cleave ? 1 : 0;
     switch (this.rolled.targetType) {
       case TargetType.NONE:
         this.target = new Target(this.rolled.targetType, 0, 0);
         break;
+      case TargetType.SELF:
+        this.target = new Target(this.rolled.targetType, selfTeam, selfHero);
+        break;
       case TargetType.SAME_TEAM:
-        this.target = new Target(this.rolled.targetType, selfTeam, randInt(teams[selfTeam].heroes.length));
+        this.target = new Target(this.rolled.targetType, selfTeam, randInt(teams[selfTeam].heroes.length - cleaveN, cleaveN));
         break;
       case TargetType.OTHER_TEAM:
-        this.target = new Target(this.rolled.targetType, 1 - selfTeam, randInt(teams[1 - selfTeam].heroes.length));
+        this.target = new Target(this.rolled.targetType, 1 - selfTeam, randInt(teams[1 - selfTeam].heroes.length - cleaveN, cleaveN));
         break;
     }
   }

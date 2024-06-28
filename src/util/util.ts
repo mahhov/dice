@@ -1,8 +1,8 @@
 export const epsilon = 1e-5;
 
-export const rand = (a: number = 1, b: number = 0) => (1 - Math.random()) * (b - a) + a;
+export const rand = (max: number = 1, min: number = 0) => (1 - Math.random()) * (min - max) + max;
 
-export const randInt = (a: number = 1, b: number = 0) => Math.floor(rand(a, b));
+export const randInt = (max: number = 1, min: number = 0) => Math.floor(rand(max, min));
 
 export const randPick = <T>(a: T[]): T => a[randInt(a.length)];
 

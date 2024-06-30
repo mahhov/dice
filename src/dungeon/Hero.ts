@@ -1,4 +1,4 @@
-import {randInt} from '../util/util.js';
+import {randInt, randPick} from '../util/util.js';
 import {DiceSide} from './DiceSide.js';
 import {Effect, EffectKeyword, EffectList} from './Effect.js';
 import {Target, TargetType} from './Target.js';
@@ -35,6 +35,10 @@ export class Hero {
 
   private get combinedEffects(): EffectList {
     return this.effects.concat(this.pendingEffects.effects);
+  }
+
+  private get isDead() {
+    return this.getEffectSum(EffectKeyword.HEALTH) <= 0;
   }
 
   static createPeasant() {
@@ -127,7 +131,6 @@ export class Hero {
   }
 
   targetRandom(teams: Team[], selfTeam: number, selfHero: number, cleave: boolean) {
-    let cleaveN = cleave ? 1 : 0;
     switch (this.rolled.targetType) {
       case TargetType.NONE:
         this.target = new Target(this.rolled.targetType, 0, 0);
@@ -136,10 +139,21 @@ export class Hero {
         this.target = new Target(this.rolled.targetType, selfTeam, selfHero);
         break;
       case TargetType.SAME_TEAM:
-        this.target = new Target(this.rolled.targetType, selfTeam, randInt(teams[selfTeam].heroes.length - cleaveN, cleaveN));
-        break;
       case TargetType.OTHER_TEAM:
-        this.target = new Target(this.rolled.targetType, 1 - selfTeam, randInt(teams[1 - selfTeam].heroes.length - cleaveN, cleaveN));
+        let targetTeam = this.rolled.targetType === TargetType.SAME_TEAM ? selfTeam : 1 - selfTeam;
+        let targetHeroLives = teams[targetTeam].heroes
+            .map((hero, i, a) => {
+              if (hero.isDead)
+                return [0, i];
+              if (!a[i - 1] || a[i - 1].isDead || !a[i + 1] || a[i + 1].isDead)
+                return [1, i];
+              return [2, i];
+            }); // 0 = dead, 1 = alive but edge, 2 = alive
+        targetHeroLives = cleave && targetHeroLives.filter(([life]) => life === 2).length ?
+            targetHeroLives.filter(([life]) => life === 2) :
+            targetHeroLives.filter(([life]) => life !== 0);
+        let targetHero = randPick(targetHeroLives)?.[1] || 0;
+        this.target = new Target(this.rolled.targetType, targetTeam, targetHero);
         break;
     }
   }
@@ -226,21 +240,11 @@ export class Hero {
   }
 
   updateUi() {
-    let proposal = this.peekPendingDiceEffects();
+    // todo death:
+    //   dead heroes shouldn't roll or be clickable
+    //   dying heroes should be targetable, roll, and be clickable
 
-    let total = [
-      proposal.healthRemaining,
-      proposal.healRemaining,
-      proposal.healthLostPoison,
-      proposal.healLostPoison,
-      proposal.healthLostDamage,
-      proposal.healLostDamage,
-      proposal.missingMaxHealth,
-    ].reduce((sum, v) => sum + v);
-    if (total !== this.getEffectSum(EffectKeyword.MAX_HEALTH)) {
-      debugger;
-      this.peekPendingDiceEffects();
-    }
+    let proposal = this.peekPendingDiceEffects();
 
     this.heroUi.setHearts([
       [proposal.healthRemaining, Color.RED_HSL, Color.RED_HSL],
@@ -254,6 +258,9 @@ export class Hero {
       [proposal.shieldLostDamage, Color.LIGHT_BLUE_HSL, Color.NONE],
     ]);
     this.heroUi.setSmallDiceSides(this.diceSides.map(dice => Effect.texturePathValueTuple(dice.effects)));
-    this.heroUi.setBigDiceSide(Effect.texturePathValueTuple(this.rolled.effects));
+    if (this.isDead)
+      this.heroUi.setBigDiceSide(['../resources/skull.png', '', 0]);
+    else
+      this.heroUi.setBigDiceSide(Effect.texturePathValueTuple(this.rolled.effects));
   }
 }

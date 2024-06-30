@@ -51,7 +51,7 @@ export class Dungeon {
     this.dungeonUi.addListener('click-hero', (teamI: number, heroI: number) => {
       if (this.stage !== Stage.PLAYER_TARGETING)
         return;
-      if (this.selectedHero.targetType === TargetType.NONE && !teamI)
+      if (this.selectedHero.targetType === TargetType.NONE && !teamI && !this.teams[0].heroes[heroI].isDead)
         this.selectedHero = new Target(TargetType.SAME_TEAM, 0, heroI);
       else if (this.selectedHero.targetType === TargetType.SAME_TEAM) {
         let selectedHero = this.teams[0].heroes[this.selectedHero.hero];
@@ -60,7 +60,7 @@ export class Dungeon {
             heroI === this.selectedHero.hero && selectedHero.rolled.targetType == TargetType.SELF ?
                 TargetType.SELF :
                 TargetType.SAME_TEAM;
-        selectedHero.target = targetType === selectedHero.rolled.targetType ?
+        selectedHero.target = targetType === selectedHero.rolled.targetType && !this.teams[teamI].heroes[heroI].isDead ?
             new Target(targetType, teamI, heroI) :
             new Target();
         this.setPendingDiceEffects();
@@ -93,10 +93,12 @@ export class Dungeon {
         this.teams[1].heroes.forEach(hero => hero.roll());
         break;
       case Stage.OPPONENT_TARGETING:
-        this.teams[1].heroes.forEach((hero, i) => {
-          let cleave = hero.rolled.effects.some(effect => effect.keywords.includes(EffectKeyword.TARGET_CLEAVE));
-          hero.targetRandom(this.teams, 1, i, cleave);
-        });
+        this.teams[1].heroes
+            .filter(hero => !hero.isDead)
+            .forEach((hero, i) => {
+              let cleave = hero.rolled.effects.some(effect => effect.keywords.includes(EffectKeyword.TARGET_CLEAVE));
+              hero.targetRandom(this.teams, 1, i, cleave);
+            });
         this.setPendingDiceEffects();
         break;
       case Stage.PLAYER_ROLLING:

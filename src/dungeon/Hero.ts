@@ -37,7 +37,7 @@ export class Hero {
     return this.effects.concat(this.pendingEffects.effects);
   }
 
-  private get isDead() {
+  get isDead() {
     return this.getEffectSum(EffectKeyword.HEALTH) <= 0;
   }
 
@@ -240,10 +240,6 @@ export class Hero {
   }
 
   updateUi() {
-    // todo death:
-    //   dead heroes shouldn't roll or be clickable
-    //   dying heroes should be targetable, roll, and be clickable
-
     let proposal = this.peekPendingDiceEffects();
 
     this.heroUi.setHearts([

@@ -13,8 +13,10 @@ export class Hero {
   private rolledI: number = 0;
   target: Target = new Target();
   readonly heroUi: HeroUi = new HeroUi();
+  private readonly portraitTexturePath: string;
 
-  constructor(diceSides: DiceSide[], maxHealth: number) {
+  constructor(portraitTexturePath: string, diceSides: DiceSide[], maxHealth: number) {
+    this.portraitTexturePath = portraitTexturePath;
     this.diceSides = diceSides;
     this.effects.push([
       new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]),
@@ -50,8 +52,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
     ];
-    let hero = new Hero(diceSides, 3);
-    hero.heroUi.setPortrait('../resources/hero/peasant.png');
+    let hero = new Hero('../resources/hero/peasant.png', diceSides, 3);
     return hero;
   }
 
@@ -64,8 +65,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
     ];
-    let hero = new Hero(diceSides, 4);
-    hero.heroUi.setPortrait('../resources/hero/knight.png');
+    let hero = new Hero('../resources/hero/knight.png', diceSides, 4);
     return hero;
   }
 
@@ -78,8 +78,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([], TargetType.NONE),
     ];
-    let hero = new Hero(diceSides, 2);
-    hero.heroUi.setPortrait('../resources/hero/snake.png');
+    let hero = new Hero('../resources/hero/snake.png', diceSides, 2);
     return hero;
   }
 
@@ -92,8 +91,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
     ];
-    let hero = new Hero(diceSides, 3);
-    hero.heroUi.setPortrait('../resources/hero/snake.png');
+    let hero = new Hero('../resources/hero/snake.png', diceSides, 3);
     return hero;
   }
 
@@ -106,23 +104,21 @@ export class Hero {
       new DiceSide([new Effect(3, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.SELF),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
     ];
-    let hero = new Hero(diceSides, 5);
-    hero.heroUi.setPortrait('../resources/hero/rock.png');
+    let hero = new Hero('../resources/hero/rock.png', diceSides, 5);
     return hero;
   }
 
   static createGiant() {
     let enrage = new Effect(1, [EffectKeyword.ENRAGE]);
     let diceSides = [
-      new DiceSide([new Effect(1, [EffectKeyword.STUN])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN])], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(3, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE]), enrage], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(3, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.STUN]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.OTHER_TEAM),
     ];
-    let hero = new Hero(diceSides, 5);
-    hero.heroUi.setPortrait('../resources/hero/giant.png');
+    let hero = new Hero('../resources/hero/giant.png', diceSides, 5);
     return hero;
   }
 
@@ -240,8 +236,14 @@ export class Hero {
   }
 
   updateUi() {
-    let proposal = this.peekPendingDiceEffects();
+    if (this.isDead)
+      this.heroUi.setPortrait('../resources/skull.png');
+    else if (this.getEffectSum(EffectKeyword.STUN) > 0)
+      this.heroUi.setPortrait('../resources/dice/stun.png');
+    else
+      this.heroUi.setPortrait(this.portraitTexturePath);
 
+    let proposal = this.peekPendingDiceEffects();
     this.heroUi.setHearts([
       [proposal.healthRemaining, Color.RED_HSL, Color.RED_HSL],
       [proposal.healRemaining, Color.PURPLE_HSL, Color.PURPLE_HSL],
@@ -254,9 +256,6 @@ export class Hero {
       [proposal.shieldLostDamage, Color.LIGHT_BLUE_HSL, Color.NONE],
     ]);
     this.heroUi.setSmallDiceSides(this.diceSides.map(dice => Effect.texturePathValueTuple(dice.effects)));
-    if (this.isDead)
-      this.heroUi.setBigDiceSide(['../resources/skull.png', '', 0]);
-    else
-      this.heroUi.setBigDiceSide(Effect.texturePathValueTuple(this.rolled.effects));
+    this.heroUi.setBigDiceSide(Effect.texturePathValueTuple(this.rolled.effects));
   }
 }

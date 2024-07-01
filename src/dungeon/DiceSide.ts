@@ -25,3 +25,5 @@ export class DiceSide {
 //  +1 to fire effects
 
 // todo ability granting equipment
+
+// todo randomly generated heroes, enemies, equipment

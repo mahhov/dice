@@ -21,7 +21,7 @@ export enum EffectKeyword {
   // ON_DAMAGE_RECEIVED,
   // ON_HEALTH_BECOMES,
   // ON_HEALTH_IS,
-  // ON_NEXT_TURN,
+  ON_NEXT_TURN, // todo
 }
 
 export class Effect {

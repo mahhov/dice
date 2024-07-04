@@ -4,14 +4,7 @@ import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect} from '../../ui/Rect.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Vector} from '../../util/Vector.js';
-import {
-  Color,
-  diceSideSize,
-  heartSize,
-  heroLargeRectSize,
-  heroSize,
-  margin,
-} from './constants.js';
+import {Color, diceSideSize, heartSize, heroLargeRectSize, heroSize, margin} from './constants.js';
 import {DiceSideUi} from './DiceSideUi.js';
 
 export class HeroUi extends FlowGrid {

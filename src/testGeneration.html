@@ -21,126 +21,21 @@
 <div id="output"></div>
 
 <script type="module">
-	import {randInt, randPick} from '../lib/util/util.js';
-
-	let Affinity = {
-		FIRE: 0,
-		WATER: 1,
-		EARTH: 2,
-		AIR: 3,
-		LIGHTNING: 4,
-		ICE: 5,
-		LAVA: 6,
-		PLANT: 7,
-		MIRROR: 8,
-		DARK: 9,
-		LIGHT: 10,
-		TIME: 11,
-		METAL: 12,
-		POISON: 13,
-	};
-
-	class Mod {
-		text;
-		min;
-		max;
-		cost;
-		icon;
-
-		constructor(text, min, max, cost, icon) {
-			this.text = text;
-			this.min = min;
-			this.max = max;
-			this.cost = cost;
-			this.icon = icon;
-		}
-	}
-
-	let AvailableAbilityMods = [
-		new Mod('Do N damage', 1, 8, 1, '🗡️'),
-		new Mod('Do N ranged damage', 1, 6, 2, '🏹'),
-		new Mod('Do N damage, ignore shields', 1, 6, 2, '☄️'),
-		new Mod('Inflict N poison', 1, 3, 3, '☠️'),
-		new Mod('Do N damage, cleave', 1, 4, 2, '🗡️🔱'),
-		new Mod('Do N damage, heal self', 1, 8, 3, '❤️🗡️'),
-		new Mod('Do N damage, shield self', 1, 8, 3, '🛡️🗡️'),
-		new Mod('Heal ally for N', 1, 6, 1, '❤️'),
-		new Mod('Heal ally for N, cleave', 1, 3, 2, '❤️🔱'),
-		new Mod('Shield ally for N', 1, 6, 1, '🛡️'),
-		new Mod('Shield ally for N, cleave', 1, 3, 2, '🛡️🔱'),
-		new Mod('Stun', 1, 1, 3, '🌀'),
-		new Mod('Stun, cleave', 1, 1, 10, '🌀🔱'),
-	];
-
-	let AvailableMods = [
-		new Mod('+N to all attacks', 1, 5, 1),
-		new Mod('xN to all attacks', 2, 3, 3),
-		new Mod('+N max health', 1, 10, 2),
-		new Mod('xN to all poisons', 2, 2, 3),
-		new Mod('+N to all heals', 1, 5, 1),
-		new Mod('xN to all heals', 2, 3, 3),
-		new Mod('+N to all shields', 1, 5, 1),
-		new Mod('xN to all shields', 2, 3, 3),
-
-		new Mod('-N to all incoming attacks', 1, 5, 2),
-		new Mod('/N to all incoming attacks', 2, 3, 6),
-		new Mod('+N to all incoming heals', 1, 5, 2),
-		new Mod('xN to all incoming heals', 2, 3, 6),
-		new Mod('+N to all incoming shields', 1, 5, 2),
-		new Mod('xN to all incoming shields', 2, 3, 6),
-
-		new Mod('+N to all ally attacks', 1, 3, 3),
-		new Mod('xN to all ally attacks', 2, 2, 6),
-		new Mod('+N max health to all allies', 1, 5, 6),
-		new Mod('+N poison to all attacks', 1, 3, 1),
-
-		new Mod('Attacks bypass shields; attacks also hurt self', 1, 1, 20),
-		new Mod('Attacks heal self; x0 other sources of healing', 1, 1, 20),
-		new Mod('x2 max health; x0 damage', 1, 1, 20),
-		new Mod('x4 to all attacks, heals, and shields; can only equip 1 ability', 1, 1, 20),
-		new Mod('All attacks cleave; 1 self damage per turn', 1, 1, 20),
-	];
-
-	let pickMods = availableMods => {
-		let level = randInt(Math.max(Number(document.querySelector('#max-level').value) / 2, 1), 1);
-		let mods = [];
-		let points = level;
-		for (let i = 0; i < 100; i++) {
-			let possibleMods = availableMods
-				.filter(availableMod => mods.every(mod => mod[0] !== availableMod.text))
-				.filter(availableMod => availableMod.cost * availableMod.min <= points);
-			if (!possibleMods.length)
-				break;
-			let newMod = randPick(possibleMods);
-			let value = randInt(newMod.min, Math.min(newMod.max, points / newMod.cost));
-			let cost = value * newMod.cost;
-			points -= cost;
-			let duplicate = mods.find(mod => mod[0] === newMod.text);
-			if (duplicate) {
-				duplicate[1] += value;
-				duplicate[2] += cost;
-			} else
-				mods.push({text: newMod.text, value, cost, icon: newMod.icon});
-		}
-		mods = mods.sort((a, b) => b[2] - a[2]);
-		let actualLevel = level - points;
-		return {mods, level, actualLevel};
-	};
+	import {Item} from '../lib/dungeon/Item.js';
 
 	let generatePre = () => {
-		let abilityModPicks = pickMods(AvailableAbilityMods);
-		let modPicks = pickMods(AvailableMods);
+		let level = Number(document.querySelector('#max-level').value);
+		let item = Item.generateItem(level);
 
 		let pre = document.createElement('pre');
-		pre.textContent += `${abilityModPicks.mods[0]?.icon}\n`;
-		pre.textContent += `Total level: ${abilityModPicks.level + modPicks.level} (${abilityModPicks.actualLevel + modPicks.actualLevel})\n`;
-		pre.textContent += `  Abilities: ${abilityModPicks.level} (${abilityModPicks.actualLevel})\n`;
-		pre.textContent += `  Stats: ${modPicks.level} (${modPicks.actualLevel})\n`;
-		pre.textContent += `\n`;
-		abilityModPicks.mods.forEach(mod => pre.textContent += `${mod.text.replace(/N/, mod.value)} (${mod.cost})\n`);
-		pre.textContent += `\n`;
-		modPicks.mods.forEach(mod => pre.textContent += `${mod.text.replace(/N/, mod.value)} (${mod.cost})\n`);
-		return {pre, level: abilityModPicks.level + modPicks.level};
+		pre.textContent = [
+			`${item.name} ${item.icon} ${item.level}`,
+			'',
+			...item.abilities.map(ability => Item.textWithValue(ability.core.text, ability.value)),
+			'',
+			...item.stats.map(ability => Item.textWithValue(ability.core.text, ability.value)),
+		].join('\n');
+		return {pre, level: item.level};
 	};
 
 	let generate = () =>

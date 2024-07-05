@@ -6,7 +6,8 @@ export enum EffectKeyword {
   SHIELD,
   HEAL,
   POISON,
-  STUN, // todo for enemies
+  PIERCE, // todo
+  STUN, // todo
   ENRAGE, // todo
 
   // Who

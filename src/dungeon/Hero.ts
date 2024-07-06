@@ -31,6 +31,8 @@ export class Hero {
 
     this.addPendingDiceEffects(new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]));
     this.addPendingDiceEffects(new Effect(this.getEffectSum(EffectKeyword.MAX_HEALTH), [EffectKeyword.HEALTH]));
+    this.effects = this.combinedEffects;
+    this.clearPendingDiceEffects();
   }
 
   static get Peasant() {

@@ -6,6 +6,35 @@ import {Stat, StatTarget} from './Stat.js';
 import {TargetType} from './Target.js';
 
 export class ItemDiceSide {
+  static Blank = new ItemDiceSide('Blank', '', 'Blank',
+      new DiceSide([], TargetType.NONE));
+  static Sword = new ItemDiceSide('Sword', '🗡️', 'Do N damage',
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM));
+  static Bow = new ItemDiceSide('Bow', '🏹', 'Do N ranged damage',
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM));
+  static Spear = new ItemDiceSide('Spear', '☄️', 'Do N damage, ignore shields',
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.PIERCE])], TargetType.OTHER_TEAM));
+  static Dagger = new ItemDiceSide('Dagger', '☠️', 'Inflict N poison',
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.POISON])], TargetType.OTHER_TEAM));
+  static Axe = new ItemDiceSide('Axe', '🗡️🔱', 'Do N damage, cleave',
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM));
+  static Rapier = new ItemDiceSide('Rapier', '❤️🗡️', 'Do N damage, heal self',
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM));
+  static Broadsword = new ItemDiceSide('Broadsword', '🛡️🗡️', 'Do N damage, shield self',
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM));
+  static Potion = new ItemDiceSide('Potion', '❤️', 'Heal ally for N',
+      new DiceSide([new Effect(1, [EffectKeyword.HEAL])], TargetType.SAME_TEAM));
+  static SplashPotion = new ItemDiceSide('Splash Potion', '❤️🔱', 'Heal ally for N, cleave',
+      new DiceSide([new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_CLEAVE])], TargetType.SAME_TEAM));
+  static Shield = new ItemDiceSide('Shield', '🛡️', 'Shield ally for N',
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM));
+  static LargeShield = new ItemDiceSide('Large shield', '🛡️🔱', 'Shield ally for N, cleave',
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_CLEAVE])], TargetType.SAME_TEAM));
+  static Staff = new ItemDiceSide('Staff', '🌀', 'Stun',
+      new DiceSide([new Effect(1, [EffectKeyword.STUN])], TargetType.OTHER_TEAM));
+  static LongStaff = new ItemDiceSide('Long Staff', '🌀🔱', 'Stun, cleave',
+      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM));
+
   readonly name: string;
   readonly icon: string;
   readonly text: string;
@@ -20,62 +49,20 @@ export class ItemDiceSide {
 
   static get pickables(): Pickable<ItemDiceSide>[] {
     return [
-      new Pickable(
-          new ItemDiceSide('', '', 'Blank',
-              new DiceSide([], TargetType.NONE)),
-          1, 1, 1),
-      new Pickable(
-          new ItemDiceSide('Sword', '🗡️', 'Do N damage',
-              new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM)),
-          1, 8, 1),
-      new Pickable(
-          new ItemDiceSide('Bow', '🏹', 'Do N ranged damage',
-              new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM)),
-          1, 6, 2),
-      new Pickable(
-          new ItemDiceSide('Spear', '☄️', 'Do N damage, ignore shields',
-              new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.PIERCE])], TargetType.OTHER_TEAM)),
-          1, 6, 2),
-      new Pickable(
-          new ItemDiceSide('Dagger', '☠️', 'Inflict N poison',
-              new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.POISON])], TargetType.OTHER_TEAM)),
-          1, 3, 3),
-      new Pickable(
-          new ItemDiceSide('Axe', '🗡️🔱', 'Do N damage, cleave',
-              new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM)),
-          1, 4, 2),
-      new Pickable(
-          new ItemDiceSide('Rapier', '❤️🗡️', 'Do N damage, heal self',
-              new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM)),
-          1, 8, 3),
-      new Pickable(
-          new ItemDiceSide('Broadsword', '🛡️🗡️', 'Do N damage, shield self',
-              new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM)),
-          1, 8, 3),
-      new Pickable(
-          new ItemDiceSide('Potion', '❤️', 'Heal ally for N',
-              new DiceSide([new Effect(1, [EffectKeyword.HEAL])], TargetType.SAME_TEAM)),
-          1, 6, 1),
-      new Pickable(
-          new ItemDiceSide('Splash Potion', '❤️🔱', 'Heal ally for N, cleave',
-              new DiceSide([new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_CLEAVE])], TargetType.SAME_TEAM)),
-          1, 3, 2),
-      new Pickable(
-          new ItemDiceSide('Shield', '🛡️', 'Shield ally for N',
-              new DiceSide([new Effect(1, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM)),
-          1, 6, 1),
-      new Pickable(
-          new ItemDiceSide('Large shield', '🛡️🔱', 'Shield ally for N, cleave',
-              new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_CLEAVE])], TargetType.SAME_TEAM)),
-          1, 3, 2),
-      new Pickable(
-          new ItemDiceSide('Staff', '🌀', 'Stun',
-              new DiceSide([new Effect(1, [EffectKeyword.STUN])], TargetType.OTHER_TEAM)),
-          1, 1, 3),
-      new Pickable(
-          new ItemDiceSide('Long Staff', '🌀🔱', 'Stun, cleave',
-              new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM)),
-          1, 1, 10),
+      new Pickable(ItemDiceSide.Blank, 1, 1, 1),
+      new Pickable(ItemDiceSide.Sword, 1, 8, 1),
+      new Pickable(ItemDiceSide.Bow, 1, 6, 2),
+      new Pickable(ItemDiceSide.Spear, 1, 6, 2),
+      new Pickable(ItemDiceSide.Dagger, 1, 3, 3),
+      new Pickable(ItemDiceSide.Axe, 1, 4, 2),
+      new Pickable(ItemDiceSide.Rapier, 1, 8, 3),
+      new Pickable(ItemDiceSide.Broadsword, 1, 8, 3),
+      new Pickable(ItemDiceSide.Potion, 1, 6, 1),
+      new Pickable(ItemDiceSide.SplashPotion, 1, 3, 2),
+      new Pickable(ItemDiceSide.Shield, 1, 6, 1),
+      new Pickable(ItemDiceSide.LargeShield, 1, 3, 2),
+      new Pickable(ItemDiceSide.Staff, 1, 1, 3),
+      new Pickable(ItemDiceSide.LongStaff, 1, 1, 10),
     ];
   }
 }

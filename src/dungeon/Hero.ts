@@ -1,7 +1,8 @@
+import {Picked} from '../util/RandomPicker.js';
 import {randInt, randPick} from '../util/util.js';
 import {DiceSide} from './DiceSide.js';
 import {Effect, EffectKeyword, EffectList} from './Effect.js';
-import {Item} from './Item.js';
+import {Item, ItemDiceSide} from './Item.js';
 import {Stat, StatTarget} from './Stat.js';
 import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
@@ -32,6 +33,82 @@ export class Hero {
     this.addPendingDiceEffects(new Effect(this.getEffectSum(EffectKeyword.MAX_HEALTH), [EffectKeyword.HEALTH]));
   }
 
+  static get Peasant() {
+    let items = [
+      new Item(1, [
+        new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
+        new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
+        new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
+        new Picked<ItemDiceSide>(ItemDiceSide.Blank, 1, 1),
+        new Picked<ItemDiceSide>(ItemDiceSide.Blank, 1, 1),
+        new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
+      ], [])
+    ];
+
+    return Hero.createFromItems(items);
+  }
+
+  static get Knight() {
+    let diceSides = [
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM),
+      new DiceSide([], TargetType.NONE),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
+    ];
+    return new Hero('../resources/hero/knight.png', [], diceSides, 4);
+  }
+
+  static get Snake() {
+    let diceSides = [
+      new DiceSide([], TargetType.NONE),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
+      new DiceSide([], TargetType.NONE),
+      new DiceSide([], TargetType.NONE),
+    ];
+    return new Hero('../resources/hero/snake.png', [], diceSides, 2);
+  }
+
+  static get Bard() {
+    let diceSides = [
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES]), new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+      new DiceSide([new Effect(2, [EffectKeyword.HEAL, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+      new DiceSide([new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+      new DiceSide([], TargetType.NONE),
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
+    ];
+    return new Hero('../resources/hero/snake.png', [], diceSides, 3);
+  }
+
+  static get Rock() {
+    let diceSides = [
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL_ENEMIES])], TargetType.SELF),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(3, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.SELF),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
+    ];
+    return new Hero('../resources/hero/rock.png', [], diceSides, 5);
+  }
+
+  static get Giant() {
+    let enrage = new Effect(1, [EffectKeyword.ENRAGE]);
+    let diceSides = [
+      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.OTHER_TEAM),
+    ];
+    return new Hero('../resources/hero/giant.png', [], diceSides, 5);
+  }
+
   get rolled(): DiceSide {
     return this.diceSides[this.rolledI];
   }
@@ -52,86 +129,9 @@ export class Hero {
   }
 
   static createFromItems(items: Item[]) {
-    let diceSides = items.flatMap(item => item.diceSides).splice(6);
+    let diceSides = items.flatMap(item => item.diceSides).slice(0, 6);
     let stats = items.flatMap(item => item.stats);
     return new Hero('../resources/hero/peasant.png', stats, diceSides, 3);
-  }
-
-  static createPeasant() {
-    let stats = [
-      new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.DAMAGE, 1, 1),
-      new Stat(StatTarget.SELF_INCOMING, EffectKeyword.MAX_HEALTH, 0, 1),
-    ];
-    let diceSides = [
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
-      new DiceSide([], TargetType.NONE),
-      new DiceSide([], TargetType.NONE),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
-    ];
-    return new Hero('../resources/hero/peasant.png', stats, diceSides, 3);
-  }
-
-  static createKnight() {
-    let diceSides = [
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM),
-      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM),
-      new DiceSide([], TargetType.NONE),
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
-    ];
-    return new Hero('../resources/hero/knight.png', [], diceSides, 4);
-  }
-
-  static createSnake() {
-    let diceSides = [
-      new DiceSide([], TargetType.NONE),
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
-      new DiceSide([], TargetType.NONE),
-      new DiceSide([], TargetType.NONE),
-    ];
-    return new Hero('../resources/hero/snake.png', [], diceSides, 2);
-  }
-
-  static createBard() {
-    let diceSides = [
-      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
-      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES]), new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
-      new DiceSide([new Effect(2, [EffectKeyword.HEAL, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
-      new DiceSide([new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
-      new DiceSide([], TargetType.NONE),
-      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
-    ];
-    return new Hero('../resources/hero/snake.png', [], diceSides, 3);
-  }
-
-  static createRock() {
-    let diceSides = [
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL_ENEMIES])], TargetType.SELF),
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(3, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.SELF),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
-    ];
-    return new Hero('../resources/hero/rock.png', [], diceSides, 5);
-  }
-
-  static createGiant() {
-    let enrage = new Effect(1, [EffectKeyword.ENRAGE]);
-    let diceSides = [
-      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE]), enrage], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.OTHER_TEAM),
-    ];
-    return new Hero('../resources/hero/giant.png', [], diceSides, 5);
   }
 
   roll() {

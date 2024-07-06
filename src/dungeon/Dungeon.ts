@@ -25,7 +25,7 @@ export class Dungeon {
     this.addTeam(new Team());
     this.teams.forEach((team, teamI) => {
       for (let i = 0; i < 4; i++)
-        team.addHero(teamI ? Hero.Peasant : Hero.Peasant);
+        team.addHero(teamI ? Hero.Rand : Hero.Rand);
     });
 
     // let playerTeam = new Team();

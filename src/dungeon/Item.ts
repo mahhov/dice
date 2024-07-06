@@ -88,7 +88,7 @@ export class ItemStat {
           2, 3, 3),
       new Pickable(
           new ItemStat('+N max health',
-              new Stat(StatTarget.SELF_INCOMING, EffectKeyword.HEALTH, 1, 0)),
+              new Stat(StatTarget.SELF_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
           1, 10, 2),
       new Pickable(
           new ItemStat('xN to all poisons',
@@ -146,7 +146,7 @@ export class ItemStat {
           2, 2, 6),
       new Pickable(
           new ItemStat('+N max health to all allies',
-              new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.HEALTH, 1, 0)),
+              new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
           1, 5, 6),
       new Pickable(
           new ItemStat('+N poison to all ally attacks',

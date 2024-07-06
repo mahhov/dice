@@ -4,7 +4,7 @@ import {Vector} from '../../util/Vector.js';
 import {Color} from './constants.js';
 
 const margin = .003;
-const rectSize = new Vector(.005, .003);
+const rectSize = new Vector(.005, .005);
 const whiteRectSize = rectSize.multiply(new Vector(1, .5));
 
 export class DiceValueUi extends FlowGrid {
@@ -22,10 +22,11 @@ export class DiceValueUi extends FlowGrid {
     this.generate();
   }
 
-  private addRect(dark: boolean) {
-    let rect = new Rect2(rectSize);
-    rect.fillColor = dark ? Color.BLACK : Color.LIGHT_RED;
-    this.addUi(rect, rectSize);
+  private addRect(high: boolean) {
+    let size = high ? rectSize.multiply(new Vector(2, 1)) : rectSize;
+    let rect = new Rect2(size);
+    rect.fillColor = high ? Color.BLACK : Color.BLACK;
+    this.addUi(rect, size);
     this.addRow();
 
     let whiteRect = new Rect2(whiteRectSize);

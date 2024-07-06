@@ -28,9 +28,7 @@ export class Pickable<T> {
       remainingLevel -= picked.totalCost;
       pickedPickables.push(picked);
     }
-    return pickedPickables
-        .sort((a, b) => b.totalCost - a.totalCost);
-    // .map(picked => picked.core);
+    return pickedPickables.sort((a, b) => b.totalCost - a.totalCost);
   }
 }
 

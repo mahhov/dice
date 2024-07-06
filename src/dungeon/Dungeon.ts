@@ -25,7 +25,7 @@ export class Dungeon {
     this.addTeam(new Team());
     this.teams.forEach((team, teamI) => {
       for (let i = 0; i < 4; i++)
-        team.addHero(teamI ? Hero.createGiant() : Hero.createGiant());
+        team.addHero(teamI ? Hero.createPeasant() : Hero.createPeasant());
     });
 
     // let playerTeam = new Team();
@@ -121,22 +121,22 @@ export class Dungeon {
         if (hero.target.targetType === TargetType.NONE)
           return;
         if (effect.keywords.includes(EffectKeyword.TARGET_SELF))
-          hero.addPendingDiceEffects([effect]);
+          hero.addPendingDiceEffects(effect);
         else if (effect.keywords.includes(EffectKeyword.TARGET_CLEAVE))
           for (let i = -1; i <= 1; i++)
-            this.teams[hero.target.team].heroes[hero.target.hero + i]?.addPendingDiceEffects([effect]);
+            this.teams[hero.target.team].heroes[hero.target.hero + i]?.addPendingDiceEffects(effect);
         else if (effect.keywords.includes(EffectKeyword.TARGET_ALL_ALLIES))
           team.heroes
-              .forEach(allyHero => allyHero.addPendingDiceEffects([effect]));
+              .forEach(allyHero => allyHero.addPendingDiceEffects(effect));
         else if (effect.keywords.includes(EffectKeyword.TARGET_ALL_ENEMIES))
           this.teams[1 - teamI].heroes
-              .forEach(enemyHero => enemyHero.addPendingDiceEffects([effect]));
+              .forEach(enemyHero => enemyHero.addPendingDiceEffects(effect));
         else if (effect.keywords.includes(EffectKeyword.TARGET_ALL))
           this.teams
               .flatMap(team => team.heroes)
-              .forEach(anyHero => anyHero.addPendingDiceEffects([effect]));
+              .forEach(anyHero => anyHero.addPendingDiceEffects(effect));
         else
-          this.teams[hero.target.team].heroes[hero.target.hero].addPendingDiceEffects([effect]);
+          this.teams[hero.target.team].heroes[hero.target.hero].addPendingDiceEffects(effect);
       });
     }));
   }

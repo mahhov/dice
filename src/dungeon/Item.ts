@@ -5,7 +5,7 @@ import {Effect, EffectKeyword} from './Effect.js';
 import {Stat, StatTarget} from './Stat.js';
 import {TargetType} from './Target.js';
 
-class ItemDiceSide {
+export class ItemDiceSide {
   readonly name: string;
   readonly icon: string;
   readonly text: string;
@@ -20,6 +20,10 @@ class ItemDiceSide {
 
   static get pickables(): Pickable<ItemDiceSide>[] {
     return [
+      new Pickable(
+          new ItemDiceSide('', '', 'Blank',
+              new DiceSide([], TargetType.NONE)),
+          1, 1, 1),
       new Pickable(
           new ItemDiceSide('Sword', '🗡️', 'Do N damage',
               new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM)),
@@ -76,7 +80,7 @@ class ItemDiceSide {
   }
 }
 
-class ItemStat {
+export class ItemStat {
   readonly text: string;
   readonly stat: Stat;
 
@@ -188,21 +192,29 @@ class ItemStat {
 
 export class Item {
   readonly level: number;
-  readonly itemDiceSides: Picked<ItemDiceSide>[];
-  readonly stats: Picked<ItemStat>[];
+  private readonly pickedItemDiceSides: Picked<ItemDiceSide>[];
+  private readonly pickedItemStats: Picked<ItemStat>[];
 
-  constructor(level: number, itemDiceSides: Picked<ItemDiceSide>[], stats: Picked<ItemStat>[]) {
+  constructor(level: number, pickedItemDiceSides: Picked<ItemDiceSide>[], pickedItemStats: Picked<ItemStat>[]) {
     this.level = level;
-    this.itemDiceSides = itemDiceSides;
-    this.stats = stats;
+    this.pickedItemDiceSides = pickedItemDiceSides;
+    this.pickedItemStats = pickedItemStats;
   }
 
   get name() {
-    return this.itemDiceSides[0]?.core.name || '';
+    return this.pickedItemDiceSides[0]?.core.name || '';
   }
 
   get icon() {
-    return this.itemDiceSides[0]?.core.icon || '';
+    return this.pickedItemDiceSides[0]?.core.icon || '';
+  }
+
+  get diceSides(): DiceSide[] {
+    return this.pickedItemDiceSides.map(pickedItemDiceSide => pickedItemDiceSide.core.diceSide.scale(pickedItemDiceSide.value));
+  }
+
+  get stats(): Stat[] {
+    return this.pickedItemStats.map(pickedItemStats => pickedItemStats.core.stat.scale(pickedItemStats.value));
   }
 
   static textWithValue(text: string, value: number) {
@@ -211,8 +223,8 @@ export class Item {
 
   static generateItem(level: number) {
     level = randInt(Math.max(level / 2, 1), 1);
-    let itemDiceSides = Pickable.pick(ItemDiceSide.pickables, level);
-    let stats = Pickable.pick(ItemStat.pickables, level);
-    return new Item(level * 2, itemDiceSides, stats);
+    let pickedItemDiceSides = Pickable.pick(ItemDiceSide.pickables, level);
+    let pickedItemStats = Pickable.pick(ItemStat.pickables, level);
+    return new Item(level * 2, pickedItemDiceSides, pickedItemStats);
   }
 }

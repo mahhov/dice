@@ -72,6 +72,10 @@ export class Effect {
 
     return [texturePath, targetTexturePath, value];
   }
+
+  scale(add: number, multiply: number) {
+    return new Effect((this.value + add) * multiply, this.keywords);
+  }
 }
 
 export class EffectList {
@@ -81,8 +85,8 @@ export class EffectList {
     this.effects = effects;
   }
 
-  push(effects: Effect[]) {
-    this.effects = this.effects.concat(effects);
+  push(effect: Effect) {
+    this.effects.push(effect);
   }
 
   concat(effects: Effect[]) {

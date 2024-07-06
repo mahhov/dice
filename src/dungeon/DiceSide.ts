@@ -9,4 +9,9 @@ export class DiceSide {
     this.effects = effects;
     this.targetType = targetType;
   }
+
+  scale(multiply: number): DiceSide {
+    let effects = this.effects.map(effect => effect.scale(0, multiply));
+    return new DiceSide(effects, this.targetType);
+  }
 }

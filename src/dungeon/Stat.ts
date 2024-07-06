@@ -4,20 +4,24 @@ import {EffectKeyword} from './Effect.js';
 export enum StatTarget {
   SELF_OUTGOING,
   SELF_INCOMING,
-  ALLY_OUTGOING,
-  ALLY_INCOMING,
+  ALLY_OUTGOING, // todo
+  ALLY_INCOMING, // todo
 }
 
 export class Stat {
-  private readonly target: StatTarget;
-  private readonly effectKeyword: EffectKeyword;
-  private readonly add: number;
-  private readonly multiply: number;
+  readonly target: StatTarget;
+  readonly effectKeyword: EffectKeyword;
+  readonly add: number;
+  readonly multiply: number;
 
   constructor(target: StatTarget, effectKeyword: EffectKeyword, add: number, multiply: number) {
     this.target = target;
     this.effectKeyword = effectKeyword;
     this.add = add;
     this.multiply = multiply;
+  }
+
+  scale(multiply: number): Stat {
+    return new Stat(this.target, this.effectKeyword, this.add * multiply, this.multiply * multiply);
   }
 }

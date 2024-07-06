@@ -1,15 +1,16 @@
 import {randInt, randPick} from '../util/util.js';
 import {DiceSide} from './DiceSide.js';
 import {Effect, EffectKeyword, EffectList} from './Effect.js';
-import {Stat} from './Stat.js';
+import {Item} from './Item.js';
+import {Stat, StatTarget} from './Stat.js';
 import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
 import {Color} from './ui/constants.js';
 import {HeroUi} from './ui/HeroUi.js';
 
 export class Hero {
-  readonly diceSides: DiceSide[];
   private readonly stats: Stat[] = [];
+  readonly diceSides: DiceSide[];
   private effects: EffectList = new EffectList();
   private pendingEffects: EffectList = new EffectList();
   private rolledI: number = 0;
@@ -17,13 +18,18 @@ export class Hero {
   readonly heroUi: HeroUi = new HeroUi();
   private readonly portraitTexturePath: string;
 
-  constructor(portraitTexturePath: string, diceSides: DiceSide[], maxHealth: number) {
+  constructor(portraitTexturePath: string, stats: Stat[], diceSides: DiceSide[], maxHealth: number) {
     this.portraitTexturePath = portraitTexturePath;
-    this.diceSides = diceSides;
-    this.effects.push([
-      new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]),
-      new Effect(maxHealth, [EffectKeyword.HEALTH]),
-    ]);
+
+    this.stats = stats;
+    this.diceSides = diceSides.map(diceSide =>
+        new DiceSide(diceSide.effects.map(effect => {
+          let [add, multiply] = this.getStat(StatTarget.SELF_OUTGOING, effect.keywords);
+          return effect.scale(add, multiply);
+        }), diceSide.targetType));
+
+    this.addPendingDiceEffects(new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]));
+    this.addPendingDiceEffects(new Effect(this.getEffectSum(EffectKeyword.MAX_HEALTH), [EffectKeyword.HEALTH]));
   }
 
   get rolled(): DiceSide {
@@ -45,7 +51,17 @@ export class Hero {
     return this.getEffectSum(EffectKeyword.HEALTH) <= 0;
   }
 
+  static createFromItems(items: Item[]) {
+    let diceSides = items.flatMap(item => item.diceSides).splice(6);
+    let stats = items.flatMap(item => item.stats);
+    return new Hero('../resources/hero/peasant.png', stats, diceSides, 3);
+  }
+
   static createPeasant() {
+    let stats = [
+      new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.DAMAGE, 1, 1),
+      new Stat(StatTarget.SELF_INCOMING, EffectKeyword.MAX_HEALTH, 0, 1),
+    ];
     let diceSides = [
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
@@ -54,8 +70,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
     ];
-    let hero = new Hero('../resources/hero/peasant.png', diceSides, 3);
-    return hero;
+    return new Hero('../resources/hero/peasant.png', stats, diceSides, 3);
   }
 
   static createKnight() {
@@ -67,8 +82,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
     ];
-    let hero = new Hero('../resources/hero/knight.png', diceSides, 4);
-    return hero;
+    return new Hero('../resources/hero/knight.png', [], diceSides, 4);
   }
 
   static createSnake() {
@@ -80,8 +94,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([], TargetType.NONE),
     ];
-    let hero = new Hero('../resources/hero/snake.png', diceSides, 2);
-    return hero;
+    return new Hero('../resources/hero/snake.png', [], diceSides, 2);
   }
 
   static createBard() {
@@ -93,8 +106,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
     ];
-    let hero = new Hero('../resources/hero/snake.png', diceSides, 3);
-    return hero;
+    return new Hero('../resources/hero/snake.png', [], diceSides, 3);
   }
 
   static createRock() {
@@ -106,8 +118,7 @@ export class Hero {
       new DiceSide([new Effect(3, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.SELF),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
     ];
-    let hero = new Hero('../resources/hero/rock.png', diceSides, 5);
-    return hero;
+    return new Hero('../resources/hero/rock.png', [], diceSides, 5);
   }
 
   static createGiant() {
@@ -120,8 +131,7 @@ export class Hero {
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.OTHER_TEAM),
     ];
-    let hero = new Hero('../resources/hero/giant.png', diceSides, 5);
-    return hero;
+    return new Hero('../resources/hero/giant.png', [], diceSides, 5);
   }
 
   roll() {
@@ -164,8 +174,10 @@ export class Hero {
     this.pendingEffects.effects = [];
   }
 
-  addPendingDiceEffects(effects: Effect[]) {
-    this.pendingEffects.push(effects);
+  addPendingDiceEffects(effect: Effect) {
+    let [add, multiply] = this.getStat(StatTarget.SELF_INCOMING, effect.keywords);
+    effect = effect.scale(add, multiply);
+    this.pendingEffects.push(effect);
   }
 
   peekPendingDiceEffects() {
@@ -226,7 +238,7 @@ export class Hero {
     this.removeEffect(EffectKeyword.DAMAGE);
     this.removeEffect(EffectKeyword.STUN);
 
-    this.effects.push([new Effect(proposal.newHealth, [EffectKeyword.HEALTH])]);
+    this.effects.push(new Effect(proposal.newHealth, [EffectKeyword.HEALTH]));
   }
 
   private getEffectSum(effectKeyword: EffectKeyword) {
@@ -235,6 +247,15 @@ export class Hero {
 
   private removeEffect(effectKeyword: EffectKeyword) {
     this.effects = this.effects.excludesEvery([effectKeyword]);
+  }
+
+  private getStat(target: StatTarget, effectKeywords: EffectKeyword[]): [number, number] {
+    let applicableStats = this.stats
+        .filter(stat => stat.target === target)
+        .filter(stat => effectKeywords.includes(stat.effectKeyword));
+    let add = applicableStats.reduce((add, stat) => add + stat.add, 0);
+    let multiply = applicableStats.reduce((multiply, stat) => multiply + stat.multiply, 1);
+    return [add, multiply];
   }
 
   updateUi() {

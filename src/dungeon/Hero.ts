@@ -1,6 +1,7 @@
 import {randInt, randPick} from '../util/util.js';
 import {DiceSide} from './DiceSide.js';
 import {Effect, EffectKeyword, EffectList} from './Effect.js';
+import {Stat} from './Stat.js';
 import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
 import {Color} from './ui/constants.js';
@@ -8,6 +9,7 @@ import {HeroUi} from './ui/HeroUi.js';
 
 export class Hero {
   readonly diceSides: DiceSide[];
+  private readonly stats: Stat[] = [];
   private effects: EffectList = new EffectList();
   private pendingEffects: EffectList = new EffectList();
   private rolledI: number = 0;

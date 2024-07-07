@@ -11,7 +11,7 @@ export class Game extends Emitter {
   constructor(input: Input, container: PIXI.Container, dungeonStarter: DungeonStarter) {
     super();
     this.input = input;
-    this.dungeon = new Dungeon();
+    this.dungeon = new Dungeon(input);
     container.addChild(this.dungeon.dungeonUi.container);
   }
 }

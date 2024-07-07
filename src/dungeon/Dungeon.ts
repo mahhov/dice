@@ -1,3 +1,4 @@
+import {Input} from '../input/Input.js';
 import {enumEntries} from '../util/util.js';
 import {EffectKeyword} from './Effect.js';
 import {Hero} from './Hero.js';
@@ -18,9 +19,11 @@ export class Dungeon {
   private readonly teams: Team[] = [];
   private stage: Stage = Stage.TURN_START;
   private selectedHero: Target = new Target();
-  readonly dungeonUi = new DungeonUi();
+  readonly dungeonUi;
 
-  constructor() {
+  constructor(input: Input) {
+    this.dungeonUi = new DungeonUi(input);
+
     this.addTeam(new Team());
     this.addTeam(new Team());
     this.teams.forEach((team, teamI) => {
@@ -45,9 +48,12 @@ export class Dungeon {
       let hero = this.teams[teamI].heroes[heroI];
       if (hero.target.targetType !== TargetType.NONE)
         this.dungeonUi.showTargetIndicator(hero.target.team, hero.target.hero, hero.target.targetType !== TargetType.OTHER_TEAM);
+      this.dungeonUi.showHoverTextBox([`team ${teamI}`, `hero ${heroI}`]);
     });
-    this.dungeonUi.addListener('hover-end-hero', (teamI: number, heroI: number) =>
-        this.dungeonUi.hideTargetIndicator());
+    this.dungeonUi.addListener('hover-end-hero', (teamI: number, heroI: number) => {
+      this.dungeonUi.hideTargetIndicator();
+      this.dungeonUi.hideHoverTextBox();
+    });
     this.dungeonUi.addListener('click-hero', (teamI: number, heroI: number) => {
       if (this.stage !== Stage.PLAYER_TARGETING)
         return;

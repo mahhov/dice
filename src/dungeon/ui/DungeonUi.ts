@@ -1,4 +1,6 @@
+import {Input} from '../../input/Input.js';
 import {Button} from '../../ui/Button.js';
+import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {Line} from '../../ui/Line.js';
 import {Rect} from '../../ui/Rect.js';
 import {TextUi} from '../../ui/TextUi.js';
@@ -12,12 +14,15 @@ export class DungeonUi extends Ui {
   private readonly stageText: TextUi;
   private readonly nextStageButtons: Button[] = [];
   private targetLines: Line[] = [];
-  private targetIndicator: Rect;
+  private readonly targetIndicator: Rect;
+  private readonly hoverTextBox: HoverTextBox;
 
-  constructor() {
+  constructor(input: Input) {
     super();
+
     this.stageText = new TextUi('', new Vector(.5, .03), new Vector(.5, 0), {fill: Color.CYAN});
     this.container.addChild(this.stageText.container);
+
     for (let i = 0; i < 2; i++) {
       let size = new Vector(.14, .05);
       let button = new Button('Next stage', new Vector(.5, .1).add(size.scale(i - 1).add(margin.scale(i + .5)).setY(0)), size, {fill: Color.CYAN});
@@ -25,9 +30,12 @@ export class DungeonUi extends Ui {
       this.container.addChild(button.container);
       this.nextStageButtons.push(button);
     }
+
     this.targetIndicator = new Rect(new Vector(), heartSize, Color.RED, Color.NONE);
     this.hideTargetIndicator();
     this.container.addChild(this.targetIndicator.container);
+
+    this.hoverTextBox = new HoverTextBox(input);
   }
 
   addTeamUi(teamUi: TeamUi) {
@@ -53,11 +61,6 @@ export class DungeonUi extends Ui {
     this.nextStageButtons.forEach((button, i) => button.container.visible = i === index);
   }
 
-  clearTargetLines() {
-    this.targetLines.forEach(line => this.container.removeChild(line.container));
-    this.targetLines = [];
-  }
-
   addTargetLine(fromTeam: number, fromHero: number, toTeam: number, toHero: number) {
     let fromPoint = this.getHeroPosition(fromTeam, fromHero);
     let toPoint = this.getHeroPosition(toTeam, toHero);
@@ -70,8 +73,9 @@ export class DungeonUi extends Ui {
     this.targetLines.push(line);
   }
 
-  hideTargetIndicator() {
-    this.targetIndicator.container.visible = false;
+  clearTargetLines() {
+    this.targetLines.forEach(line => this.container.removeChild(line.container));
+    this.targetLines = [];
   }
 
   showTargetIndicator(team: number, hero: number, sameTeam: boolean) {
@@ -80,6 +84,19 @@ export class DungeonUi extends Ui {
         .subtract(heartSize.scale(.5));
     this.targetIndicator.outlineColor = sameTeam ? Color.BLUE : Color.RED;
     this.targetIndicator.container.visible = true;
+  }
+
+  hideTargetIndicator() {
+    this.targetIndicator.container.visible = false;
+  }
+
+  showHoverTextBox(lines: string[]) {
+    this.container.addChild(this.hoverTextBox.container);
+    this.hoverTextBox.show(lines);
+  }
+
+  hideHoverTextBox() {
+    this.hoverTextBox.hide();
   }
 
   private getHeroPosition(teamI: number, heroI: number) {

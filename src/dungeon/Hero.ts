@@ -28,6 +28,8 @@ export class Hero {
           let [add, multiply] = this.getStat(StatTarget.SELF_OUTGOING, effect.keywords);
           return effect.scale(add, multiply);
         }), diceSide.targetType));
+    while (this.diceSides.length < 6)
+      this.diceSides.push(ItemDiceSide.Blank.diceSide);
 
     this.addPendingDiceEffects(new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]));
     this.addPendingDiceEffects(new Effect(this.getEffectSum(EffectKeyword.MAX_HEALTH), [EffectKeyword.HEALTH]));

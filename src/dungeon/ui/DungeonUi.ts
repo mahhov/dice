@@ -102,8 +102,12 @@ export class DungeonUi extends Ui {
   }
 
   showHoverTextBox(lines: string[]) {
-    this.container.addChild(this.hoverTextBox.container);
-    this.hoverTextBox.show(lines);
+    if (!lines.length)
+      this.hideHoverTextBox();
+    else {
+      this.container.addChild(this.hoverTextBox.container);
+      this.hoverTextBox.show(lines);
+    }
   }
 
   hideHoverTextBox() {

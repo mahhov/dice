@@ -1,3 +1,5 @@
+import {enumEntries} from '../util/util.js';
+
 export enum EffectKeyword {
   // What
   MAX_HEALTH,
@@ -71,6 +73,13 @@ export class Effect {
       targetTexturePath = '../resources/dice/targetAll.png';
 
     return [texturePath, targetTexturePath, value];
+  }
+
+  static string(keyword: EffectKeyword): string {
+    return enumEntries(EffectKeyword)[keyword][0]
+        .replaceAll('_', ' ')
+        .toLowerCase()
+        .replace(/^(.)/, a => a.toUpperCase());
   }
 
   scale(add: number, multiply: number) {

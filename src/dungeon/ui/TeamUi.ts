@@ -15,9 +15,16 @@ export class TeamUi extends FlowGrid {
 
   addHeroUi(heroUi: HeroUi) {
     let index = this.heroUis.length;
+
     heroUi.addListener('hover', () => this.emit('hover-hero', index));
     heroUi.addListener('hover-end', () => this.emit('hover-end-hero', index));
     heroUi.addListener('click', () => this.emit('click-hero', index));
+
+    heroUi.addListener('hover-small-dice-side', (diceI: number) => this.emit('hover-small-dice-side', index, diceI));
+    heroUi.addListener('hover-small-dice-side-end', (diceI: number) => this.emit('hover-small-dice-side-end', index, diceI));
+    heroUi.addListener('hover-big-dice-side', () => this.emit('hover-big-dice-side', index));
+    heroUi.addListener('hover-big-dice-side-end', () => this.emit('hover-big-dice-side-end', index));
+
     this.heroUis.push(heroUi);
     this.addRow(margin.y);
     this.addUi(heroUi, heroUi.flowGrid.size, margin.x);

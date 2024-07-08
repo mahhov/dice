@@ -44,6 +44,11 @@ export class DungeonUi extends Ui {
     teamUi.addListener('hover-end-hero', (heroI: number) => this.emit('hover-end-hero', index, heroI));
     teamUi.addListener('click-hero', (heroI: number) => this.emit('click-hero', index, heroI));
 
+    teamUi.addListener('hover-small-dice-side', (heroI: number, diceI: number) => this.emit('hover-small-dice-side', index, heroI, diceI));
+    teamUi.addListener('hover-small-dice-side-end', (heroI: number, diceI: number) => this.emit('hover-small-dice-side-end', index, heroI, diceI));
+    teamUi.addListener('hover-big-dice-side', (heroI: number) => this.emit('hover-big-dice-side', index, heroI));
+    teamUi.addListener('hover-big-dice-side-end', (heroI: number) => this.emit('hover-big-dice-side-end', index, heroI));
+
     let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
     if (this.teamUis.length)
       position = position.flipX(1).subtract(teamRectSize.setY(0));

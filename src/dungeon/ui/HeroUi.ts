@@ -49,6 +49,8 @@ export class HeroUi extends SelectableButton2 {
 
     // big dice
     this.bigDiceSide = new DiceSideUi(heroLargeRectSize);
+    this.bigDiceSide.addListener('hover', () => this.emit('hover-big-dice-side'));
+    this.bigDiceSide.addListener('hover-end', () => this.emit('hover-big-dice-side-end'));
     this.flowGrid.addUi(this.bigDiceSide, heroLargeRectSize);
 
     // end padding
@@ -59,6 +61,9 @@ export class HeroUi extends SelectableButton2 {
 
   private addSmallDiceSide(grid: FlowGrid) {
     let diceSide = new DiceSideUi(diceSideSize);
+    let index = this.smallDiceSides.length;
+    diceSide.addListener('hover', () => this.emit('hover-small-dice-side', index));
+    diceSide.addListener('hover-end', () => this.emit('hover-small-dice-side-end', index));
     this.smallDiceSides.push(diceSide);
     grid.addUi(diceSide, diceSideSize);
   }

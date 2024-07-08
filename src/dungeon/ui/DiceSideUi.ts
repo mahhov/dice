@@ -20,6 +20,10 @@ export class DiceSideUi extends Ui {
     this.targetImage = new ImageUi2(size.scale(.4));
     this.targetImage.container.position = size.scale(.6).setY(0);
     this.container.addChild(this.targetImage.container);
+
+    this.container.eventMode = 'static';
+    this.container.on('pointermove', () => this.emit('hover'));
+    this.container.on('pointerout', () => this.emit('hover-end'));
   }
 
   set texturePath(texturePath: string) {

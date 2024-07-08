@@ -20,7 +20,7 @@ export class TeamUi extends FlowGrid {
     heroUi.addListener('click', () => this.emit('click-hero', index));
     this.heroUis.push(heroUi);
     this.addRow(margin.y);
-    this.addUi(heroUi, heroUi.size, margin.x);
+    this.addUi(heroUi, heroUi.flowGrid.size, margin.x);
     this.generate();
   }
 }

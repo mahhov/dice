@@ -7,67 +7,57 @@ import {Vector} from '../../util/Vector.js';
 import {Color, diceSideSize, heartSize, heroLargeRectSize, heroSize, margin} from './constants.js';
 import {DiceSideUi} from './DiceSideUi.js';
 
-export class HeroUi extends FlowGrid {
-  private readonly outlineButton: SelectableButton2;
+export class HeroUi extends SelectableButton2 {
+  readonly flowGrid: FlowGrid;
   private readonly portraitImageButton: ImageUi2;
   private readonly heartGrid = new FlowGrid();
   private readonly smallDiceSides: DiceSideUi[] = [];
   private readonly bigDiceSide: DiceSideUi;
 
   constructor() {
-    super(margin.setY(0));
+    super('', heroSize, Color.CYAN);
 
-    // outline
-    this.outlineButton = new SelectableButton2('', heroSize, Color.CYAN);
-    this.outlineButton.addListener('hover', () => this.emit('hover'));
-    this.outlineButton.addListener('hover-end', () => this.emit('hover-end'));
-    this.outlineButton.addListener('click', () => this.emit('click'));
-    this.addUi(this.outlineButton, new Vector(), 0);
-    this.addRow(margin.y);
+    this.flowGrid = new FlowGrid(margin);
+    this.container.addChild(this.flowGrid.container);
 
     // portrait
     this.portraitImageButton = new ImageUi2(heroLargeRectSize);
-    this.addUi(this.portraitImageButton, new Vector());
+    this.flowGrid.addUi(this.portraitImageButton, new Vector());
 
     // portrait outline
-    this.addUi(new Rect(new Vector(), heroLargeRectSize, Color.RED, Color.NONE), heroLargeRectSize, 0);
+    this.flowGrid.addUi(new Rect(new Vector(), heroLargeRectSize, Color.RED, Color.NONE), heroLargeRectSize, 0);
 
     // hearts
     this.setHearts([[25, Color.NONE, Color.NONE]]);
-    this.addUi(this.heartGrid, this.heartGrid.size);
+    this.flowGrid.addUi(this.heartGrid, this.heartGrid.size);
     this.setHearts([[0, Color.NONE, Color.NONE]]);
-
 
     // small dice
     let diceSideGrid = new FlowGrid();
     diceSideGrid.addWhitespace(diceSideSize);
-    this.addDiceSideUi(diceSideGrid);
+    this.addSmallDiceSide(diceSideGrid);
     diceSideGrid.addRow();
-    this.addDiceSideUi(diceSideGrid);
-    this.addDiceSideUi(diceSideGrid);
-    this.addDiceSideUi(diceSideGrid);
-    this.addDiceSideUi(diceSideGrid);
+    this.addSmallDiceSide(diceSideGrid);
+    this.addSmallDiceSide(diceSideGrid);
+    this.addSmallDiceSide(diceSideGrid);
+    this.addSmallDiceSide(diceSideGrid);
     diceSideGrid.addRow();
     diceSideGrid.addWhitespace(diceSideSize);
-    this.addDiceSideUi(diceSideGrid);
+    this.addSmallDiceSide(diceSideGrid);
     diceSideGrid.generate();
-    this.addUi(diceSideGrid, diceSideGrid.size, margin.x * 4);
+    this.flowGrid.addUi(diceSideGrid, diceSideGrid.size, margin.x * 4);
 
     // big dice
     this.bigDiceSide = new DiceSideUi(heroLargeRectSize);
-    this.addUi(this.bigDiceSide, heroLargeRectSize);
+    this.flowGrid.addUi(this.bigDiceSide, heroLargeRectSize);
 
     // end padding
-    this.addWhitespace(margin.setY(0));
+    this.flowGrid.addWhitespace(margin.setY(0));
 
-    this.generate();
+    this.flowGrid.generate();
   }
 
-  set selected(selected: boolean) {
-    this.outlineButton.selected = selected;
-  }
-
-  private addDiceSideUi(grid: FlowGrid) {
+  private addSmallDiceSide(grid: FlowGrid) {
     let diceSide = new DiceSideUi(diceSideSize);
     this.smallDiceSides.push(diceSide);
     grid.addUi(diceSide, diceSideSize);

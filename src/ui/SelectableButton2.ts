@@ -34,7 +34,6 @@ export class SelectableButton2 extends Ui {
     this.container.addChild(this.text.container);
 
     this.container.eventMode = 'static';
-    this.container.hitArea = new PIXI.Rectangle(0, 0, ...size.array);
     this.container.on('pointerdown', () => this.state = ButtonState.DOWN);
     this.container.on('pointerup', e => {
       let clicked = this.state_ === ButtonState.DOWN;

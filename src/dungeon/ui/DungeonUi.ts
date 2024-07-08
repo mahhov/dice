@@ -104,6 +104,6 @@ export class DungeonUi extends Ui {
     let heroUi = teamUi.heroUis[heroI];
     return new Vector(teamUi.container.position.x, teamUi.container.position.y)
         .add(heroUi.container.position as unknown as Vector)
-        .add(heroUi.size.multiply(new Vector(1 - teamI, .5)));
+        .add(heroUi.flowGrid.size.multiply(new Vector(1 - teamI, .5)));
   }
 }

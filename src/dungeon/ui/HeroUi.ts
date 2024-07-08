@@ -56,6 +56,11 @@ export class HeroUi extends SelectableButton2 {
     // end padding
     this.flowGrid.addWhitespace(margin.setY(0));
 
+    // items
+    this.flowGrid.addRow();
+    for (let i = 0; i < 6; i++)
+      this.flowGrid.addUi(new Rect(new Vector(), diceSideSize, Color.RED, Color.NONE), diceSideSize);
+
     this.flowGrid.generate();
   }
 
@@ -79,7 +84,7 @@ export class HeroUi extends SelectableButton2 {
       for (let j = 0; j < count; j++, i++) {
         let x = i % 5;
         this.heartGrid.addUi(new Rect(new Vector(), heartSize, outlineColor, fillColor), heartSize, x ? margin.x : 0);
-        if (x === 4)
+        if (x === 4 && j !== 24)
           this.heartGrid.addRow(margin.y);
       }
     });

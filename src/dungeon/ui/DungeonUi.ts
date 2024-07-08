@@ -1,5 +1,6 @@
 import {Input} from '../../input/Input.js';
 import {Button} from '../../ui/Button.js';
+import {FlowGrid} from '../../ui/FlowGrid.js';
 import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {Line} from '../../ui/Line.js';
 import {Rect} from '../../ui/Rect.js';
@@ -20,16 +21,21 @@ export class DungeonUi extends Ui {
   constructor(input: Input) {
     super();
 
-    this.stageText = new TextUi('', new Vector(.5, .03), new Vector(.5, 0), {fill: Color.CYAN});
-    this.container.addChild(this.stageText.container);
+    let flowGrid = new FlowGrid(margin);
+    this.container.addChild(flowGrid.container);
+
+    let size = new Vector(.14, .05);
+    this.stageText = new TextUi('', new Vector(), new Vector(), {fill: Color.CYAN});
+    flowGrid.addUi(this.stageText, size.multiply(new Vector(2, 1)));
 
     for (let i = 0; i < 2; i++) {
-      let size = new Vector(.14, .05);
-      let button = new Button('Next stage', new Vector(.5, .1).add(size.scale(i - 1).add(margin.scale(i + .5)).setY(0)), size, {fill: Color.CYAN});
+      let button = new Button('Next stage', new Vector(), size, {fill: Color.CYAN});
       button.addListener('click', () => this.emit('next-stage'));
-      this.container.addChild(button.container);
+      flowGrid.addUi(button, size);
       this.nextStageButtons.push(button);
     }
+
+    flowGrid.generate();
 
     this.targetIndicator = new Rect(new Vector(), heartSize, Color.RED, Color.NONE);
     this.hideTargetIndicator();

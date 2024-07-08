@@ -10,6 +10,7 @@ import {Color} from './ui/constants.js';
 import {HeroUi} from './ui/HeroUi.js';
 
 export class Hero {
+  readonly items: Item[] = [];
   private readonly stats: Stat[] = [];
   readonly diceSides: DiceSide[];
   private effects: EffectList = new EffectList();
@@ -19,9 +20,10 @@ export class Hero {
   readonly heroUi: HeroUi = new HeroUi();
   private readonly portraitTexturePath: string;
 
-  constructor(portraitTexturePath: string, stats: Stat[], diceSides: DiceSide[], maxHealth: number) {
+  constructor(portraitTexturePath: string, items: Item[], stats: Stat[], diceSides: DiceSide[], maxHealth: number) {
     this.portraitTexturePath = portraitTexturePath;
 
+    this.items = items;
     this.stats = stats;
     this.diceSides = diceSides.map(diceSide =>
         new DiceSide(diceSide.effects.map(effect => {
@@ -38,7 +40,7 @@ export class Hero {
   }
 
   static get Rand() {
-    let items = [...Array(6)].map(_ => Item.generateItem(20));
+    let items = [...Array(3)].map(_ => Item.generateItem(1));
     return Hero.createFromItems(items);
   }
 
@@ -66,7 +68,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
     ];
-    return new Hero('../resources/hero/knight.png', [], diceSides, 4);
+    return new Hero('../resources/hero/knight.png', [], [], diceSides, 4);
   }
 
   static get Snake() {
@@ -78,7 +80,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([], TargetType.NONE),
     ];
-    return new Hero('../resources/hero/snake.png', [], diceSides, 2);
+    return new Hero('../resources/hero/snake.png', [], [], diceSides, 2);
   }
 
   static get Bard() {
@@ -90,7 +92,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
     ];
-    return new Hero('../resources/hero/snake.png', [], diceSides, 3);
+    return new Hero('../resources/hero/snake.png', [], [], diceSides, 3);
   }
 
   static get Rock() {
@@ -102,7 +104,7 @@ export class Hero {
       new DiceSide([new Effect(3, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.SELF),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
     ];
-    return new Hero('../resources/hero/rock.png', [], diceSides, 5);
+    return new Hero('../resources/hero/rock.png', [], [], diceSides, 5);
   }
 
   static get Giant() {
@@ -115,7 +117,7 @@ export class Hero {
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.OTHER_TEAM),
     ];
-    return new Hero('../resources/hero/giant.png', [], diceSides, 5);
+    return new Hero('../resources/hero/giant.png', [], [], diceSides, 5);
   }
 
   get rolled(): DiceSide {
@@ -140,7 +142,7 @@ export class Hero {
   static createFromItems(items: Item[]) {
     let diceSides = items.flatMap(item => item.diceSides).slice(0, 6);
     let stats = items.flatMap(item => item.stats);
-    return new Hero('../resources/hero/peasant.png', stats, diceSides, 3);
+    return new Hero('../resources/hero/peasant.png', items, stats, diceSides, 3);
   }
 
   roll() {
@@ -287,7 +289,10 @@ export class Hero {
       [proposal.shieldRemaining, Color.BLUE_HSL, Color.BLUE_HSL],
       [proposal.shieldLostDamage, Color.LIGHT_BLUE_HSL, Color.NONE],
     ]);
+
     this.heroUi.setSmallDiceSides(this.diceSides.map(dice => Effect.texturePathValueTuple(dice.effects)));
     this.heroUi.setBigDiceSide(Effect.texturePathValueTuple(this.rolled.effects));
+
+    this.heroUi.setItemCount(this.items.length);
   }
 }

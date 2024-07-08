@@ -28,13 +28,7 @@
 		let item = Item.generateItem(level);
 
 		let pre = document.createElement('pre');
-		pre.textContent = [
-			`${item.name} ${item.icon} ${item.level}`,
-			'',
-			...item.pickedItemDiceSides.map(picked => Item.textWithValue(picked.core.text, picked.value)),
-			'',
-			...item.pickedItemStats.map(picked => Item.textWithValue(picked.core.text, picked.value)),
-		].join('\n');
+		pre.textContent = item.hoverText.join('\n');
 		return {pre, level: item.level};
 	};
 

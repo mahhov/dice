@@ -6,7 +6,7 @@ import {Stat, StatTarget} from './Stat.js';
 import {TargetType} from './Target.js';
 
 export class ItemDiceSide {
-  static Blank = new ItemDiceSide('Blank', '', 'Blank',
+  static Blank = new ItemDiceSide('Blank', 'X', 'Blank',
       new DiceSide([], TargetType.NONE));
   static Sword = new ItemDiceSide('Sword', '🗡️', 'Do N damage',
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM));
@@ -188,11 +188,11 @@ export class Item {
     this.pickedItemStats = pickedItemStats;
   }
 
-  get name() {
+  get name(): string {
     return this.pickedItemDiceSides[0]?.core.name || '';
   }
 
-  get icon() {
+  get icon(): string {
     return this.pickedItemDiceSides[0]?.core.icon || '';
   }
 
@@ -202,6 +202,16 @@ export class Item {
 
   get stats(): Stat[] {
     return this.pickedItemStats.map(pickedItemStats => pickedItemStats.core.stat.scale(pickedItemStats.value));
+  }
+
+  get hoverText(): string[] {
+    return [
+      `${this.name} ${this.icon}, level ${this.level}`,
+      '',
+      ...this.pickedItemDiceSides.map(picked => Item.textWithValue(picked.core.text, picked.value)),
+      '',
+      ...this.pickedItemStats.map(picked => Item.textWithValue(picked.core.text, picked.value)),
+    ];
   }
 
   static textWithValue(text: string, value: number) {

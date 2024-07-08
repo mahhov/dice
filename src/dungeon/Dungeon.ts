@@ -81,6 +81,11 @@ export class Dungeon {
     this.dungeonUi.addListener('hover-big-dice-side-end', (teamI: number, heroI: number) =>
         this.dungeonUi.hideTargetIndicator());
 
+    this.dungeonUi.addListener('hover-item', (teamI: number, heroI: number, itemI: number) =>
+        this.dungeonUi.showHoverTextBox(this.teams[teamI].heroes[heroI].items[itemI]?.hoverText || []));
+    this.dungeonUi.addListener('hover-item-end', (teamI: number, heroI: number, itemI: number) =>
+        this.dungeonUi.hideHoverTextBox());
+
     this.dungeonUi.enableNextStageButton(0);
     this.updateUi();
   }

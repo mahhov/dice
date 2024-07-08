@@ -35,7 +35,6 @@ export class Button extends Ui {
     this.container.addChild(this.text.container);
 
     this.container.eventMode = 'static';
-    this.container.hitArea = new PIXI.Rectangle(...position.array, ...size.array);
     this.container.on('pointerdown', () => this.state = ButtonState.DOWN);
     this.container.on('pointerup', e => {
       let clicked = this.state_ === ButtonState.DOWN;

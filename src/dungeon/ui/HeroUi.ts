@@ -13,6 +13,7 @@ export class HeroUi extends SelectableButton2 {
   private readonly heartGrid = new FlowGrid();
   private readonly smallDiceSides: DiceSideUi[] = [];
   private readonly bigDiceSide: DiceSideUi;
+  private readonly itemImages: ImageUi2[] = [];
 
   constructor() {
     super('', heroSize, Color.CYAN);
@@ -58,8 +59,16 @@ export class HeroUi extends SelectableButton2 {
 
     // items
     this.flowGrid.addRow();
-    for (let i = 0; i < 6; i++)
-      this.flowGrid.addUi(new Rect(new Vector(), diceSideSize, Color.RED, Color.NONE), diceSideSize);
+    for (let i = 0; i < 6; i++) {
+      // icon
+      let image = new ImageUi2(diceSideSize);
+      this.itemImages.push(image);
+      image.addListener('hover', () => this.emit('hover-item', i));
+      image.addListener('hover-end', () => this.emit('hover-item-end', i));
+      this.flowGrid.addUi(image, new Vector());
+      // outline
+      this.flowGrid.addUi(new Rect(new Vector(), diceSideSize, Color.LIGHT_BLUE_HSL, Color.NONE), diceSideSize, 0);
+    }
 
     this.flowGrid.generate();
   }
@@ -103,5 +112,10 @@ export class HeroUi extends SelectableButton2 {
     this.bigDiceSide.texturePath = texturePathValueTuple[0];
     this.bigDiceSide.value = texturePathValueTuple[2];
     this.bigDiceSide.targetTexturePath = texturePathValueTuple[1];
+  }
+
+  setItemCount(count: number) {
+    this.itemImages.forEach((image, i) =>
+        image.texturePath = i < count ? '../resources/item.png' : '');
   }
 }

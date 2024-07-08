@@ -28,5 +28,9 @@ export class ImageUi2 extends Ui {
         [this.sprite.width, this.sprite.height] = this.size.array;
         this.container.addChild(this.sprite);
       });
+
+    this.container.eventMode = 'static';
+    this.container.on('pointermove', () => this.emit('hover'));
+    this.container.on('pointerout', () => this.emit('hover-end'));
   }
 }

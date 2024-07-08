@@ -14,16 +14,19 @@ export class TeamUi extends FlowGrid {
   }
 
   addHeroUi(heroUi: HeroUi) {
-    let index = this.heroUis.length;
+    let heroI = this.heroUis.length;
 
-    heroUi.addListener('hover', () => this.emit('hover-hero', index));
-    heroUi.addListener('hover-end', () => this.emit('hover-end-hero', index));
-    heroUi.addListener('click', () => this.emit('click-hero', index));
+    heroUi.addListener('hover', () => this.emit('hover-hero', heroI));
+    heroUi.addListener('hover-end', () => this.emit('hover-end-hero', heroI));
+    heroUi.addListener('click', () => this.emit('click-hero', heroI));
 
-    heroUi.addListener('hover-small-dice-side', (diceI: number) => this.emit('hover-small-dice-side', index, diceI));
-    heroUi.addListener('hover-small-dice-side-end', (diceI: number) => this.emit('hover-small-dice-side-end', index, diceI));
-    heroUi.addListener('hover-big-dice-side', () => this.emit('hover-big-dice-side', index));
-    heroUi.addListener('hover-big-dice-side-end', () => this.emit('hover-big-dice-side-end', index));
+    heroUi.addListener('hover-small-dice-side', (diceI: number) => this.emit('hover-small-dice-side', heroI, diceI));
+    heroUi.addListener('hover-small-dice-side-end', (diceI: number) => this.emit('hover-small-dice-side-end', heroI, diceI));
+    heroUi.addListener('hover-big-dice-side', () => this.emit('hover-big-dice-side', heroI));
+    heroUi.addListener('hover-big-dice-side-end', () => this.emit('hover-big-dice-side-end', heroI));
+
+    heroUi.addListener('hover-item', (itemI: number) => this.emit('hover-item', heroI, itemI));
+    heroUi.addListener('hover-item-end', (itemI: number) => this.emit('hover-item-end', heroI, itemI));
 
     this.heroUis.push(heroUi);
     this.addRow(margin.y);

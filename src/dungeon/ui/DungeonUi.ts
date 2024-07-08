@@ -45,15 +45,18 @@ export class DungeonUi extends Ui {
   }
 
   addTeamUi(teamUi: TeamUi) {
-    let index = this.teamUis.length;
-    teamUi.addListener('hover-hero', (heroI: number) => this.emit('hover-hero', index, heroI));
-    teamUi.addListener('hover-end-hero', (heroI: number) => this.emit('hover-end-hero', index, heroI));
-    teamUi.addListener('click-hero', (heroI: number) => this.emit('click-hero', index, heroI));
+    let teamI = this.teamUis.length;
+    teamUi.addListener('hover-hero', (heroI: number) => this.emit('hover-hero', teamI, heroI));
+    teamUi.addListener('hover-end-hero', (heroI: number) => this.emit('hover-end-hero', teamI, heroI));
+    teamUi.addListener('click-hero', (heroI: number) => this.emit('click-hero', teamI, heroI));
 
-    teamUi.addListener('hover-small-dice-side', (heroI: number, diceI: number) => this.emit('hover-small-dice-side', index, heroI, diceI));
-    teamUi.addListener('hover-small-dice-side-end', (heroI: number, diceI: number) => this.emit('hover-small-dice-side-end', index, heroI, diceI));
-    teamUi.addListener('hover-big-dice-side', (heroI: number) => this.emit('hover-big-dice-side', index, heroI));
-    teamUi.addListener('hover-big-dice-side-end', (heroI: number) => this.emit('hover-big-dice-side-end', index, heroI));
+    teamUi.addListener('hover-small-dice-side', (heroI: number, diceI: number) => this.emit('hover-small-dice-side', teamI, heroI, diceI));
+    teamUi.addListener('hover-small-dice-side-end', (heroI: number, diceI: number) => this.emit('hover-small-dice-side-end', teamI, heroI, diceI));
+    teamUi.addListener('hover-big-dice-side', (heroI: number) => this.emit('hover-big-dice-side', teamI, heroI));
+    teamUi.addListener('hover-big-dice-side-end', (heroI: number) => this.emit('hover-big-dice-side-end', teamI, heroI));
+
+    teamUi.addListener('hover-item', (heroI: number, itemI: number) => this.emit('hover-item', teamI, heroI, itemI));
+    teamUi.addListener('hover-item-end', (heroI: number, itemI: number) => this.emit('hover-item-end', teamI, heroI, itemI));
 
     let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
     if (this.teamUis.length)

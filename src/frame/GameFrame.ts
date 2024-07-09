@@ -1,20 +1,25 @@
-import {DungeonStarter} from '../dungeon/DungeonStarter.js';
-import {Game} from '../game/Game.js';
+import {Dungeon} from '../dungeon/Dungeon.js';
 import {Input} from '../input/Input.js';
 import {Frame} from './Frame.js';
+import {PlayerData} from './PlayerData.js';
 
 export class GameFrame extends Frame {
-  game?: Game;
+  private readonly input: Input;
+  private readonly playerData: PlayerData;
+  private dungeon?: Dungeon;
 
-  init(input: Input, dungeonStarter: DungeonStarter) {
-    this.container.removeChildren();
-    this.game = new Game(input, this.container, dungeonStarter);
+  constructor(input: Input, playerData: PlayerData) {
+    super();
+    this.input = input;
+    this.playerData = playerData;
   }
 
-  override update(input: Input) {
-    // if (controls.pause.get(input))
-    //   this.emit('pause');
-    // else
-    //   this.game!.update();
+  override get ui() {
+    return this.dungeon!.dungeonUi;
+  }
+
+  override init() {
+    this.dungeon = new Dungeon(this.input, this.playerData);
+    this.dungeon.addListener('leave-dungeon', () => this.emit('leave-dungeon'));
   }
 }

@@ -4,13 +4,15 @@ import {FlowGrid} from '../../ui/FlowGrid.js';
 import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {Line} from '../../ui/Line.js';
 import {Rect} from '../../ui/Rect.js';
+import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {TextUi} from '../../ui/TextUi.js';
 import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
-import {Color, heartSize, margin, teamRectSize} from './constants.js';
+import {buttonSize, Color, heartSize, margin, teamRectSize} from './constants.js';
 import {TeamUi} from './TeamUi.js';
 
 export class DungeonUi extends Ui {
+  private readonly leaveDungeonButton: SelectableButton2;
   private readonly teamUis: TeamUi[] = [];
   private readonly stageText: TextUi;
   private readonly nextStageButtons: Button[] = [];
@@ -21,17 +23,21 @@ export class DungeonUi extends Ui {
   constructor(input: Input) {
     super();
 
+    this.leaveDungeonButton = new SelectableButton2('Leave', buttonSize, Color.CYAN);
+    this.leaveDungeonButton.addListener('click', () => this.emit('leave-dungeon'));
+    this.leaveDungeonButton.container.position = new Vector(1, 0).subtract(buttonSize.setY(0)).add(margin.multiply(new Vector(-1, 1)));
+    this.container.addChild(this.leaveDungeonButton.container);
+
     let flowGrid = new FlowGrid(margin);
     this.container.addChild(flowGrid.container);
 
-    let size = new Vector(.14, .05);
     this.stageText = new TextUi('', new Vector(), new Vector(), {fill: Color.CYAN});
-    flowGrid.addUi(this.stageText, size.multiply(new Vector(2, 1)));
+    flowGrid.addUi(this.stageText, buttonSize.multiply(new Vector(2, 1)));
 
     for (let i = 0; i < 2; i++) {
-      let button = new Button('Next stage', new Vector(), size, {fill: Color.CYAN});
+      let button = new Button('Next stage', new Vector(), buttonSize, {fill: Color.CYAN});
       button.addListener('click', () => this.emit('next-stage'));
-      flowGrid.addUi(button, size);
+      flowGrid.addUi(button, buttonSize);
       this.nextStageButtons.push(button);
     }
 

@@ -1,4 +1,6 @@
+import {PlayerData} from '../frame/PlayerData.js';
 import {Input} from '../input/Input.js';
+import {Emitter} from '../util/Emitter.js';
 import {enumEntries} from '../util/util.js';
 import {EffectKeyword} from './Effect.js';
 import {Hero} from './Hero.js';
@@ -15,14 +17,16 @@ export enum Stage {
   APPLYING_TURN_END,
 }
 
-export class Dungeon {
+export class Dungeon extends Emitter {
   private readonly teams: Team[] = [];
   private stage: Stage = Stage.TURN_START;
   private selectedHero: Target = new Target();
   readonly dungeonUi;
 
-  constructor(input: Input) {
+  constructor(input: Input, playerData: PlayerData) {
+    super();
     this.dungeonUi = new DungeonUi(input);
+    this.dungeonUi.addListener('leave-dungeon', () => this.emit('leave-dungeon'));
 
     this.addTeam(new Team());
     this.addTeam(new Team());

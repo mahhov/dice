@@ -57,10 +57,10 @@ export class ItemDiceSide {
       new Pickable(ItemDiceSide.Axe, 1, 4, 2),
       new Pickable(ItemDiceSide.Rapier, 1, 8, 3),
       new Pickable(ItemDiceSide.Broadsword, 1, 8, 3),
-      new Pickable(ItemDiceSide.Potion, 1, 6, 1),
-      new Pickable(ItemDiceSide.SplashPotion, 1, 3, 2),
-      new Pickable(ItemDiceSide.Shield, 1, 6, 1),
-      new Pickable(ItemDiceSide.LargeShield, 1, 3, 2),
+      new Pickable(ItemDiceSide.Potion, 1, 6, 2),
+      new Pickable(ItemDiceSide.SplashPotion, 1, 3, 3),
+      new Pickable(ItemDiceSide.Shield, 1, 6, 2),
+      new Pickable(ItemDiceSide.LargeShield, 1, 3, 3),
       new Pickable(ItemDiceSide.Staff, 1, 1, 3),
       new Pickable(ItemDiceSide.LongStaff, 1, 1, 10),
     ];
@@ -116,10 +116,6 @@ export class ItemStat {
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.DAMAGE, -1, 0)),
           1, 5, 2),
       new Pickable(
-          new ItemStat('/N to all incoming attacks',
-              new Stat(StatTarget.SELF_INCOMING, EffectKeyword.DAMAGE, 0, -1)),
-          2, 3, 6),
-      new Pickable(
           new ItemStat('+N to all incoming heals',
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.HEAL, 1, 0)),
           1, 5, 2),
@@ -136,22 +132,24 @@ export class ItemStat {
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.SHIELD, 0, 1)),
           2, 3, 6),
 
-      new Pickable(
-          new ItemStat('+N to all ally attacks',
-              new Stat(StatTarget.ALLY_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
-          1, 3, 3),
-      new Pickable(
-          new ItemStat('xN to all ally attacks',
-              new Stat(StatTarget.ALLY_OUTGOING, EffectKeyword.DAMAGE, 0, 1)),
-          2, 2, 6),
-      new Pickable(
-          new ItemStat('+N max health to all allies',
-              new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
-          1, 5, 6),
-      new Pickable(
-          new ItemStat('+N poison to all ally attacks',
-              new Stat(StatTarget.ALLY_OUTGOING, EffectKeyword.POISON, 1, 0)),
-          1, 3, 1),
+        // todo
+
+      // new Pickable(
+      //     new ItemStat('+N to all ally attacks',
+      //         new Stat(StatTarget.ALLY_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
+      //     1, 3, 3),
+      // new Pickable(
+      //     new ItemStat('xN to all ally attacks',
+      //         new Stat(StatTarget.ALLY_OUTGOING, EffectKeyword.DAMAGE, 0, 1)),
+      //     2, 2, 6),
+      // new Pickable(
+      //     new ItemStat('+N max health to all allies',
+      //         new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
+      //     1, 5, 6),
+      // new Pickable(
+      //     new ItemStat('+N poison to all ally attacks',
+      //         new Stat(StatTarget.ALLY_OUTGOING, EffectKeyword.POISON, 1, 0)),
+      //     1, 3, 1),
 
       // new Pickable(
       //     new ItemStat('Attacks bypass shields; attacks also hurt self',

@@ -50,7 +50,7 @@ export class Dungeon {
       if (hero.target.targetType !== TargetType.NONE)
         this.dungeonUi.showTargetIndicator(hero.target.team, hero.target.hero, hero.target.targetType !== TargetType.OTHER_TEAM);
     });
-    this.dungeonUi.addListener('hover-end-hero', (teamI: number, heroI: number) => this.dungeonUi.hideHoverTextBox());
+    this.dungeonUi.addListener('hover-end-hero', (teamI: number, heroI: number) => this.dungeonUi.hideTargetIndicator());
     this.dungeonUi.addListener('click-hero', (teamI: number, heroI: number) => {
       if (this.stage !== Stage.PLAYER_TARGETING)
         return;
@@ -75,11 +75,11 @@ export class Dungeon {
     this.dungeonUi.addListener('hover-small-dice-side', (teamI: number, heroI: number, diceI: number) =>
         this.dungeonUi.showHoverTextBox(this.teams[teamI].heroes[heroI].diceSides[diceI].hoverText));
     this.dungeonUi.addListener('hover-small-dice-side-end', (teamI: number, heroI: number, diceI: number) =>
-        this.dungeonUi.hideTargetIndicator());
+        this.dungeonUi.hideHoverTextBox());
     this.dungeonUi.addListener('hover-big-dice-side', (teamI: number, heroI: number) =>
         this.dungeonUi.showHoverTextBox(this.teams[teamI].heroes[heroI].rolled.hoverText));
     this.dungeonUi.addListener('hover-big-dice-side-end', (teamI: number, heroI: number) =>
-        this.dungeonUi.hideTargetIndicator());
+        this.dungeonUi.hideHoverTextBox());
 
     this.dungeonUi.addListener('hover-item', (teamI: number, heroI: number, itemI: number) =>
         this.dungeonUi.showHoverTextBox(this.teams[teamI].heroes[heroI].items[itemI]?.hoverText || []));

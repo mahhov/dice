@@ -40,7 +40,7 @@ export class Hero {
   }
 
   static get Rand() {
-    let items = [...Array(3)].map(_ => Item.generateItem(1));
+    let items = [...Array(6)].map(_ => Item.generateItem(20));
     return Hero.createFromItems(items);
   }
 

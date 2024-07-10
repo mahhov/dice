@@ -132,7 +132,7 @@ export class ItemStat {
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.SHIELD, 0, 1)),
           2, 3, 6),
 
-        // todo
+      // todo
 
       // new Pickable(
       //     new ItemStat('+N to all ally attacks',
@@ -177,8 +177,8 @@ export class ItemStat {
 
 export class Item {
   readonly level: number;
-  private readonly pickedItemDiceSides: Picked<ItemDiceSide>[];
-  private readonly pickedItemStats: Picked<ItemStat>[];
+  readonly pickedItemDiceSides: Picked<ItemDiceSide>[];
+  readonly pickedItemStats: Picked<ItemStat>[];
 
   constructor(level: number, pickedItemDiceSides: Picked<ItemDiceSide>[], pickedItemStats: Picked<ItemStat>[]) {
     this.level = level;
@@ -200,20 +200,6 @@ export class Item {
 
   get stats(): Stat[] {
     return this.pickedItemStats.map(pickedItemStats => pickedItemStats.core.stat.scale(pickedItemStats.value));
-  }
-
-  get hoverText(): string[] {
-    return [
-      `${this.name} ${this.icon}, level ${this.level}`,
-      '',
-      ...this.pickedItemDiceSides.map(picked => Item.textWithValue(picked.core.text, picked.value)),
-      '',
-      ...this.pickedItemStats.map(picked => Item.textWithValue(picked.core.text, picked.value)),
-    ];
-  }
-
-  static textWithValue(text: string, value: number) {
-    return text.replace(/N/, String(value));
   }
 
   static generateItem(level: number) {

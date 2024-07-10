@@ -1,12 +1,12 @@
 import * as PIXI from 'pixi.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
-import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect2} from '../../ui/Rect2.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Vector} from '../../util/Vector.js';
 import {Color, diceSideSize, heartSize, heroLargeRectSize, heroSize, margin} from './constants.js';
 import {DiceSideUi, DiceSideUiData} from './DiceSideUi.js';
+import {ItemUi, ItemUiData} from './ItemUi.js';
 
 export class HeroUi extends SelectableButton2 {
   readonly flowGrid: FlowGrid;
@@ -14,8 +14,7 @@ export class HeroUi extends SelectableButton2 {
   private readonly heartGrid = new FlowGrid();
   private readonly smallDiceSides: DiceSideUi[] = [];
   private readonly bigDiceSide: DiceSideUi;
-  private readonly itemImages: ImageUi2[] = [];
-  private itemHoverLinesList: string[][] = [];
+  private readonly items: ItemUi[] = [];
 
   constructor() {
     super('', heroSize, Color.CYAN);
@@ -60,14 +59,9 @@ export class HeroUi extends SelectableButton2 {
     // items
     this.flowGrid.addRow();
     for (let i = 0; i < 6; i++) {
-      // icon
-      let image = new ImageUi2(diceSideSize);
-      this.itemImages.push(image);
-      image.addListener('hover', () => HoverTextBox.showSingleton(this.itemHoverLinesList[i]));
-      image.addListener('hover-end', () => HoverTextBox.hideSingleton());
-      this.flowGrid.addUi(image, new Vector());
-      // outline
-      this.flowGrid.addUi(new Rect2(diceSideSize, .003, Color.LIGHT_BLUE_HSL, .004), diceSideSize, 0);
+      let item = new ItemUi(diceSideSize);
+      this.items.push(item);
+      this.flowGrid.addUi(item, diceSideSize);
     }
 
     this.flowGrid.generate();
@@ -99,18 +93,14 @@ export class HeroUi extends SelectableButton2 {
 
 
   setSmallDiceSides(datas: DiceSideUiData[]) {
-    datas.forEach((data, i) => {
-      this.smallDiceSides[i].data = data = data;
-    });
+    datas.forEach((data, i) => this.smallDiceSides[i].data = data);
   }
 
   setBigDiceSide(data: DiceSideUiData) {
     this.bigDiceSide.data = data;
   }
 
-  setItems(hoverLinesList: string[][]) {
-    this.itemHoverLinesList = hoverLinesList;
-    this.itemImages.forEach((image, i) =>
-        image.texturePath = i < hoverLinesList.length ? '../resources/item.png' : '');
+  setItems(datas: ItemUiData[]) {
+    datas.forEach((data, i) => this.items[i].data = data);
   }
 }

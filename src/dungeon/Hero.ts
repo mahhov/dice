@@ -9,6 +9,7 @@ import {Team} from './Team.js';
 import {Color} from './ui/constants.js';
 import {DiceSideUiData} from './ui/DiceSideUi.js';
 import {HeroUi} from './ui/HeroUi.js';
+import {ItemUiData} from './ui/ItemUi.js';
 
 export class Hero {
   readonly items: Item[] = [];
@@ -294,6 +295,6 @@ export class Hero {
     this.heroUi.setSmallDiceSides(this.diceSides.map(DiceSideUiData.createFromDiceSide));
     this.heroUi.setBigDiceSide(DiceSideUiData.createFromDiceSide(this.rolled));
 
-    this.heroUi.setItems(this.items.map(item => item.hoverText));
+    this.heroUi.setItems(this.items.map(ItemUiData.createFromItem));
   }
 }

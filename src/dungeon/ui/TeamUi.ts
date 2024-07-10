@@ -1,7 +1,7 @@
 import {FlowGrid} from '../../ui/FlowGrid.js';
 import {Rect2} from '../../ui/Rect2.js';
 import {Vector} from '../../util/Vector.js';
-import {Color, margin, teamRectSize} from './constants.js';
+import {Color, heroSize, margin, teamRectSize} from './constants.js';
 import {HeroUi} from './HeroUi.js';
 
 export class TeamUi extends FlowGrid {
@@ -30,7 +30,7 @@ export class TeamUi extends FlowGrid {
 
     this.heroUis.push(heroUi);
     this.addRow(margin.y);
-    this.addUi(heroUi, heroUi.flowGrid.size, margin.x);
+    this.addUi(heroUi, heroSize, margin.x);
     this.generate();
   }
 }

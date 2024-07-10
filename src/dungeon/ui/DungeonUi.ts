@@ -8,7 +8,7 @@ import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {TextUi} from '../../ui/TextUi.js';
 import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
-import {buttonSize, Color, heartSize, margin, teamRectSize} from './constants.js';
+import {buttonSize, Color, heartSize, heroSize, margin, teamRectSize} from './constants.js';
 import {TeamUi} from './TeamUi.js';
 
 export class DungeonUi extends Ui {
@@ -128,6 +128,6 @@ export class DungeonUi extends Ui {
     let heroUi = teamUi.heroUis[heroI];
     return new Vector(teamUi.container.position.x, teamUi.container.position.y)
         .add(heroUi.container.position as unknown as Vector)
-        .add(heroUi.flowGrid.size.multiply(new Vector(1 - teamI, .5)));
+        .add(heroSize.multiply(new Vector(1 - teamI, .5)));
   }
 }

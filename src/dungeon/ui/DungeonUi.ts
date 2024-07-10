@@ -1,7 +1,6 @@
 import {Input} from '../../input/Input.js';
 import {Button} from '../../ui/Button.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
-import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {Line} from '../../ui/Line.js';
 import {Rect2} from '../../ui/Rect2.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
@@ -18,7 +17,6 @@ export class DungeonUi extends Ui {
   private readonly nextStageButtons: Button[] = [];
   private targetLines: Line[] = [];
   private readonly targetIndicator: Rect2;
-  private readonly hoverTextBox: HoverTextBox;
 
   constructor(input: Input) {
     super();
@@ -46,8 +44,6 @@ export class DungeonUi extends Ui {
     this.targetIndicator = new Rect2(heartSize, .003, Color.RED, .004);
     this.hideTargetIndicator();
     this.container.addChild(this.targetIndicator.container);
-
-    this.hoverTextBox = new HoverTextBox(input);
   }
 
   static panelPosition(right: boolean) {
@@ -111,19 +107,6 @@ export class DungeonUi extends Ui {
 
   hideTargetIndicator() {
     this.targetIndicator.container.visible = false;
-  }
-
-  showHoverTextBox(lines: string[]) {
-    if (!lines.length)
-      this.hideHoverTextBox();
-    else {
-      this.container.addChild(this.hoverTextBox.container);
-      this.hoverTextBox.show(lines);
-    }
-  }
-
-  hideHoverTextBox() {
-    this.hoverTextBox.hide();
   }
 
   private getHeroPosition(teamI: number, heroI: number) {

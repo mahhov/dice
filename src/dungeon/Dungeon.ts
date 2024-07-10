@@ -1,5 +1,6 @@
 import {PlayerData} from '../frame/PlayerData.js';
 import {Input} from '../input/Input.js';
+import {HoverTextBox} from '../ui/HoverTextBox.js';
 import {Emitter} from '../util/Emitter.js';
 import {enumEntries} from '../util/util.js';
 import {EffectKeyword} from './Effect.js';
@@ -77,18 +78,18 @@ export class Dungeon extends Emitter {
     });
 
     this.dungeonUi.addListener('hover-small-dice-side', (teamI: number, heroI: number, diceI: number) =>
-        this.dungeonUi.showHoverTextBox(this.teams[teamI].heroes[heroI].diceSides[diceI].hoverText));
+        HoverTextBox.showSingleton(this.teams[teamI].heroes[heroI].diceSides[diceI].hoverText));
     this.dungeonUi.addListener('hover-small-dice-side-end', (teamI: number, heroI: number, diceI: number) =>
-        this.dungeonUi.hideHoverTextBox());
+        HoverTextBox.hideSingleton());
     this.dungeonUi.addListener('hover-big-dice-side', (teamI: number, heroI: number) =>
-        this.dungeonUi.showHoverTextBox(this.teams[teamI].heroes[heroI].rolled.hoverText));
+        HoverTextBox.showSingleton(this.teams[teamI].heroes[heroI].rolled.hoverText));
     this.dungeonUi.addListener('hover-big-dice-side-end', (teamI: number, heroI: number) =>
-        this.dungeonUi.hideHoverTextBox());
+        HoverTextBox.hideSingleton());
 
     this.dungeonUi.addListener('hover-item', (teamI: number, heroI: number, itemI: number) =>
-        this.dungeonUi.showHoverTextBox(this.teams[teamI].heroes[heroI].items[itemI]?.hoverText || []));
+        HoverTextBox.showSingleton(this.teams[teamI].heroes[heroI].items[itemI]?.hoverText || []));
     this.dungeonUi.addListener('hover-item-end', (teamI: number, heroI: number, itemI: number) =>
-        this.dungeonUi.hideHoverTextBox());
+        HoverTextBox.hideSingleton());
 
     this.dungeonUi.enableNextStageButton(0);
     this.updateUi();

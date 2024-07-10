@@ -1,6 +1,7 @@
 import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
 import {Rect} from './Rect.js';
+import {Rect2} from './Rect2.js';
 import {TextUi} from './TextUi.js';
 import {Ui} from './Ui.js';
 
@@ -20,14 +21,14 @@ export class SelectableButton2 extends Ui {
   private enabled_: boolean = true;
   private state_!: ButtonState;
   private selected_: boolean = false;
-  private readonly bg: Rect;
+  private readonly bg: Rect2;
   private readonly text: TextUi;
 
   constructor(string: string, size: Vector, outlineColor: PIXI.ColorSource, textStyle: Partial<PIXI.TextStyle> = {fill: '#fff'}) {
     super();
     this.size = size;
 
-    this.bg = new Rect(new Vector(), size, outlineColor, SelectableButton2.upColor);
+    this.bg = new Rect2(size, .003, outlineColor, .004, SelectableButton2.upColor);
     this.container.addChild(this.bg.container);
 
     this.text = new TextUi(string, size.scale(.5), new Vector(.5), textStyle);

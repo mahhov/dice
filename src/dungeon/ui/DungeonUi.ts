@@ -3,7 +3,7 @@ import {Button} from '../../ui/Button.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
 import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {Line} from '../../ui/Line.js';
-import {Rect} from '../../ui/Rect.js';
+import {Rect2} from '../../ui/Rect2.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {TextUi} from '../../ui/TextUi.js';
 import {Ui} from '../../ui/Ui.js';
@@ -17,7 +17,7 @@ export class DungeonUi extends Ui {
   private readonly stageText: TextUi;
   private readonly nextStageButtons: Button[] = [];
   private targetLines: Line[] = [];
-  private readonly targetIndicator: Rect;
+  private readonly targetIndicator: Rect2;
   private readonly hoverTextBox: HoverTextBox;
 
   constructor(input: Input) {
@@ -43,11 +43,18 @@ export class DungeonUi extends Ui {
 
     flowGrid.generate();
 
-    this.targetIndicator = new Rect(new Vector(), heartSize, Color.RED, Color.NONE);
+    this.targetIndicator = new Rect2(heartSize, .003, Color.RED, .004);
     this.hideTargetIndicator();
     this.container.addChild(this.targetIndicator.container);
 
     this.hoverTextBox = new HoverTextBox(input);
+  }
+
+  static panelPosition(right: boolean) {
+    let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
+    if (right)
+      position = position.flipX(1).subtract(teamRectSize.setY(0));
+    return position;
   }
 
   addTeamUi(teamUi: TeamUi) {
@@ -64,12 +71,8 @@ export class DungeonUi extends Ui {
     teamUi.addListener('hover-item', (heroI: number, itemI: number) => this.emit('hover-item', teamI, heroI, itemI));
     teamUi.addListener('hover-item-end', (heroI: number, itemI: number) => this.emit('hover-item-end', teamI, heroI, itemI));
 
-    let position = teamRectSize.setX(0).flipY(1).subtract(margin).setX(margin.x);
-    if (this.teamUis.length)
-      position = position.flipX(1).subtract(teamRectSize.setY(0));
-
     this.teamUis.push(teamUi);
-    teamUi.container.position = position;
+    teamUi.container.position = DungeonUi.panelPosition(teamI > 0);
     this.container.addChild(teamUi.container);
   }
 
@@ -99,7 +102,7 @@ export class DungeonUi extends Ui {
   }
 
   showTargetIndicator(team: number, hero: number, sameTeam: boolean) {
-    this.targetIndicator.position = this.getHeroPosition(team, hero)
+    this.targetIndicator.container.position = this.getHeroPosition(team, hero)
         .add(margin.scale(2 - 4 * team).setY(0))
         .subtract(heartSize.scale(.5));
     this.targetIndicator.outlineColor = sameTeam ? Color.BLUE : Color.RED;

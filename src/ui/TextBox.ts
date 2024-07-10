@@ -1,18 +1,18 @@
 import {Vector} from '../util/Vector.js';
-import {Rect} from './Rect.js';
+import {Rect2} from './Rect2.js';
 import {TextUi} from './TextUi.js';
 import {Ui} from './Ui.js';
 
 export class TextBox extends Ui {
   private unclampedPosition: Vector = new Vector();
 
-  private readonly rect: Rect;
+  private readonly rect: Rect2;
   private texts: TextUi [] = [];
 
   constructor() {
     super();
 
-    this.rect = new Rect(new Vector(), new Vector(), '#fff', '#000');
+    this.rect = new Rect2(new Vector(), .003, '#fff', .004, '#000');
     this.container.addChild(this.rect.container);
     this.lines = [];
   }
@@ -43,7 +43,7 @@ export class TextBox extends Ui {
     let rectSize = textSize.multiply(new Vector(1, this.texts.length)).add(padding.scale(2));
     let rectPosition = position.clamp(new Vector(), new Vector(1).subtract(rectSize));
 
-    this.rect.position = rectPosition;
+    this.rect.container.position = rectPosition;
     this.rect.size = rectSize;
 
     this.texts.forEach((text, i) => text.position = rectPosition.add(padding).add(textSize.setX(0).scale(i)));

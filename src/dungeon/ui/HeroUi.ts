@@ -1,5 +1,6 @@
 import * as PIXI from 'pixi.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
+import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect2} from '../../ui/Rect2.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
@@ -14,6 +15,7 @@ export class HeroUi extends SelectableButton2 {
   private readonly smallDiceSides: DiceSideUi[] = [];
   private readonly bigDiceSide: DiceSideUi;
   private readonly itemImages: ImageUi2[] = [];
+  private itemHoverLinesList: string[][] = [];
 
   constructor() {
     super('', heroSize, Color.CYAN);
@@ -50,8 +52,6 @@ export class HeroUi extends SelectableButton2 {
 
     // big dice
     this.bigDiceSide = new DiceSideUi(heroLargeRectSize);
-    this.bigDiceSide.addListener('hover', () => this.emit('hover-big-dice-side'));
-    this.bigDiceSide.addListener('hover-end', () => this.emit('hover-big-dice-side-end'));
     this.flowGrid.addUi(this.bigDiceSide, heroLargeRectSize);
 
     // end padding
@@ -63,8 +63,8 @@ export class HeroUi extends SelectableButton2 {
       // icon
       let image = new ImageUi2(diceSideSize);
       this.itemImages.push(image);
-      image.addListener('hover', () => this.emit('hover-item', i));
-      image.addListener('hover-end', () => this.emit('hover-item-end', i));
+      image.addListener('hover', () => HoverTextBox.showSingleton(this.itemHoverLinesList[i]));
+      image.addListener('hover-end', () => HoverTextBox.hideSingleton());
       this.flowGrid.addUi(image, new Vector());
       // outline
       this.flowGrid.addUi(new Rect2(diceSideSize, .003, Color.LIGHT_BLUE_HSL, .004), diceSideSize, 0);
@@ -75,9 +75,6 @@ export class HeroUi extends SelectableButton2 {
 
   private addSmallDiceSide(grid: FlowGrid) {
     let diceSide = new DiceSideUi(diceSideSize);
-    let index = this.smallDiceSides.length;
-    diceSide.addListener('hover', () => this.emit('hover-small-dice-side', index));
-    diceSide.addListener('hover-end', () => this.emit('hover-small-dice-side-end', index));
     this.smallDiceSides.push(diceSide);
     grid.addUi(diceSide, diceSideSize);
   }
@@ -111,8 +108,9 @@ export class HeroUi extends SelectableButton2 {
     this.bigDiceSide.data = data;
   }
 
-  setItemCount(count: number) {
+  setItems(hoverLinesList: string[][]) {
+    this.itemHoverLinesList = hoverLinesList;
     this.itemImages.forEach((image, i) =>
-        image.texturePath = i < count ? '../resources/item.png' : '');
+        image.texturePath = i < hoverLinesList.length ? '../resources/item.png' : '');
   }
 }

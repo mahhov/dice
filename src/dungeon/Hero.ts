@@ -41,7 +41,7 @@ export class Hero {
   }
 
   static get Rand() {
-    let items = [...Array(6)].map(_ => Item.generateItem(20));
+    let items = [...Array(3)].map(_ => Item.generateItem(20));
     return Hero.createFromItems(items);
   }
 
@@ -294,6 +294,6 @@ export class Hero {
     this.heroUi.setSmallDiceSides(this.diceSides.map(DiceSideUiData.createFromDiceSide));
     this.heroUi.setBigDiceSide(DiceSideUiData.createFromDiceSide(this.rolled));
 
-    this.heroUi.setItemCount(this.items.length);
+    this.heroUi.setItems(this.items.map(item => item.hoverText));
   }
 }

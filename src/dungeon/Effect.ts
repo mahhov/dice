@@ -36,51 +36,7 @@ export class Effect {
     this.keywords = keywords;
   }
 
-  static texturePathValueTuple(effects: Effect[]): [string, string, number] {
-    let effectKeywords = effects.flatMap(effect => effect.keywords);
-    let value = effects[0]?.value || 0;
 
-    let texturePath;
-    if (effectKeywords.includes(EffectKeyword.DAMAGE) && effectKeywords.includes(EffectKeyword.SHIELD))
-      texturePath = '../resources/dice/damageAndShield.png';
-    else if (effectKeywords.includes(EffectKeyword.SHIELD) && effectKeywords.includes(EffectKeyword.HEAL))
-      texturePath = '../resources/dice/shieldAndHeal.png';
-    else if (effectKeywords.includes(EffectKeyword.MAX_HEALTH))
-      texturePath = '../resources/dice/maxHealth.png';
-    else if (effectKeywords.includes(EffectKeyword.HEALTH))
-      texturePath = '../resources/dice/health.png';
-    else if (effectKeywords.includes(EffectKeyword.DAMAGE))
-      texturePath = '../resources/dice/damage.png';
-    else if (effectKeywords.includes(EffectKeyword.SHIELD))
-      texturePath = '../resources/dice/shield.png';
-    else if (effectKeywords.includes(EffectKeyword.HEAL))
-      texturePath = '../resources/dice/heal.png';
-    else if (effectKeywords.includes(EffectKeyword.POISON))
-      texturePath = '../resources/dice/poison.png';
-    else if (effectKeywords.includes(EffectKeyword.STUN))
-      texturePath = '../resources/dice/stun.png';
-    else
-      texturePath = '../resources/dice/x.png';
-
-    let targetTexturePath = '';
-    if (effectKeywords.includes(EffectKeyword.TARGET_CLEAVE))
-      targetTexturePath = '../resources/dice/targetCleave.png';
-    else if (effectKeywords.includes(EffectKeyword.TARGET_ALL_ENEMIES))
-      targetTexturePath = '../resources/dice/targetAllEnemies.png';
-    else if (effectKeywords.includes(EffectKeyword.TARGET_ALL_ALLIES))
-      targetTexturePath = '../resources/dice/targetAllAllies.png';
-    else if (effectKeywords.includes(EffectKeyword.TARGET_ALL))
-      targetTexturePath = '../resources/dice/targetAll.png';
-
-    return [texturePath, targetTexturePath, value];
-  }
-
-  static string(keyword: EffectKeyword): string {
-    return enumEntries(EffectKeyword)[keyword][0]
-        .replaceAll('_', ' ')
-        .toLowerCase()
-        .replace(/^(.)/, a => a.toUpperCase());
-  }
 
   scale(add: number, multiply: number) {
     return new Effect((this.value + add) * multiply, this.keywords);

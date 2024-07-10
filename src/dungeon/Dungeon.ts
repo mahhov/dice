@@ -77,20 +77,6 @@ export class Dungeon extends Emitter {
       this.updateUi();
     });
 
-    this.dungeonUi.addListener('hover-small-dice-side', (teamI: number, heroI: number, diceI: number) =>
-        HoverTextBox.showSingleton(this.teams[teamI].heroes[heroI].diceSides[diceI].hoverText));
-    this.dungeonUi.addListener('hover-small-dice-side-end', (teamI: number, heroI: number, diceI: number) =>
-        HoverTextBox.hideSingleton());
-    this.dungeonUi.addListener('hover-big-dice-side', (teamI: number, heroI: number) =>
-        HoverTextBox.showSingleton(this.teams[teamI].heroes[heroI].rolled.hoverText));
-    this.dungeonUi.addListener('hover-big-dice-side-end', (teamI: number, heroI: number) =>
-        HoverTextBox.hideSingleton());
-
-    this.dungeonUi.addListener('hover-item', (teamI: number, heroI: number, itemI: number) =>
-        HoverTextBox.showSingleton(this.teams[teamI].heroes[heroI].items[itemI]?.hoverText || []));
-    this.dungeonUi.addListener('hover-item-end', (teamI: number, heroI: number, itemI: number) =>
-        HoverTextBox.hideSingleton());
-
     this.dungeonUi.enableNextStageButton(0);
     this.updateUi();
   }

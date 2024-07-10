@@ -5,7 +5,7 @@ import {Rect2} from '../../ui/Rect2.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Vector} from '../../util/Vector.js';
 import {Color, diceSideSize, heartSize, heroLargeRectSize, heroSize, margin} from './constants.js';
-import {DiceSideUi} from './DiceSideUi.js';
+import {DiceSideUi, DiceSideUiData} from './DiceSideUi.js';
 
 export class HeroUi extends SelectableButton2 {
   readonly flowGrid: FlowGrid;
@@ -100,18 +100,15 @@ export class HeroUi extends SelectableButton2 {
     this.heartGrid.generate();
   }
 
-  setSmallDiceSides(texturePathValueTuples: [string, string, number][]) {
-    texturePathValueTuples.forEach((tuple, i) => {
-      this.smallDiceSides[i].texturePath = tuple[0];
-      this.smallDiceSides[i].value = tuple[2];
-      this.smallDiceSides[i].targetTexturePath = tuple[1];
+
+  setSmallDiceSides(datas: DiceSideUiData[]) {
+    datas.forEach((data, i) => {
+      this.smallDiceSides[i].data = data = data;
     });
   }
 
-  setBigDiceSide(texturePathValueTuple: [string, string, number]) {
-    this.bigDiceSide.texturePath = texturePathValueTuple[0];
-    this.bigDiceSide.value = texturePathValueTuple[2];
-    this.bigDiceSide.targetTexturePath = texturePathValueTuple[1];
+  setBigDiceSide(data: DiceSideUiData) {
+    this.bigDiceSide.data = data;
   }
 
   setItemCount(count: number) {

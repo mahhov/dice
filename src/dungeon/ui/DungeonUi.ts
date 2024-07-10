@@ -59,14 +59,6 @@ export class DungeonUi extends Ui {
     teamUi.addListener('hover-end-hero', (heroI: number) => this.emit('hover-end-hero', teamI, heroI));
     teamUi.addListener('click-hero', (heroI: number) => this.emit('click-hero', teamI, heroI));
 
-    teamUi.addListener('hover-small-dice-side', (heroI: number, diceI: number) => this.emit('hover-small-dice-side', teamI, heroI, diceI));
-    teamUi.addListener('hover-small-dice-side-end', (heroI: number, diceI: number) => this.emit('hover-small-dice-side-end', teamI, heroI, diceI));
-    teamUi.addListener('hover-big-dice-side', (heroI: number) => this.emit('hover-big-dice-side', teamI, heroI));
-    teamUi.addListener('hover-big-dice-side-end', (heroI: number) => this.emit('hover-big-dice-side-end', teamI, heroI));
-
-    teamUi.addListener('hover-item', (heroI: number, itemI: number) => this.emit('hover-item', teamI, heroI, itemI));
-    teamUi.addListener('hover-item-end', (heroI: number, itemI: number) => this.emit('hover-item-end', teamI, heroI, itemI));
-
     this.teamUis.push(teamUi);
     teamUi.container.position = DungeonUi.panelPosition(teamI > 0);
     this.container.addChild(teamUi.container);

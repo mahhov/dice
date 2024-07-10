@@ -7,6 +7,7 @@ import {Stat, StatTarget} from './Stat.js';
 import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
 import {Color} from './ui/constants.js';
+import {DiceSideUiData} from './ui/DiceSideUi.js';
 import {HeroUi} from './ui/HeroUi.js';
 
 export class Hero {
@@ -290,8 +291,8 @@ export class Hero {
       [proposal.shieldLostDamage, Color.LIGHT_BLUE_HSL, Color.NONE],
     ]);
 
-    this.heroUi.setSmallDiceSides(this.diceSides.map(dice => Effect.texturePathValueTuple(dice.effects)));
-    this.heroUi.setBigDiceSide(Effect.texturePathValueTuple(this.rolled.effects));
+    this.heroUi.setSmallDiceSides(this.diceSides.map(DiceSideUiData.createFromDiceSide));
+    this.heroUi.setBigDiceSide(DiceSideUiData.createFromDiceSide(this.rolled));
 
     this.heroUi.setItemCount(this.items.length);
   }

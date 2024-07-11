@@ -23,7 +23,7 @@ export class HoverTextBox extends TextBox {
       this.hide();
     else {
       this.lines = lines;
-      this.position = this.input.mousePosition.add(new Vector(.008, 0));
+      this.position = this.input.mousePosition.add(new Vector(.008));
       this.container.parent.addChild(this.container);
       this.container.visible = true;
     }

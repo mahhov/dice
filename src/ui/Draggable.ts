@@ -33,8 +33,7 @@ export class Draggable extends Ui {
   }
 
   static drag(event: PIXI.FederatedPointerEvent) {
-    if (Draggable.target) {
+    if (Draggable.target)
       Draggable.target.container.position = Draggable.target.container.parent.toLocal(event.global, undefined, Draggable.target.container.position);
-    }
   }
 }

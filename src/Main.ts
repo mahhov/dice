@@ -17,6 +17,7 @@ class Main {
   }
 
   async init() {
+    // Init app
     await this.app.init({
       width: 1200,
       height: 1200,
@@ -25,7 +26,9 @@ class Main {
     });
     document.body.appendChild(this.app.canvas);
     this.app.stage.scale = new Vector(1200);
+    this.app.stage.hitArea = this.app.screen;
 
+    // Init frames
     let input = new Input(this.app.canvas);
     let playerData = new PlayerData();
 
@@ -35,6 +38,7 @@ class Main {
     let characterFrame = new CharacterFrame(playerData);
     characterFrame.addListener('start-dungeon', () => this.activateFrame(gameFrame));
 
+    // Start UI
     HoverTextBox.initSingleton(this.app.stage, input);
     Draggable.initGlobalListener(this.app.stage);
     this.activateFrame(characterFrame);

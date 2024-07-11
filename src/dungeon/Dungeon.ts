@@ -1,5 +1,4 @@
 import {PlayerData} from '../frame/PlayerData.js';
-import {Input} from '../input/Input.js';
 import {Emitter} from '../util/Emitter.js';
 import {enumEntries} from '../util/util.js';
 import {EffectKeyword} from './Effect.js';
@@ -23,9 +22,9 @@ export class Dungeon extends Emitter {
   private selectedHero: Target = new Target();
   readonly dungeonUi;
 
-  constructor(input: Input, playerData: PlayerData) {
+  constructor(playerData: PlayerData) {
     super();
-    this.dungeonUi = new DungeonUi(input);
+    this.dungeonUi = new DungeonUi();
     this.dungeonUi.addListener('leave-dungeon', () => this.emit('leave-dungeon'));
 
     this.addTeam(playerData.createTeam());
@@ -122,7 +121,7 @@ export class Dungeon extends Emitter {
 
   private setPendingDiceEffects() {
     this.teams.forEach(team => team.heroes.forEach(hero => hero.clearPendingDiceEffects()));
-    this.teams.forEach((team, teamI) => team.heroes.forEach((hero, heroI) => {
+    this.teams.forEach((team, teamI) => team.heroes.forEach(hero => {
       hero.rolledWithPendingDiceEffects.effects.forEach(effect => {
         if (hero.target.targetType === TargetType.NONE)
           return;

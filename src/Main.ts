@@ -29,7 +29,7 @@ class Main {
     let input = new Input(this.app.canvas);
     let playerData = new PlayerData();
 
-    let gameFrame = new GameFrame(input, playerData);
+    let gameFrame = new GameFrame(playerData);
     gameFrame.addListener('leave-dungeon', () => this.activateFrame(characterFrame));
 
     let characterFrame = new CharacterFrame(playerData);

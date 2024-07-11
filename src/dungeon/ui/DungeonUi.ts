@@ -18,7 +18,7 @@ export class DungeonUi extends Ui {
   private targetLines: Line[] = [];
   private readonly targetIndicator: Rect2;
 
-  constructor(input: Input) {
+  constructor() {
     super();
 
     this.leaveDungeonButton = new SelectableButton2('Leave', buttonSize, Color.CYAN);

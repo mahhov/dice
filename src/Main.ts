@@ -4,7 +4,7 @@ import {Frame} from './frame/Frame.js';
 import {GameFrame} from './frame/GameFrame.js';
 import {PlayerData} from './frame/PlayerData.js';
 import {Input} from './input/Input.js';
-import {Draggable} from './ui/Draggable.js';
+import {DragHandler} from './ui/DragHandler.js';
 import {HoverTextBox} from './ui/HoverTextBox.js';
 import {Vector} from './util/Vector.js';
 
@@ -40,7 +40,7 @@ class Main {
 
     // Start UI
     HoverTextBox.initSingleton(this.app.stage, input);
-    Draggable.initSingleton(this.app.stage);
+    DragHandler.initSingleton(this.app.stage);
     this.activateFrame(characterFrame);
 
     // this.app.ticker.add(delta => input.update());

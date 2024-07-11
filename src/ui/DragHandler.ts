@@ -2,8 +2,8 @@ import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
 import {Ui} from './Ui.js';
 
-export class Draggable {
-  static singleton: Draggable;
+export class DragHandler {
+  static singleton: DragHandler;
   private readonly parent: PIXI.Container;
   private target?: Ui;
   private origin?: Vector;
@@ -17,7 +17,7 @@ export class Draggable {
   }
 
   static initSingleton(parent: PIXI.Container) {
-    Draggable.singleton = new Draggable(parent);
+    DragHandler.singleton = new DragHandler(parent);
   }
 
   addDraggable(ui: Ui) {

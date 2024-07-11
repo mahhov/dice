@@ -1,4 +1,4 @@
-import {Draggable} from '../../ui/Draggable.js';
+import {DragHandler} from '../../ui/DragHandler.js';
 import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect2} from '../../ui/Rect2.js';
@@ -47,7 +47,7 @@ export class ItemUi extends Ui {
     this.container.on('pointermove', () => HoverTextBox.singleton.show(this.hoverLines));
     this.container.on('pointerout', () => HoverTextBox.singleton.hide());
 
-    Draggable.singleton.addDraggable(this);
+    DragHandler.singleton.addDraggable(this);
   }
 
   set data(data: ItemUiData) {

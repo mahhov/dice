@@ -40,7 +40,7 @@ class Main {
 
     // Start UI
     HoverTextBox.initSingleton(this.app.stage, input);
-    Draggable.initGlobalListener(this.app.stage);
+    Draggable.initSingleton(this.app.stage);
     this.activateFrame(characterFrame);
 
     // this.app.ticker.add(delta => input.update());

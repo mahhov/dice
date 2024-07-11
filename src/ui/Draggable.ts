@@ -2,52 +2,56 @@ import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
 import {Ui} from './Ui.js';
 
-export class Draggable extends Ui {
-  static target?: Draggable;
-  static origin?: Vector;
-  static offset?: Vector;
+export class Draggable {
+  static singleton: Draggable;
+  private readonly parent: PIXI.Container;
+  private target?: Ui;
+  private origin?: Vector;
+  private offset?: Vector;
 
-  constructor() {
-    super();
-    this.container.on('pointerdown', event => Draggable.startDrag(this, event));
+  constructor(parent: PIXI.Container) {
+    this.parent = parent;
+    this.parent.eventMode = 'static';
+    this.parent.on('pointerup', () => this.endDrag);
+    this.parent.on('pointermove', () => this.drag);
   }
 
-  static initGlobalListener(container: PIXI.Container) {
-    container.eventMode = 'static';
-    container.on('pointerup', Draggable.endDrag);
-    container.on('pointermove', Draggable.drag);
+  static initSingleton(parent: PIXI.Container) {
+    Draggable.singleton = new Draggable(parent);
   }
 
-  static startDrag(target: Draggable, event: PIXI.FederatedPointerEvent) {
-    Draggable.target = target;
-    Draggable.origin = Vector.fromPixiPosition(target.container.position);
-    Draggable.offset = Vector.fromPixiPosition(Draggable.target.container.toLocal(event.global));
-    Draggable.recurseZIndex(target.container, 1);
+  addDraggable(ui: Ui) {
+    ui.container.on('pointerdown', event => this.start(ui, event));
+  }
+
+  private start(target: Ui, event: PIXI.FederatedPointerEvent) {
+    this.target = target;
+    this.origin = Vector.fromPixiPosition(target.container.position);
+    this.offset = Vector.fromPixiPosition(this.target.container.toLocal(event.global));
+    this.recurseZIndex(1);
     target.container.alpha = .5;
   }
 
-  static endDrag() {
-    if (Draggable.target) {
-      Draggable.target.container.position = Draggable.origin!;
-      Draggable.recurseZIndex(Draggable.target.container, 0);
-      Draggable.target.container.alpha = 1;
-      Draggable.target = undefined;
-      Draggable.origin = undefined;
+  private drag(event: PIXI.FederatedPointerEvent) {
+    if (this.target)
+      this.target.container.position = Vector.fromPixiPosition(this.target.container.parent.toLocal(event.global)).subtract(this.offset!);
+  }
+
+  private endDrag() {
+    if (this.target) {
+      this.target.container.position = this.origin!;
+      this.recurseZIndex(0);
+      this.target.container.alpha = 1;
+      this.target = undefined;
+      this.origin = undefined;
     }
   }
 
-  static drag(event: PIXI.FederatedPointerEvent) {
-    if (Draggable.target)
-      Draggable.target.container.position = Vector.fromPixiPosition(Draggable.target.container.parent.toLocal(event.global)).subtract(Draggable.offset);
-  }
-
-  static recurseZIndex(container: PIXI.Container, zIndex: number) {
+  private recurseZIndex(zIndex: number) {
+    let container = this.target!.container;
     do {
       container.zIndex = zIndex;
       container = container.parent;
     } while (container);
   }
 }
-
-// todo
-//   non static fields

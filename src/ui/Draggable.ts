@@ -5,10 +5,11 @@ import {Ui} from './Ui.js';
 export class Draggable extends Ui {
   static target?: Draggable;
   static origin?: Vector;
+  static offset?: Vector;
 
   constructor() {
     super();
-    this.container.on('pointerdown', () => Draggable.startDrag(this));
+    this.container.on('pointerdown', event => Draggable.startDrag(this, event));
   }
 
   static initGlobalListener(container: PIXI.Container) {
@@ -17,9 +18,10 @@ export class Draggable extends Ui {
     container.on('pointermove', Draggable.drag);
   }
 
-  static startDrag(target: Draggable) {
+  static startDrag(target: Draggable, event: PIXI.FederatedPointerEvent) {
     Draggable.target = target;
-    Draggable.origin = new Vector(target.container.position.x, target.container.position.y);
+    Draggable.origin = Vector.fromPixiPosition(target.container.position);
+    Draggable.offset = Vector.fromPixiPosition(Draggable.target.container.toLocal(event.global));
     target.container.alpha = .5;
   }
 
@@ -34,6 +36,10 @@ export class Draggable extends Ui {
 
   static drag(event: PIXI.FederatedPointerEvent) {
     if (Draggable.target)
-      Draggable.target.container.position = Draggable.target.container.parent.toLocal(event.global, undefined, Draggable.target.container.position);
+      Draggable.target.container.position = Vector.fromPixiPosition(Draggable.target.container.parent.toLocal(event.global)).subtract(Draggable.offset);
   }
 }
+
+// todo
+//   non static fields
+//   dragged target should be in foreground

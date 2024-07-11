@@ -1,3 +1,4 @@
+import * as PIXI from 'pixi.js';
 import {clamp} from './util.js';
 
 export class Vector {
@@ -7,6 +8,10 @@ export class Vector {
   constructor(x: number = 0, y: number = x) {
     this.x = x;
     this.y = y;
+  }
+
+  static fromPixiPosition(point: PIXI.Point) {
+    return new Vector(point.x, point.y);
   }
 
   get array(): [number, number] {

@@ -103,8 +103,8 @@ export class DungeonUi extends Ui {
   private getHeroPosition(teamI: number, heroI: number) {
     let teamUi = this.teamUis[teamI];
     let heroUi = teamUi.heroUis[heroI];
-    return new Vector(teamUi.container.position.x, teamUi.container.position.y)
-        .add(new Vector(heroUi.container.position.x, heroUi.container.position.y))
+    return Vector.fromPixiPosition(teamUi.container.position)
+        .add(Vector.fromPixiPosition(heroUi.container.position))
         .add(heroSize.multiply(new Vector(1 - teamI, .5)));
   }
 }

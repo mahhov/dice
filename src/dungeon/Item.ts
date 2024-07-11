@@ -186,6 +186,13 @@ export class Item {
     this.pickedItemStats = pickedItemStats;
   }
 
+  static generateItem(level: number) {
+    level = randInt(Math.max(level / 2, 1), 1);
+    let pickedItemDiceSides = Pickable.pick(ItemDiceSide.pickables, level);
+    let pickedItemStats = Pickable.pick(ItemStat.pickables, level);
+    return new Item(level * 2, pickedItemDiceSides, pickedItemStats);
+  }
+
   get name(): string {
     return this.pickedItemDiceSides[0]?.core.name || '';
   }
@@ -200,12 +207,5 @@ export class Item {
 
   get stats(): Stat[] {
     return this.pickedItemStats.map(pickedItemStats => pickedItemStats.core.stat.scale(pickedItemStats.value));
-  }
-
-  static generateItem(level: number) {
-    level = randInt(Math.max(level / 2, 1), 1);
-    let pickedItemDiceSides = Pickable.pick(ItemDiceSide.pickables, level);
-    let pickedItemStats = Pickable.pick(ItemStat.pickables, level);
-    return new Item(level * 2, pickedItemDiceSides, pickedItemStats);
   }
 }

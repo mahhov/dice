@@ -122,6 +122,12 @@ export class Hero {
     return new Hero('../resources/hero/giant.png', [], [], diceSides, 5);
   }
 
+  static createFromItems(items: Item[]) {
+    let diceSides = items.flatMap(item => item.diceSides).slice(0, 6);
+    let stats = items.flatMap(item => item.stats);
+    return new Hero('../resources/hero/peasant.png', items, stats, diceSides, 3);
+  }
+
   get rolled(): DiceSide {
     return this.diceSides[this.rolledI];
   }
@@ -139,12 +145,6 @@ export class Hero {
 
   get isDead() {
     return this.getEffectSum(EffectKeyword.HEALTH) <= 0;
-  }
-
-  static createFromItems(items: Item[]) {
-    let diceSides = items.flatMap(item => item.diceSides).slice(0, 6);
-    let stats = items.flatMap(item => item.stats);
-    return new Hero('../resources/hero/peasant.png', items, stats, diceSides, 3);
   }
 
   roll() {

@@ -10,7 +10,7 @@ import {Vector} from './util/Vector.js';
 
 class Main {
   private readonly app = new PIXI.Application();
-  private activeFrame!: Frame;
+  private activeFrame?: Frame;
 
   constructor() {
     this.init();
@@ -43,9 +43,10 @@ class Main {
   }
 
   private activateFrame(frame: Frame) {
+    if (this.activeFrame)
+      this.app.stage.removeChild(this.activeFrame.ui.container);
     this.activeFrame = frame;
     frame.init();
-    this.app.stage.removeChildren();
     this.app.stage.addChild(frame.ui.container);
   }
 }

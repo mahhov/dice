@@ -25,7 +25,7 @@ export class Draggable extends Ui {
 
   static endDrag() {
     if (Draggable.target) {
-      Draggable.target.container.position = Draggable.origin;
+      Draggable.target.container.position = Draggable.origin!;
       Draggable.target.container.alpha = 1;
       Draggable.target = undefined;
       Draggable.origin = undefined;

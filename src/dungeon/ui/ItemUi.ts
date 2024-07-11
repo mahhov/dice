@@ -43,8 +43,8 @@ export class ItemUi extends Draggable {
     this.container.addChild(this.image.container);
 
     this.container.eventMode = 'static';
-    this.container.on('pointermove', () => HoverTextBox.showSingleton(this.hoverLines));
-    this.container.on('pointerout', () => HoverTextBox.hideSingleton());
+    this.container.on('pointermove', () => HoverTextBox.singleton.show(this.hoverLines));
+    this.container.on('pointerout', () => HoverTextBox.singleton.hide());
   }
 
   set data(data: ItemUiData) {

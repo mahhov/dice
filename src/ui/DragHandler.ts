@@ -4,16 +4,14 @@ import {Ui} from './Ui.js';
 
 export class DragHandler {
   static singleton: DragHandler;
-  private readonly parent: PIXI.Container;
   private target?: Ui;
   private origin?: Vector;
   private offset?: Vector;
 
   constructor(parent: PIXI.Container) {
-    this.parent = parent;
-    this.parent.eventMode = 'static';
-    this.parent.on('pointerup', () => this.endDrag);
-    this.parent.on('pointermove', () => this.drag);
+    parent.eventMode = 'static';
+    parent.on('pointerup', () => this.end());
+    parent.on('pointermove', event => this.move(event));
   }
 
   static initSingleton(parent: PIXI.Container) {
@@ -29,15 +27,15 @@ export class DragHandler {
     this.origin = Vector.fromPixiPosition(target.container.position);
     this.offset = Vector.fromPixiPosition(this.target.container.toLocal(event.global));
     this.recurseZIndex(1);
-    target.container.alpha = .5;
+    target.container.alpha = .8;
   }
 
-  private drag(event: PIXI.FederatedPointerEvent) {
+  private move(event: PIXI.FederatedPointerEvent) {
     if (this.target)
       this.target.container.position = Vector.fromPixiPosition(this.target.container.parent.toLocal(event.global)).subtract(this.offset!);
   }
 
-  private endDrag() {
+  private end() {
     if (this.target) {
       this.target.container.position = this.origin!;
       this.recurseZIndex(0);

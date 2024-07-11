@@ -17,7 +17,6 @@ class Main {
   }
 
   async init() {
-    // Init app
     await this.app.init({
       width: 1200,
       height: 1200,
@@ -28,8 +27,9 @@ class Main {
     this.app.stage.scale = new Vector(1200);
     this.app.stage.hitArea = this.app.screen;
 
-    // Init frames
     let input = new Input(this.app.canvas);
+    HoverTextBox.initSingleton(this.app.stage, input);
+    DragHandler.initSingleton(this.app.stage);
     let playerData = new PlayerData();
 
     let gameFrame = new GameFrame(playerData);
@@ -38,9 +38,6 @@ class Main {
     let characterFrame = new CharacterFrame(playerData);
     characterFrame.addListener('start-dungeon', () => this.activateFrame(gameFrame));
 
-    // Start UI
-    HoverTextBox.initSingleton(this.app.stage, input);
-    DragHandler.initSingleton(this.app.stage);
     this.activateFrame(characterFrame);
 
     // this.app.ticker.add(delta => input.update());

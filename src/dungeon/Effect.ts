@@ -1,5 +1,3 @@
-import {enumEntries} from '../util/util.js';
-
 export enum EffectKeyword {
   // What
   MAX_HEALTH,
@@ -35,8 +33,6 @@ export class Effect {
     this.value = value;
     this.keywords = keywords;
   }
-
-
 
   scale(add: number, multiply: number) {
     return new Effect((this.value + add) * multiply, this.keywords);

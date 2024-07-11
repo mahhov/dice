@@ -4,8 +4,8 @@ import {Vector} from '../util/Vector.js';
 import {TextBox} from './TextBox.js';
 
 export class HoverTextBox extends TextBox {
-  private static singletonContainer: PIXI.Container;
-  private static singleton: HoverTextBox;
+  private static singletonContainer?: PIXI.Container;
+  private static singleton?: HoverTextBox;
   private readonly input: Input;
 
   constructor(input: Input) {
@@ -20,16 +20,18 @@ export class HoverTextBox extends TextBox {
   }
 
   static showSingleton(lines: string[]) {
+    if (!HoverTextBox.singleton)
+      return;
     if (!lines.length)
       HoverTextBox.hideSingleton();
     else {
       HoverTextBox.singleton.show(lines);
-      HoverTextBox.singletonContainer.addChild(HoverTextBox.singleton.container);
+      HoverTextBox.singletonContainer!.addChild(HoverTextBox.singleton.container);
     }
   }
 
   static hideSingleton() {
-    HoverTextBox.singleton.hide();
+    HoverTextBox.singleton?.hide();
   }
 
   show(lines: string[]) {

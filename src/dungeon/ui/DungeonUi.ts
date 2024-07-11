@@ -105,7 +105,7 @@ export class DungeonUi extends Ui {
     let teamUi = this.teamUis[teamI];
     let heroUi = teamUi.heroUis[heroI];
     return new Vector(teamUi.container.position.x, teamUi.container.position.y)
-        .add(heroUi.container.position as unknown as Vector)
+        .add(new Vector(heroUi.container.position.x, heroUi.container.position.y))
         .add(heroSize.multiply(new Vector(1 - teamI, .5)));
   }
 }

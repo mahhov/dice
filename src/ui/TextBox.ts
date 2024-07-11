@@ -39,7 +39,7 @@ export class TextBox extends Ui {
 
     let padding = new Vector(.01);
     let width = this.texts.reduce((max, text) => Math.max(text.container.width, max), 0);
-    let textSize = new Vector(width, this.texts[0]?.container?.height ?? 0);
+    let textSize = new Vector(width, this.texts[0]?.container.height ?? 0);
     let rectSize = textSize.multiply(new Vector(1, this.texts.length)).add(padding.scale(2));
     let rectPosition = position.clamp(new Vector(), new Vector(1).subtract(rectSize));
 

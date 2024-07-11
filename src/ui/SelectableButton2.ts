@@ -1,6 +1,5 @@
 import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
-import {Rect} from './Rect.js';
 import {Rect2} from './Rect2.js';
 import {TextUi} from './TextUi.js';
 import {Ui} from './Ui.js';

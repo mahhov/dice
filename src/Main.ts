@@ -4,6 +4,7 @@ import {Frame} from './frame/Frame.js';
 import {GameFrame} from './frame/GameFrame.js';
 import {PlayerData} from './frame/PlayerData.js';
 import {Input} from './input/Input.js';
+import {Draggable} from './ui/Draggable.js';
 import {HoverTextBox} from './ui/HoverTextBox.js';
 import {Vector} from './util/Vector.js';
 
@@ -35,6 +36,7 @@ class Main {
     characterFrame.addListener('start-dungeon', () => this.activateFrame(gameFrame));
 
     HoverTextBox.initSingleton(this.app.stage, input);
+    Draggable.initGlobalListener(this.app.stage);
     this.activateFrame(characterFrame);
 
     // this.app.ticker.add(delta => input.update());

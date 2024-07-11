@@ -1,7 +1,7 @@
+import {Draggable} from '../../ui/Draggable.js';
 import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect2} from '../../ui/Rect2.js';
-import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
 import {Item} from '../Item.js';
 import {Color} from './constants.js';
@@ -32,7 +32,7 @@ export class ItemUiData {
   }
 }
 
-export class ItemUi extends Ui {
+export class ItemUi extends Draggable {
   private readonly image: ImageUi2;
   private hoverLines: string[] = [];
 

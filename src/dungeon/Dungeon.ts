@@ -1,6 +1,5 @@
 import {PlayerData} from '../frame/PlayerData.js';
 import {Input} from '../input/Input.js';
-import {HoverTextBox} from '../ui/HoverTextBox.js';
 import {Emitter} from '../util/Emitter.js';
 import {enumEntries} from '../util/util.js';
 import {EffectKeyword} from './Effect.js';
@@ -29,12 +28,10 @@ export class Dungeon extends Emitter {
     this.dungeonUi = new DungeonUi(input);
     this.dungeonUi.addListener('leave-dungeon', () => this.emit('leave-dungeon'));
 
+    this.addTeam(playerData.createTeam());
     this.addTeam(new Team());
-    this.addTeam(new Team());
-    this.teams.forEach((team, teamI) => {
-      for (let i = 0; i < 4; i++)
-        team.addHero(teamI ? Hero.Rand : Hero.Rand);
-    });
+    for (let i = 0; i < 4; i++)
+      this.teams[1].addHero(Hero.Rand);
 
     // let playerTeam = new Team();
     // playerTeam.addHero(Hero.createPeasant());

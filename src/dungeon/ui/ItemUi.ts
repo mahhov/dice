@@ -48,6 +48,7 @@ export class ItemUi extends Ui {
     this.container.on('pointerout', () => HoverTextBox.singleton.hide());
 
     DragHandler.singleton.addDraggable(this);
+    DragHandler.singleton.addDropArea(this);
   }
 
   set data(data: ItemUiData) {

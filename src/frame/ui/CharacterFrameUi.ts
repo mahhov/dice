@@ -1,4 +1,4 @@
-import {buttonSize, Color, diceSideSize, margin, teamRectSize} from '../../dungeon/ui/constants.js';
+import {buttonSize, Color, heroSmallRectSize, margin, teamRectSize} from '../../dungeon/ui/constants.js';
 import {DungeonUi} from '../../dungeon/ui/DungeonUi.js';
 import {ItemUi, ItemUiData} from '../../dungeon/ui/ItemUi.js';
 import {TeamUi} from '../../dungeon/ui/TeamUi.js';
@@ -30,11 +30,11 @@ export class CharacterFrameUi extends Ui {
     this.container.addChild(itemGrid.container);
     for (let y = 0; y < 23; y++) {
       for (let x = 0; x < 11; x++) {
-        let itemUi = new ItemUi(diceSideSize);
+        let itemUi = new ItemUi(heroSmallRectSize);
         let itemI = this.items.length;
         itemUi.addListener('receive-drag', (target: ItemUi) => this.emit('move-item', this.getItemPosition(target), new ItemPosition(-1, itemI)));
         this.items.push(itemUi);
-        itemGrid.addUi(itemUi, diceSideSize);
+        itemGrid.addUi(itemUi, heroSmallRectSize);
       }
       itemGrid.addRow();
     }

@@ -22,7 +22,7 @@ export const Color = {
 
 export const margin = new Vector(.01);
 export const heroLargeRectSize = new Vector(.08);
-export const diceSideSize = heroLargeRectSize.scale(1 / 3);
+export const heroSmallRectSize = heroLargeRectSize.scale(1 / 3);
 export const heartSize = heroLargeRectSize.subtract(margin.scale(4)).scale(1 / 5);
 export const heroSize = heroLargeRectSize.multiply(new Vector(13 / 3, 4 / 3)).add(margin.multiply(new Vector(8, 3)));
 export const teamRectSize = heroSize.multiply(new Vector(1, 6)).add(margin.multiply(new Vector(2, 5)));

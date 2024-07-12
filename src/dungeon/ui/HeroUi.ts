@@ -4,7 +4,7 @@ import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect2} from '../../ui/Rect2.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Vector} from '../../util/Vector.js';
-import {Color, diceSideSize, heartSize, heroLargeRectSize, heroSize, margin} from './constants.js';
+import {Color, heartSize, heroLargeRectSize, heroSize, heroSmallRectSize, margin} from './constants.js';
 import {DiceSideUi, DiceSideUiData} from './DiceSideUi.js';
 import {ItemUi, ItemUiData} from './ItemUi.js';
 
@@ -36,7 +36,7 @@ export class HeroUi extends SelectableButton2 {
 
     // small dice
     let diceSideGrid = new FlowGrid();
-    diceSideGrid.addWhitespace(diceSideSize);
+    diceSideGrid.addWhitespace(heroSmallRectSize);
     this.addSmallDiceSide(diceSideGrid);
     diceSideGrid.addRow();
     this.addSmallDiceSide(diceSideGrid);
@@ -44,7 +44,7 @@ export class HeroUi extends SelectableButton2 {
     this.addSmallDiceSide(diceSideGrid);
     this.addSmallDiceSide(diceSideGrid);
     diceSideGrid.addRow();
-    diceSideGrid.addWhitespace(diceSideSize);
+    diceSideGrid.addWhitespace(heroSmallRectSize);
     this.addSmallDiceSide(diceSideGrid);
     diceSideGrid.generate();
     this.flowGrid.addUi(diceSideGrid, diceSideGrid.size, margin.x * 4);
@@ -59,19 +59,19 @@ export class HeroUi extends SelectableButton2 {
     // items
     this.flowGrid.addRow();
     for (let i = 0; i < 6; i++) {
-      let item = new ItemUi(diceSideSize);
+      let item = new ItemUi(heroSmallRectSize);
       item.addListener('receive-drag', (target: ItemUi) => this.emit('move-item', target, i));
       this.items.push(item);
-      this.flowGrid.addUi(item, diceSideSize);
+      this.flowGrid.addUi(item, heroSmallRectSize);
     }
 
     this.flowGrid.generate();
   }
 
   private addSmallDiceSide(grid: FlowGrid) {
-    let diceSide = new DiceSideUi(diceSideSize);
+    let diceSide = new DiceSideUi(heroSmallRectSize);
     this.smallDiceSides.push(diceSide);
-    grid.addUi(diceSide, diceSideSize);
+    grid.addUi(diceSide, heroSmallRectSize);
   }
 
   setPortrait(texturePath: string) {

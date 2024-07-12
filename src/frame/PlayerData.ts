@@ -18,7 +18,7 @@ export class PlayerData {
 
   constructor() {
     for (let i = 0; i < 4; i++)
-      this.heroes.push(Hero.Rand);
+      this.heroes.push(Hero.Dumb);
     for (let i = 0; i < 10; i++)
       this.items.push(Item.generateItem(20));
   }

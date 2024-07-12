@@ -13,8 +13,6 @@ import {ItemUiData} from './ui/ItemUi.js';
 
 export class Hero {
   readonly items: (Item | undefined)[];
-  private readonly stats: Stat[];
-  readonly diceSides: DiceSide[];
   private effects: EffectList = new EffectList();
   private pendingEffects: EffectList = new EffectList();
   private rolledI: number = 0;
@@ -22,23 +20,19 @@ export class Hero {
   readonly heroUi: HeroUi = new HeroUi();
   private readonly portraitTexturePath: string;
 
-  constructor(portraitTexturePath: string, items: (Item | undefined)[], stats: Stat[], diceSides: DiceSide[], maxHealth: number) {
+  constructor(portraitTexturePath: string, items: (Item | undefined)[], maxHealth: number) {
     this.portraitTexturePath = portraitTexturePath;
 
     this.items = items;
-    this.stats = stats;
-    this.diceSides = diceSides.map(diceSide =>
-        new DiceSide(diceSide.effects.map(effect => {
-          let [add, multiply] = this.getStat(StatTarget.SELF_OUTGOING, effect.keywords);
-          return effect.scale(add, multiply);
-        }), diceSide.targetType));
-    while (this.diceSides.length < 6)
-      this.diceSides.push(ItemDiceSide.Blank.diceSide);
 
     this.addPendingDiceEffects(new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]));
     this.addPendingDiceEffects(new Effect(this.getEffectSum(EffectKeyword.MAX_HEALTH), [EffectKeyword.HEALTH]));
     this.effects = this.combinedEffects;
     this.clearPendingDiceEffects();
+  }
+
+  static get Dumb() {
+    return Hero.createFromItems([]);
   }
 
   static get Rand() {
@@ -69,7 +63,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
     ];
-    return new Hero('../resources/hero/knight.png', [], [], diceSides, 4);
+    return new Hero('../resources/hero/knight.png', [], 4);
   }
 
   static get Snake() {
@@ -81,7 +75,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([], TargetType.NONE),
     ];
-    return new Hero('../resources/hero/snake.png', [], [], diceSides, 2);
+    return new Hero('../resources/hero/snake.png', [], 2);
   }
 
   static get Bard() {
@@ -93,7 +87,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
     ];
-    return new Hero('../resources/hero/snake.png', [], [], diceSides, 3);
+    return new Hero('../resources/hero/snake.png', [], 3);
   }
 
   static get Rock() {
@@ -105,7 +99,7 @@ export class Hero {
       new DiceSide([new Effect(3, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.SELF),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
     ];
-    return new Hero('../resources/hero/rock.png', [], [], diceSides, 5);
+    return new Hero('../resources/hero/rock.png', [], 5);
   }
 
   static get Giant() {
@@ -118,13 +112,29 @@ export class Hero {
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.OTHER_TEAM),
     ];
-    return new Hero('../resources/hero/giant.png', [], [], diceSides, 5);
+    return new Hero('../resources/hero/giant.png', [], 5);
   }
 
   static createFromItems(items: (Item | undefined)[]) {
     let diceSides = items.flatMap(item => item?.diceSides || []).slice(0, 6);
     let stats = items.flatMap(item => item?.stats || []);
-    return new Hero('../resources/hero/peasant.png', items, stats, diceSides, 3);
+    return new Hero('../resources/hero/peasant.png', items, 3);
+  }
+
+  private get stats(): Stat[] {
+    return this.items.flatMap(item => item?.stats || []);
+  }
+
+  get diceSides(): DiceSide[] {
+    return this.items
+        .flatMap(item => item?.diceSides || [])
+        .concat(Array(6).fill(ItemDiceSide.Blank.diceSide))
+        .slice(0, 6)
+        .map(diceSide =>
+            new DiceSide(diceSide.effects.map(effect => {
+              let [add, multiply] = this.getStat(StatTarget.SELF_OUTGOING, effect.keywords);
+              return effect.scale(add, multiply);
+            }), diceSide.targetType));
   }
 
   get rolled(): DiceSide {

@@ -16,7 +16,10 @@ export class ItemUiData {
     this.hoverLines = hoverLines;
   }
 
-  static createFromItem(item: Item): ItemUiData {
+  static createFromItem(item?: Item): ItemUiData {
+    if (!item)
+      return new ItemUiData('', []);
+
     let hoverLines = [
       `${item.name} ${item.icon}, level ${item.level}`,
       '',
@@ -48,7 +51,10 @@ export class ItemUi extends Ui {
     this.container.on('pointerout', () => HoverTextBox.singleton.hide());
 
     DragHandler.singleton.addDraggable(this);
-    DragHandler.singleton.addDropArea(this);
+    DragHandler.singleton.addDropArea(this, target => {
+      if (target instanceof ItemUi)
+        this.emit('receive-drag', target);
+    });
   }
 
   set data(data: ItemUiData) {

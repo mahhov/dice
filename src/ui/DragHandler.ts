@@ -3,14 +3,11 @@ import {Vector} from '../util/Vector.js';
 import {HoverTextBox} from './HoverTextBox.js';
 import {Ui} from './Ui.js';
 
-type Handler = (target: Ui, dropArea: Ui) => void;
-
 export class DragHandler {
   static singleton: DragHandler;
   private target?: Ui;
   private origin?: Vector;
   private offset?: Vector;
-  private handler?: Handler;
 
   constructor(parent: PIXI.Container) {
     parent.eventMode = 'static';
@@ -22,28 +19,25 @@ export class DragHandler {
     DragHandler.singleton = new DragHandler(parent);
   }
 
-  addDraggable(ui: Ui, handler?: Handler) {
+  addDraggable(ui: Ui) {
     ui.container.eventMode = 'static';
-    ui.container.on('pointerdown', event => this.start(ui, handler, event));
+    ui.container.on('pointerdown', event => this.start(ui, event));
   }
 
-  addDropArea(ui: Ui, handler?: Handler) {
+  addDropArea(ui: Ui, handler: (target: Ui) => void) {
     ui.container.eventMode = 'static';
     ui.container.on('pointerup', () => {
-      if (this.target) {
-        this.handler?.(this.target, ui);
-        handler?.(this.target, ui);
-      }
+      if (this.target)
+        handler(this.target);
     });
   }
 
-  private start(target: Ui, handler: Handler | undefined, event: PIXI.FederatedPointerEvent) {
+  private start(target: Ui, event: PIXI.FederatedPointerEvent) {
     HoverTextBox.singleton.hide();
     target.container.eventMode = 'none';
     this.target = target;
     this.origin = Vector.fromPixiPosition(target.container.position);
     this.offset = Vector.fromPixiPosition(this.target.container.toLocal(event.global));
-    this.handler = handler;
     this.recurseZIndex(1);
     target.container.alpha = .8;
   }
@@ -55,6 +49,7 @@ export class DragHandler {
 
   private end() {
     if (this.target) {
+      HoverTextBox.singleton.hide();
       this.target.container.eventMode = 'static';
       this.target.container.position = this.origin!;
       this.recurseZIndex(0);

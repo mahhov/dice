@@ -1,11 +1,13 @@
+import {Team} from '../dungeon/Team.js';
 import {ItemUiData} from '../dungeon/ui/ItemUi.js';
 import {Ui} from '../ui/Ui.js';
 import {Frame} from './Frame.js';
-import {PlayerData} from './PlayerData.js';
+import {ItemPosition, PlayerData} from './PlayerData.js';
 import {CharacterFrameUi} from './ui/CharacterFrameUi.js';
 
 export class CharacterFrame extends Frame {
   private readonly playerData: PlayerData;
+  private team?: Team;
   private characterFrameUi?: CharacterFrameUi;
 
   constructor(playerData: PlayerData) {
@@ -18,12 +20,20 @@ export class CharacterFrame extends Frame {
   }
 
   override init(): void {
+    this.team = this.playerData.createTeam();
+
     this.characterFrameUi = new CharacterFrameUi();
     this.characterFrameUi.addListener('start-dungeon', () => this.emit('start-dungeon'));
+    this.characterFrameUi.addListener('move-item', (position1: ItemPosition, position2: ItemPosition) => {
+      this.playerData.swapItems(position1, position2);
+      this.updateUi();
+    });
+    this.characterFrameUi!.setTeamUi(this.team.teamUi);
+    this.updateUi();
+  }
 
-    this.characterFrameUi.setTeamUi(this.playerData.createTeam().teamUi);
-    this.characterFrameUi.setItems(this.playerData.items.map(ItemUiData.createFromItem));
-
-    this.playerData.heroes.forEach(hero => hero.updateUi());
+  updateUi() {
+    this.team!.updateUi();
+    this.characterFrameUi!.setItems(this.playerData.items.map(ItemUiData.createFromItem));
   }
 }

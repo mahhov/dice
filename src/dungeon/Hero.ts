@@ -12,8 +12,8 @@ import {HeroUi} from './ui/HeroUi.js';
 import {ItemUiData} from './ui/ItemUi.js';
 
 export class Hero {
-  readonly items: Item[] = [];
-  private readonly stats: Stat[] = [];
+  readonly items: (Item | undefined)[];
+  private readonly stats: Stat[];
   readonly diceSides: DiceSide[];
   private effects: EffectList = new EffectList();
   private pendingEffects: EffectList = new EffectList();
@@ -22,7 +22,7 @@ export class Hero {
   readonly heroUi: HeroUi = new HeroUi();
   private readonly portraitTexturePath: string;
 
-  constructor(portraitTexturePath: string, items: Item[], stats: Stat[], diceSides: DiceSide[], maxHealth: number) {
+  constructor(portraitTexturePath: string, items: (Item | undefined)[], stats: Stat[], diceSides: DiceSide[], maxHealth: number) {
     this.portraitTexturePath = portraitTexturePath;
 
     this.items = items;
@@ -57,7 +57,6 @@ export class Hero {
         new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
       ], [])
     ];
-
     return Hero.createFromItems(items);
   }
 
@@ -122,9 +121,9 @@ export class Hero {
     return new Hero('../resources/hero/giant.png', [], [], diceSides, 5);
   }
 
-  static createFromItems(items: Item[]) {
-    let diceSides = items.flatMap(item => item.diceSides).slice(0, 6);
-    let stats = items.flatMap(item => item.stats);
+  static createFromItems(items: (Item | undefined)[]) {
+    let diceSides = items.flatMap(item => item?.diceSides || []).slice(0, 6);
+    let stats = items.flatMap(item => item?.stats || []);
     return new Hero('../resources/hero/peasant.png', items, stats, diceSides, 3);
   }
 

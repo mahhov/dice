@@ -2,9 +2,19 @@ import {Hero} from '../dungeon/Hero.js';
 import {Item} from '../dungeon/Item.js';
 import {Team} from '../dungeon/Team.js';
 
+export class ItemPosition {
+  readonly heroI: number; // -1 for items
+  readonly itemI: number;
+
+  constructor(heroI: number, itemI: number) {
+    this.heroI = heroI;
+    this.itemI = itemI;
+  }
+}
+
 export class PlayerData {
   readonly heroes: Hero[] = [];
-  readonly items: Item[] = [];
+  readonly items: (Item | undefined)[] = [];
 
   constructor() {
     for (let i = 0; i < 4; i++)
@@ -17,5 +27,26 @@ export class PlayerData {
     let team = new Team();
     this.heroes.forEach(hero => team.addHero(hero));
     return team;
+  }
+
+  swapItems(position1: ItemPosition, position2: ItemPosition) {
+    let item1 = this.getItem(position1);
+    let item2 = this.getItem(position2);
+    this.setItem(position1, item2);
+    this.setItem(position2, item1);
+  }
+
+  private getItem(position: ItemPosition) {
+    if (position.heroI >= 0)
+      return this.heroes[position.heroI].items[position.itemI];
+    else
+      return this.items[position.itemI];
+  }
+
+  private setItem(position: ItemPosition, item?: Item) {
+    if (position.heroI >= 0)
+      this.heroes[position.heroI].items[position.itemI] = item;
+    else
+      this.items[position.itemI] = item;
   }
 }

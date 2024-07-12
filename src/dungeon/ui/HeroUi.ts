@@ -14,7 +14,7 @@ export class HeroUi extends SelectableButton2 {
   private readonly heartGrid = new FlowGrid();
   private readonly smallDiceSides: DiceSideUi[] = [];
   private readonly bigDiceSide: DiceSideUi;
-  private readonly items: ItemUi[] = [];
+  readonly items: ItemUi[] = [];
 
   constructor() {
     super('', heroSize, Color.CYAN);
@@ -60,6 +60,7 @@ export class HeroUi extends SelectableButton2 {
     this.flowGrid.addRow();
     for (let i = 0; i < 6; i++) {
       let item = new ItemUi(diceSideSize);
+      item.addListener('receive-drag', (target: ItemUi) => this.emit('move-item', target, i));
       this.items.push(item);
       this.flowGrid.addUi(item, diceSideSize);
     }

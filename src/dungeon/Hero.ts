@@ -28,13 +28,9 @@ export class Hero {
     this.reset();
   }
 
-  static get Dumb() {
-    return Hero.createFromItems([]);
-  }
-
   static get Rand() {
-    let items = [...Array(3)].map(_ => Item.generateItem(20));
-    return Hero.createFromItems(items);
+    let items = [...Array(3)].map(_ => Item.generateItem(5));
+    return Hero.createFromItems(items, 3);
   }
 
   static get Peasant() {
@@ -48,7 +44,7 @@ export class Hero {
         new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
       ], [])
     ];
-    return Hero.createFromItems(items);
+    return Hero.createFromItems(items, 3);
   }
 
   static get Knight() {
@@ -112,8 +108,12 @@ export class Hero {
     return new Hero('../resources/hero/giant.png', 5, []);
   }
 
-  static createFromItems(items: (Item | undefined)[]) {
-    return new Hero('../resources/hero/peasant.png', 3, items);
+  static Dumb(baseHealth: number) {
+    return Hero.createFromItems([], baseHealth);
+  }
+
+  static createFromItems(items: (Item | undefined)[], baseHealth: number) {
+    return new Hero('../resources/hero/peasant.png', baseHealth, items);
   }
 
   private get stats(): Stat[] {

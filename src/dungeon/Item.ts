@@ -50,7 +50,7 @@ export class ItemDiceSide {
   static get pickables(): Pickable<ItemDiceSide>[] {
     return [
       new Pickable(ItemDiceSide.Blank, 1, 1, 1),
-      new Pickable(ItemDiceSide.Sword, 1, 8, 1),
+      new Pickable(ItemDiceSide.Sword, 1, 8, 1, 5),
       new Pickable(ItemDiceSide.Bow, 1, 6, 2),
       new Pickable(ItemDiceSide.Spear, 1, 6, 2),
       new Pickable(ItemDiceSide.Dagger, 1, 3, 3),
@@ -89,7 +89,7 @@ export class ItemStat {
       new Pickable(
           new ItemStat('+N max health',
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
-          1, 10, 2),
+          1, 10, 2, 5),
       new Pickable(
           new ItemStat('xN to all poisons',
               new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.POISON, 0, 1)),

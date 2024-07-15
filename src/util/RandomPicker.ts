@@ -1,16 +1,18 @@
-import {randInt, randPick} from '../util/util.js';
+import {randInt, randWeightedPick} from '../util/util.js';
 
 export class Pickable<T> {
   readonly core: T;
   readonly min: number;
   readonly max: number;
   readonly cost: number;
+  readonly weight: number;
 
-  constructor(core: T, min: number, max: number, cost: number) {
+  constructor(core: T, min: number, max: number, cost: number, weight: number = 1) {
     this.core = core;
     this.min = min;
     this.max = max;
     this.cost = cost;
+    this.weight = weight;
   }
 
   static pick<T>(pickables: Pickable<T>[], level: number) {
@@ -22,7 +24,7 @@ export class Pickable<T> {
           .filter(pickable => pickable.cost * pickable.min <= remainingLevel);
       if (!pickables.length)
         break;
-      let pickable = randPick(pickables);
+      let pickable = randWeightedPick(pickables, pickables.map(pickable => pickable.weight));
       let value = randInt(pickable.min, Math.min(pickable.max, remainingLevel / pickable.cost));
       let picked = new Picked<T>(pickable.core, pickable.cost, value);
       remainingLevel -= picked.totalCost;

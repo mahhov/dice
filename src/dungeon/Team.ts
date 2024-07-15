@@ -6,6 +6,7 @@ export class Team {
   readonly teamUi: TeamUi = new TeamUi();
 
   addHero(hero: Hero) {
+    hero.reset();
     this.heroes.push(hero);
     this.teamUi.addHeroUi(hero.heroUi);
   }

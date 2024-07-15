@@ -12,23 +12,20 @@ import {HeroUi} from './ui/HeroUi.js';
 import {ItemUiData} from './ui/ItemUi.js';
 
 export class Hero {
+  private readonly baseHealth: number;
   readonly items: (Item | undefined)[];
-  private effects: EffectList = new EffectList();
-  private pendingEffects: EffectList = new EffectList();
-  private rolledI: number = 0;
-  target: Target = new Target();
+  private effects!: EffectList;
+  private pendingEffects!: EffectList;
+  private rolledI!: number;
+  target!: Target;
   readonly heroUi: HeroUi = new HeroUi();
   private readonly portraitTexturePath: string;
 
-  constructor(portraitTexturePath: string, items: (Item | undefined)[], maxHealth: number) {
+  constructor(portraitTexturePath: string, baseHealth: number, items: (Item | undefined)[]) {
     this.portraitTexturePath = portraitTexturePath;
-
+    this.baseHealth = baseHealth;
     this.items = items;
-
-    this.addPendingDiceEffects(new Effect(maxHealth, [EffectKeyword.MAX_HEALTH]));
-    this.addPendingDiceEffects(new Effect(this.getEffectSum(EffectKeyword.MAX_HEALTH), [EffectKeyword.HEALTH]));
-    this.effects = this.combinedEffects;
-    this.clearPendingDiceEffects();
+    this.reset();
   }
 
   static get Dumb() {
@@ -63,7 +60,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
     ];
-    return new Hero('../resources/hero/knight.png', [], 4);
+    return new Hero('../resources/hero/knight.png', 4, []);
   }
 
   static get Snake() {
@@ -75,7 +72,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([], TargetType.NONE),
     ];
-    return new Hero('../resources/hero/snake.png', [], 2);
+    return new Hero('../resources/hero/snake.png', 2, []);
   }
 
   static get Bard() {
@@ -87,7 +84,7 @@ export class Hero {
       new DiceSide([], TargetType.NONE),
       new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_ALL_ALLIES])], TargetType.SELF),
     ];
-    return new Hero('../resources/hero/snake.png', [], 3);
+    return new Hero('../resources/hero/snake.png', 3, []);
   }
 
   static get Rock() {
@@ -99,7 +96,7 @@ export class Hero {
       new DiceSide([new Effect(3, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.SELF),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
     ];
-    return new Hero('../resources/hero/rock.png', [], 5);
+    return new Hero('../resources/hero/rock.png', 5, []);
   }
 
   static get Giant() {
@@ -112,13 +109,11 @@ export class Hero {
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
       new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.OTHER_TEAM),
     ];
-    return new Hero('../resources/hero/giant.png', [], 5);
+    return new Hero('../resources/hero/giant.png', 5, []);
   }
 
   static createFromItems(items: (Item | undefined)[]) {
-    let diceSides = items.flatMap(item => item?.diceSides || []).slice(0, 6);
-    let stats = items.flatMap(item => item?.stats || []);
-    return new Hero('../resources/hero/peasant.png', items, 3);
+    return new Hero('../resources/hero/peasant.png', 3, items);
   }
 
   private get stats(): Stat[] {
@@ -154,6 +149,18 @@ export class Hero {
 
   get isDead() {
     return this.getEffectSum(EffectKeyword.HEALTH) <= 0;
+  }
+
+  reset() {
+    this.effects = new EffectList();
+    this.pendingEffects = new EffectList();
+    this.rolledI = 0;
+    this.target = new Target();
+
+    this.addPendingDiceEffects(new Effect(this.baseHealth, [EffectKeyword.MAX_HEALTH]));
+    this.addPendingDiceEffects(new Effect(this.getEffectSum(EffectKeyword.MAX_HEALTH), [EffectKeyword.HEALTH]));
+    this.effects = this.combinedEffects;
+    this.clearPendingDiceEffects();
   }
 
   roll() {

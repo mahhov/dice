@@ -50,3 +50,7 @@ export class PlayerData {
       this.items[position.itemI] = item;
   }
 }
+
+// todo reward items after dungeon cleared
+// todo select dungeon difficulty
+// todo save/load/reset progress

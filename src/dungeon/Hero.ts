@@ -161,6 +161,8 @@ export class Hero {
     this.addPendingDiceEffects(new Effect(this.getEffectSum(EffectKeyword.MAX_HEALTH), [EffectKeyword.HEALTH]));
     this.effects = this.combinedEffects;
     this.clearPendingDiceEffects();
+
+    this.heroUi.clearListeners();
   }
 
   roll() {

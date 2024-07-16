@@ -11,4 +11,8 @@ export class Emitter {
   emit(event: string, ...args: any[]) {
     this.listeners[event]?.forEach(handler => handler(...args));
   }
+
+  clearListeners() {
+    this.listeners = {};
+  }
 }

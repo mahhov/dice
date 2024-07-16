@@ -2,7 +2,6 @@ import {PlayerData} from '../frame/PlayerData.js';
 import {Emitter} from '../util/Emitter.js';
 import {enumEntries} from '../util/util.js';
 import {EffectKeyword} from './Effect.js';
-import {Hero} from './Hero.js';
 import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
 import {DungeonUi} from './ui/DungeonUi.js';
@@ -14,6 +13,8 @@ export enum Stage {
   PLAYER_ROLLING,
   PLAYER_TARGETING,
   APPLYING_TURN_END,
+  END_VICTORY,
+  END_DEFEAT,
 }
 
 export class Dungeon extends Emitter {
@@ -25,24 +26,10 @@ export class Dungeon extends Emitter {
   constructor(playerData: PlayerData) {
     super();
     this.dungeonUi = new DungeonUi();
-    this.dungeonUi.addListener('leave-dungeon', () => this.emit('leave-dungeon'));
+    this.dungeonUi.addListener('leave-dungeon', () => this.emit('leave-dungeon', this.stage === Stage.END_VICTORY));
 
-    this.addTeam(playerData.createTeam());
-    this.addTeam(new Team());
-    for (let i = 0; i < 4; i++)
-      this.teams[1].addHero(Hero.Rand);
-
-    // let playerTeam = new Team();
-    // playerTeam.addHero(Hero.createPeasant());
-    // playerTeam.addHero(Hero.createPeasant());
-    // playerTeam.addHero(Hero.createPeasant());
-    // this.addTeam(playerTeam);
-    //
-    // let opponentTeam = new Team();
-    // opponentTeam.addHero(Hero.createPeasant());
-    // opponentTeam.addHero(Hero.createPeasant());
-    // opponentTeam.addHero(Hero.createPeasant());
-    // this.addTeam(opponentTeam);
+    this.addTeam(playerData.createPlayerTeam());
+    this.addTeam(playerData.createRandTeam());
 
     this.dungeonUi.addListener('next-stage', () => this.nextStage());
 
@@ -114,6 +101,12 @@ export class Dungeon extends Emitter {
         break;
       case Stage.APPLYING_TURN_END:
         this.teams.forEach(team => team.heroes.forEach(hero => hero.onTurnEnd()));
+        [Stage.END_DEFEAT, Stage.END_VICTORY].forEach((stage, i) => {
+          if (this.teams[i].heroes.every(hero => hero.isDead)) {
+            this.stage = stage;
+            this.dungeonUi.enableNextStageButton(-1);
+          }
+        });
         break;
     }
     this.updateUi();

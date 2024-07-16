@@ -23,9 +23,16 @@ export class PlayerData {
       this.items.push(Item.generateItem(5));
   }
 
-  createTeam() {
+  createPlayerTeam() {
     let team = new Team();
     this.heroes.forEach(hero => team.addHero(hero));
+    return team;
+  }
+
+  createRandTeam() {
+    let team = new Team();
+    for (let i = 0; i < 4; i++)
+      team.addHero(Hero.Rand(0, 3, 5));
     return team;
   }
 
@@ -49,8 +56,14 @@ export class PlayerData {
     else
       this.items[position.itemI] = item;
   }
+
+  reward() {
+    let itemI = this.items.indexOf(undefined);
+    if (itemI === -1)
+      itemI = this.items.length;
+    this.items[itemI] = Item.generateItem(5);
+  }
 }
 
-// todo reward items after dungeon cleared
 // todo select dungeon difficulty
 // todo save/load/reset progress

@@ -17,6 +17,10 @@ export class GameFrame extends Frame {
 
   override init() {
     this.dungeon = new Dungeon(this.playerData);
-    this.dungeon.addListener('leave-dungeon', () => this.emit('leave-dungeon'));
+    this.dungeon.addListener('leave-dungeon', (victory: boolean) => {
+      if (victory)
+        this.playerData.reward()
+      this.emit('leave-dungeon');
+    });
   }
 }

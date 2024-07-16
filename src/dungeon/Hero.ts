@@ -28,11 +28,6 @@ export class Hero {
     this.reset();
   }
 
-  static get Rand() {
-    let items = [...Array(3)].map(_ => Item.generateItem(5));
-    return Hero.createFromItems(items, 3);
-  }
-
   static get Peasant() {
     let items = [
       new Item(1, [
@@ -106,6 +101,11 @@ export class Hero {
       new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.OTHER_TEAM),
     ];
     return new Hero('../resources/hero/giant.png', 5, []);
+  }
+
+  static Rand(baseHealth: number, itemCount: number, itemLevel: number) {
+    let items = [...Array(itemCount)].map(_ => Item.generateItem(itemLevel));
+    return Hero.createFromItems(items, baseHealth);
   }
 
   static Dumb(baseHealth: number) {

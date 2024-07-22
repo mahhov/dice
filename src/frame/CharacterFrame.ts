@@ -1,5 +1,5 @@
 import {Team} from '../dungeon/Team.js';
-import {ItemUiData} from '../dungeon/ui/ItemUi.js';
+import {HoverImageUiData} from '../dungeon/ui/HoverImageUi.js';
 import {ItemPosition, PlayerData} from '../playerData/PlayerData.js';
 import {Ui} from '../ui/Ui.js';
 import {Frame} from './Frame.js';
@@ -34,6 +34,6 @@ export class CharacterFrame extends Frame {
 
   private updateUi() {
     this.team!.updateUi();
-    this.characterFrameUi!.setItems(this.playerData.items.map(ItemUiData.createFromItem));
+    this.characterFrameUi!.setItems(this.playerData.items.map(HoverImageUiData.createFromItem));
   }
 }

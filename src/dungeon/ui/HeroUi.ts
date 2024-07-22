@@ -6,7 +6,7 @@ import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Vector} from '../../util/Vector.js';
 import {Color, heartSize, heroLargeRectSize, heroSize, heroSmallRectSize, margin} from './constants.js';
 import {DiceSideUi, DiceSideUiData} from './DiceSideUi.js';
-import {ItemUi, ItemUiData} from './ItemUi.js';
+import {HoverImageUi, HoverImageUiData} from './HoverImageUi.js';
 
 export class HeroUi extends SelectableButton2 {
   readonly flowGrid: FlowGrid;
@@ -14,7 +14,7 @@ export class HeroUi extends SelectableButton2 {
   private readonly heartGrid = new FlowGrid();
   private readonly smallDiceSides: DiceSideUi[] = [];
   private readonly bigDiceSide: DiceSideUi;
-  readonly items: ItemUi[] = [];
+  readonly items: HoverImageUi[] = [];
 
   constructor() {
     super('', heroSize, Color.CYAN);
@@ -59,8 +59,8 @@ export class HeroUi extends SelectableButton2 {
     // items
     this.flowGrid.addRow();
     for (let i = 0; i < 6; i++) {
-      let item = new ItemUi(heroSmallRectSize);
-      item.addListener('receive-drag', (target: ItemUi) => this.emit('move-item', target, i));
+      let item = new HoverImageUi(heroSmallRectSize);
+      item.addListener('receive-drag', (target: HoverImageUi) => this.emit('move-item', target, i));
       this.items.push(item);
       this.flowGrid.addUi(item, heroSmallRectSize);
     }
@@ -101,7 +101,7 @@ export class HeroUi extends SelectableButton2 {
     this.bigDiceSide.data = data;
   }
 
-  setItems(datas: ItemUiData[]) {
+  setItems(datas: HoverImageUiData[]) {
     datas.forEach((data, i) => this.items[i].data = data);
   }
 }

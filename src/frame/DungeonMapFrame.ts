@@ -1,4 +1,4 @@
-import {ItemUiData} from '../dungeon/ui/ItemUi.js';
+import {HoverImageUiData} from '../dungeon/ui/HoverImageUi.js';
 import {PlayerData} from '../playerData/PlayerData.js';
 import {Ui} from '../ui/Ui.js';
 import {Frame} from './Frame.js';
@@ -21,6 +21,6 @@ export class DungeonMapFrame extends Frame {
     this.dungeonMapFrameUi = new DungeonMapFrameUi();
     this.dungeonMapFrameUi.addListener('back-character', () => this.emit('back-character'));
 
-    this.dungeonMapFrameUi.setDungeonRooms(this.playerData.dungeonMap.rooms.map(ItemUiData.createFromMapRoom));
+    this.dungeonMapFrameUi.setDungeonRooms(this.playerData.dungeonMap.rooms.map(HoverImageUiData.createFromMapRoom));
   }
 }

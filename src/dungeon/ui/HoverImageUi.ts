@@ -9,7 +9,7 @@ import {Vector} from '../../util/Vector.js';
 import {Item} from '../Item.js';
 import {Color} from './constants.js';
 
-export class ItemUiData {
+export class HoverImageUiData {
   readonly texturePath: string;
   readonly hoverLines: string[];
 
@@ -18,31 +18,31 @@ export class ItemUiData {
     this.hoverLines = hoverLines;
   }
 
-  static createFromItem(item?: Item): ItemUiData {
+  static createFromItem(item?: Item): HoverImageUiData {
     if (!item)
-      return new ItemUiData('', []);
+      return new HoverImageUiData('', []);
 
     let hoverLines = [
       `${item.name} ${item.icon}, level ${item.level}`,
       '',
-      ...item.pickedTitledDiceSides.map(picked => ItemUiData.textWithValue(picked.core.text, picked.value)),
+      ...item.pickedTitledDiceSides.map(picked => HoverImageUiData.textWithValue(picked.core.text, picked.value)),
       '',
-      ...item.pickedTitledStats.map(picked => ItemUiData.textWithValue(picked.core.text, picked.value)),
+      ...item.pickedTitledStats.map(picked => HoverImageUiData.textWithValue(picked.core.text, picked.value)),
     ];
 
-    return new ItemUiData('../resources/item.png', hoverLines);
+    return new HoverImageUiData('../resources/item.png', hoverLines);
   }
 
-  static createFromMapRoom(mapRoom: MapRoom): ItemUiData {
+  static createFromMapRoom(mapRoom: MapRoom): HoverImageUiData {
     if (mapRoom.isComplete)
-      return new ItemUiData('../resources/completeDungeon.png', mapRoom.pickedTitledStats[0].map(picked =>
-          ItemUiData.textWithValue(picked.core.text, picked.value)));
+      return new HoverImageUiData('../resources/completeDungeon.png', mapRoom.pickedTitledStats[0].map(picked =>
+          HoverImageUiData.textWithValue(picked.core.text, picked.value)));
 
 
     if (mapRoom.isPrepared)
-      return new ItemUiData('../resources/openDungeon.png', []);
+      return new HoverImageUiData('../resources/openDungeon.png', []);
 
-    return new ItemUiData('../resources/lockedDungeon.png', []);
+    return new HoverImageUiData('../resources/lockedDungeon.png', []);
   }
 
   static textWithValue(text: string, value: number) {
@@ -51,7 +51,7 @@ export class ItemUiData {
 }
 
 // todo rename to HoverImageUi
-export class ItemUi extends Ui {
+export class HoverImageUi extends Ui {
   private readonly image: ImageUi2;
   private hoverLines: string[] = [];
 
@@ -67,12 +67,12 @@ export class ItemUi extends Ui {
 
     DragHandler.singleton.addDraggable(this);
     DragHandler.singleton.addDropArea(this, target => {
-      if (target instanceof ItemUi)
+      if (target instanceof HoverImageUi)
         this.emit('receive-drag', target);
     });
   }
 
-  set data(data: ItemUiData) {
+  set data(data: HoverImageUiData) {
     this.image.texturePath = data.texturePath;
     this.hoverLines = data.hoverLines;
   }

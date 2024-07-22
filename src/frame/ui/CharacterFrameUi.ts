@@ -1,16 +1,16 @@
 import {buttonSize, Color, heroSmallRectSize, margin, teamRectSize} from '../../dungeon/ui/constants.js';
 import {DungeonUi} from '../../dungeon/ui/DungeonUi.js';
-import {ItemUi, ItemUiData} from '../../dungeon/ui/ItemUi.js';
+import {HoverImageUi, HoverImageUiData} from '../../dungeon/ui/HoverImageUi.js';
 import {TeamUi} from '../../dungeon/ui/TeamUi.js';
+import {ItemPosition} from '../../playerData/PlayerData.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
 import {Rect2} from '../../ui/Rect2.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
-import {ItemPosition} from '../../playerData/PlayerData.js';
 
 export class CharacterFrameUi extends Ui {
-  private readonly items: ItemUi[] = [];
+  private readonly items: HoverImageUi[] = [];
   private teamUi?: TeamUi;
 
   constructor() {
@@ -30,11 +30,11 @@ export class CharacterFrameUi extends Ui {
     this.container.addChild(itemGrid.container);
     for (let y = 0; y < 23; y++) {
       for (let x = 0; x < 11; x++) {
-        let itemUi = new ItemUi(heroSmallRectSize);
+        let ui = new HoverImageUi(heroSmallRectSize);
         let itemI = this.items.length;
-        itemUi.addListener('receive-drag', (target: ItemUi) => this.emit('move-item', this.getItemPosition(target), new ItemPosition(-1, itemI)));
-        this.items.push(itemUi);
-        itemGrid.addUi(itemUi, heroSmallRectSize);
+        ui.addListener('receive-drag', (target: HoverImageUi) => this.emit('move-item', this.getItemPosition(target), new ItemPosition(-1, itemI)));
+        this.items.push(ui);
+        itemGrid.addUi(ui, heroSmallRectSize);
       }
       itemGrid.addRow();
     }
@@ -45,17 +45,17 @@ export class CharacterFrameUi extends Ui {
     this.teamUi = teamUi;
     teamUi.container.position = DungeonUi.panelPosition(false);
     this.container.addChild(teamUi.container);
-    teamUi.addListener('move-item', (target: ItemUi, position: ItemPosition) => this.emit('move-item', this.getItemPosition(target), position));
+    teamUi.addListener('move-item', (target: HoverImageUi, position: ItemPosition) => this.emit('move-item', this.getItemPosition(target), position));
   }
 
-  setItems(datas: ItemUiData[]) {
+  setItems(datas: HoverImageUiData[]) {
     datas.forEach((data, i) => this.items[i].data = data);
   }
 
-  private getItemPosition(itemUi: ItemUi) {
-    let tuples: [number, ItemUi[]][] = [
+  private getItemPosition(itemUi: HoverImageUi) {
+    let tuples: [number, HoverImageUi[]][] = [
       [-1, this.items],
-      ...this.teamUi!.heroUis.map((heroUi, i): [number, ItemUi[]] => [i, heroUi.items]),
+      ...this.teamUi!.heroUis.map((heroUi, i): [number, HoverImageUi[]] => [i, heroUi.items]),
     ];
 
     for (let tuple of tuples) {

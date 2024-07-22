@@ -9,7 +9,7 @@ import {Team} from './Team.js';
 import {Color} from './ui/constants.js';
 import {DiceSideUiData} from './ui/DiceSideUi.js';
 import {HeroUi} from './ui/HeroUi.js';
-import {ItemUiData} from './ui/ItemUi.js';
+import {HoverImageUiData} from './ui/HoverImageUi.js';
 
 export class Hero {
   private readonly baseHealth: number;
@@ -313,6 +313,6 @@ export class Hero {
     this.heroUi.setSmallDiceSides(this.diceSides.map(DiceSideUiData.createFromDiceSide));
     this.heroUi.setBigDiceSide(DiceSideUiData.createFromDiceSide(this.rolled));
 
-    this.heroUi.setItems(this.items.map(ItemUiData.createFromItem));
+    this.heroUi.setItems(this.items.map(HoverImageUiData.createFromItem));
   }
 }

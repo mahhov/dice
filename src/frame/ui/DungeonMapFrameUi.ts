@@ -1,6 +1,6 @@
 import {Item} from '../../dungeon/Item.js';
 import {buttonSize, Color, heroSmallRectSize, margin} from '../../dungeon/ui/constants.js';
-import {ItemUi, ItemUiData} from '../../dungeon/ui/ItemUi.js';
+import {HoverImageUi, HoverImageUiData} from '../../dungeon/ui/HoverImageUi.js';
 import {DungeonMap} from '../../playerData/DungeonMap.js';
 import {Line} from '../../ui/Line.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
@@ -8,7 +8,7 @@ import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
 
 export class DungeonMapFrameUi extends Ui {
-  private dungeonRooms: ItemUi[];
+  private dungeonRooms: HoverImageUi[];
 
   constructor() {
     super();
@@ -22,7 +22,7 @@ export class DungeonMapFrameUi extends Ui {
     let lineEnd = lineStart.flipX(1);
     this.container.addChild(new Line(lineStart, lineEnd, Color.LIGHT_BLUE_HSL).container);
     this.dungeonRooms = [...Array(DungeonMap.size)].map((_, i) => {
-      let ui = new ItemUi(heroSmallRectSize);
+      let ui = new HoverImageUi(heroSmallRectSize);
       ui.container.position = lineStart.add(lineEnd.subtract(lineStart).scale(i / (DungeonMap.size - 1))).subtract(heroSmallRectSize.scale(.5));
       this.container.addChild(ui.container);
       return ui;
@@ -35,7 +35,7 @@ export class DungeonMapFrameUi extends Ui {
     this.container.addChild(resetButton.container);
   }
 
-  setDungeonRooms(datas: ItemUiData[]) {
+  setDungeonRooms(datas: HoverImageUiData[]) {
     datas.forEach((data, i) => this.dungeonRooms[i].data = data);
   }
 

@@ -1,7 +1,7 @@
 import {Item} from '../dungeon/Item.js';
 import {Ui} from '../ui/Ui.js';
 import {Frame} from './Frame.js';
-import {PlayerData} from './PlayerData.js';
+import {PlayerData} from '../playerData/PlayerData.js';
 import {DungeonSelectFrameUi} from './ui/DungeonSelectFrameUi.js';
 
 export class DungeonSelectFrame extends Frame {

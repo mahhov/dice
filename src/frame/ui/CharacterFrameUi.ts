@@ -7,7 +7,7 @@ import {Rect2} from '../../ui/Rect2.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
-import {ItemPosition} from '../PlayerData.js';
+import {ItemPosition} from '../../playerData/PlayerData.js';
 
 export class CharacterFrameUi extends Ui {
   private readonly items: ItemUi[] = [];

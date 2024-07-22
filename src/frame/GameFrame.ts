@@ -1,6 +1,6 @@
 import {Dungeon} from '../dungeon/Dungeon.js';
 import {Frame} from './Frame.js';
-import {PlayerData} from './PlayerData.js';
+import {PlayerData} from '../playerData/PlayerData.js';
 
 export class GameFrame extends Frame {
   private readonly playerData: PlayerData;

@@ -1,8 +1,8 @@
 import {Team} from '../dungeon/Team.js';
 import {ItemUiData} from '../dungeon/ui/ItemUi.js';
+import {ItemPosition, PlayerData} from '../playerData/PlayerData.js';
 import {Ui} from '../ui/Ui.js';
 import {Frame} from './Frame.js';
-import {ItemPosition, PlayerData} from './PlayerData.js';
 import {CharacterFrameUi} from './ui/CharacterFrameUi.js';
 
 export class CharacterFrame extends Frame {

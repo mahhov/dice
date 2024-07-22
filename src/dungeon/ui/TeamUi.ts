@@ -1,4 +1,4 @@
-import {ItemPosition} from '../../frame/PlayerData.js';
+import {ItemPosition} from '../../playerData/PlayerData.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
 import {Rect2} from '../../ui/Rect2.js';
 import {Vector} from '../../util/Vector.js';

@@ -1,4 +1,4 @@
-import {PlayerData} from '../frame/PlayerData.js';
+import {PlayerData} from '../playerData/PlayerData.js';
 import {Emitter} from '../util/Emitter.js';
 import {enumEntries} from '../util/util.js';
 import {EffectKeyword} from './Effect.js';

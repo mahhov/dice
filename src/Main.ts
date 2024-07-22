@@ -3,7 +3,7 @@ import {CharacterFrame} from './frame/CharacterFrame.js';
 import {DungeonSelectFrame} from './frame/DungeonSelectFrame.js';
 import {Frame} from './frame/Frame.js';
 import {GameFrame} from './frame/GameFrame.js';
-import {PlayerData} from './frame/PlayerData.js';
+import {PlayerData} from './playerData/PlayerData.js';
 import {Input} from './input/Input.js';
 import {DragHandler} from './ui/DragHandler.js';
 import {HoverTextBox} from './ui/HoverTextBox.js';

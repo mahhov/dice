@@ -37,7 +37,7 @@
 			'',
 			...item.pickedTitledDiceSides.map(picked => textWithValue(picked.core.text, picked.value)),
 			'',
-			...item.pickedItemStats.map(picked => textWithValue(picked.core.text, picked.value)),
+			...item.pickedTitledStats.map(picked => textWithValue(picked.core.text, picked.value)),
 		].join('\n');
 		return {pre, level: item.level};
 	};

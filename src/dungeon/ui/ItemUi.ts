@@ -27,7 +27,7 @@ export class ItemUiData {
       '',
       ...item.pickedTitledDiceSides.map(picked => ItemUiData.textWithValue(picked.core.text, picked.value)),
       '',
-      ...item.pickedItemStats.map(picked => ItemUiData.textWithValue(picked.core.text, picked.value)),
+      ...item.pickedTitledStats.map(picked => ItemUiData.textWithValue(picked.core.text, picked.value)),
     ];
 
     return new ItemUiData('../resources/item.png', hoverLines);
@@ -35,7 +35,7 @@ export class ItemUiData {
 
   static createFromMapRoom(mapRoom: MapRoom): ItemUiData {
     if (mapRoom.isComplete)
-      return new ItemUiData('../resources/completeDungeon.png', mapRoom.pickedItemStats[0].map(picked =>
+      return new ItemUiData('../resources/completeDungeon.png', mapRoom.pickedTitledStats[0].map(picked =>
           ItemUiData.textWithValue(picked.core.text, picked.value)));
 
 

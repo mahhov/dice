@@ -1,48 +1,36 @@
 import {EffectKeyword} from '../dungeon/Effect.js';
-import {ItemStat} from '../dungeon/Item.js';
+import {TitledStat} from '../dungeon/Item.js';
 import {Stat, StatTarget} from '../dungeon/Stat.js';
 import {Pickable, Picked} from '../util/RandomPicker.js';
 
-const MapRoomItemStatPickables: Pickable<ItemStat>[] = [
+const MapRoomTitledStatPickables: Pickable<TitledStat>[] = [
   new Pickable(
-      new ItemStat('+N to all enemy attacks',
+      new TitledStat('+N to all enemy attacks',
           new Stat(StatTarget.ENEMY_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
       1, 3, 1),
   new Pickable(
-      new ItemStat('+N to all enemy max health',
+      new TitledStat('+N to all enemy max health',
           new Stat(StatTarget.ENEMY_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
       1, 5, 2, 5),
   new Pickable(
-      new ItemStat('-N to all ally max health',
+      new TitledStat('-N to all ally max health',
           new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.MAX_HEALTH, -1, 0)),
       1, 5, 2, 5),
 ];
 
 export class MapRoom {
-  pickedItemStats: Picked<ItemStat>[][] = [];
-
-  // get itemStats(): Item[] {
-  //   return this.options_;
-  // }
+  pickedTitledStats: Picked<TitledStat>[][] = [];
 
   get isComplete() {
-    return this.pickedItemStats.length === 1;
+    return this.pickedTitledStats.length === 1;
   }
 
   get isPrepared() {
-    return this.pickedItemStats.length === 3;
+    return this.pickedTitledStats.length === 3;
   }
-
-  get isLocked() {
-    return this.pickedItemStats.length === 0;
-  }
-
-  // pick(index: number) {
-  //   this.options_ = [this.options_[index]];
-  // }
 
   prepare(level: number) {
-    this.pickedItemStats = [...Array(3)].map(() => Pickable.pick(MapRoomItemStatPickables, level));
+    this.pickedTitledStats = [...Array(3)].map(() => Pickable.pick(MapRoomTitledStatPickables, level));
   }
 }
 

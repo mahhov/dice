@@ -5,7 +5,6 @@ import {Effect, EffectKeyword} from './Effect.js';
 import {Stat, StatTarget} from './Stat.js';
 import {TargetType} from './Target.js';
 
-// TODO rename to TitledDiceSide and TitledItemStat
 export class TitledDiceSide {
   static Blank = new TitledDiceSide('Blank', 'X', 'Blank',
       new DiceSide([], TargetType.NONE));
@@ -68,7 +67,7 @@ export class TitledDiceSide {
   }
 }
 
-export class ItemStat {
+export class TitledStat {
   readonly text: string;
   readonly stat: Stat;
 
@@ -77,99 +76,99 @@ export class ItemStat {
     this.stat = stat;
   }
 
-  static get pickables(): Pickable<ItemStat> [] {
+  static get pickables(): Pickable<TitledStat> [] {
     return [
       new Pickable(
-          new ItemStat('+N to all attacks',
+          new TitledStat('+N to all attacks',
               new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
           1, 5, 1),
       new Pickable(
-          new ItemStat('xN to all attacks',
+          new TitledStat('xN to all attacks',
               new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.DAMAGE, 0, 1)),
           2, 3, 3),
       new Pickable(
-          new ItemStat('+N max health',
+          new TitledStat('+N max health',
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
           1, 10, 2, 5),
       new Pickable(
-          new ItemStat('xN to all poisons',
+          new TitledStat('xN to all poisons',
               new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.POISON, 0, 1)),
           2, 2, 3),
       new Pickable(
-          new ItemStat('+N to all heals',
+          new TitledStat('+N to all heals',
               new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.HEAL, 1, 0)),
           1, 5, 1),
       new Pickable(
-          new ItemStat('xN to all heals',
+          new TitledStat('xN to all heals',
               new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.HEAL, 0, 1)),
           2, 3, 3),
       new Pickable(
-          new ItemStat('+N to all shields',
+          new TitledStat('+N to all shields',
               new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.SHIELD, 1, 0)),
           1, 5, 1),
       new Pickable(
-          new ItemStat('xN to all shields',
+          new TitledStat('xN to all shields',
               new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.SHIELD, 0, 1)),
           2, 3, 3),
 
       new Pickable(
-          new ItemStat('-N to all incoming attacks',
+          new TitledStat('-N to all incoming attacks',
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.DAMAGE, -1, 0)),
           1, 5, 2),
       new Pickable(
-          new ItemStat('+N to all incoming heals',
+          new TitledStat('+N to all incoming heals',
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.HEAL, 1, 0)),
           1, 5, 2),
       new Pickable(
-          new ItemStat('xN to all incoming heals',
+          new TitledStat('xN to all incoming heals',
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.HEAL, 0, 1)),
           2, 3, 6),
       new Pickable(
-          new ItemStat('+N to all incoming shields',
+          new TitledStat('+N to all incoming shields',
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.SHIELD, 1, 0)),
           1, 5, 2),
       new Pickable(
-          new ItemStat('xN to all incoming shields',
+          new TitledStat('xN to all incoming shields',
               new Stat(StatTarget.SELF_INCOMING, EffectKeyword.SHIELD, 0, 1)),
           2, 3, 6),
 
       // todo
 
       // new Pickable(
-      //     new ItemStat('+N to all ally attacks',
+      //     new TitledStat('+N to all ally attacks',
       //         new Stat(StatTarget.ALLY_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
       //     1, 3, 3),
       // new Pickable(
-      //     new ItemStat('xN to all ally attacks',
+      //     new TitledStat('xN to all ally attacks',
       //         new Stat(StatTarget.ALLY_OUTGOING, EffectKeyword.DAMAGE, 0, 1)),
       //     2, 2, 6),
       // new Pickable(
-      //     new ItemStat('+N max health to all allies',
+      //     new TitledStat('+N max health to all allies',
       //         new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
       //     1, 5, 6),
       // new Pickable(
-      //     new ItemStat('+N poison to all ally attacks',
+      //     new TitledStat('+N poison to all ally attacks',
       //         new Stat(StatTarget.ALLY_OUTGOING, EffectKeyword.POISON, 1, 0)),
       //     1, 3, 1),
 
       // new Pickable(
-      //     new ItemStat('Attacks bypass shields; attacks also hurt self',
+      //     new TitledStat('Attacks bypass shields; attacks also hurt self',
       //         new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
       //     1, 1, 20),
       // new Pickable(
-      //     new ItemStat('Attacks heal self; x0 other sources of healing',
+      //     new TitledStat('Attacks heal self; x0 other sources of healing',
       //         new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
       //     1, 1, 20),
       // new Pickable(
-      //     new ItemStat('x2 max health; x0 damage',
+      //     new TitledStat('x2 max health; x0 damage',
       //         new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
       //     1, 1, 20),
       // new Pickable(
-      //     new ItemStat('x4 to all attacks, heals, and shields; can only equip 1 ability',
+      //     new TitledStat('x4 to all attacks, heals, and shields; can only equip 1 ability',
       //         new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
       //     1, 1, 20),
       // new Pickable(
-      //     new ItemStat('All attacks cleave; 1 self damage per turn',
+      //     new TitledStat('All attacks cleave; 1 self damage per turn',
       //         new Stat(StatTarget.SELF_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
       //     1, 1, 20),
     ];
@@ -179,19 +178,19 @@ export class ItemStat {
 export class Item {
   readonly level: number;
   readonly pickedTitledDiceSides: Picked<TitledDiceSide>[];
-  readonly pickedItemStats: Picked<ItemStat>[];
+  readonly pickedTitledStats: Picked<TitledStat>[];
 
-  constructor(level: number, pickedTitledDiceSides: Picked<TitledDiceSide>[], pickedItemStats: Picked<ItemStat>[]) {
+  constructor(level: number, pickedTitledDiceSides: Picked<TitledDiceSide>[], pickedTitledStats: Picked<TitledStat>[]) {
     this.level = level;
     this.pickedTitledDiceSides = pickedTitledDiceSides;
-    this.pickedItemStats = pickedItemStats;
+    this.pickedTitledStats = pickedTitledStats;
   }
 
   static generateItem(level: number) {
     level = randInt(Math.max(level / 2, 1), 1);
     let pickedTitledDiceSides = Pickable.pick(TitledDiceSide.pickables, level);
-    let pickedItemStats = Pickable.pick(ItemStat.pickables, level);
-    return new Item(level * 2, pickedTitledDiceSides, pickedItemStats);
+    let pickedTitledStats = Pickable.pick(TitledStat.pickables, level);
+    return new Item(level * 2, pickedTitledDiceSides, pickedTitledStats);
   }
 
   get name(): string {
@@ -207,6 +206,6 @@ export class Item {
   }
 
   get stats(): Stat[] {
-    return this.pickedItemStats.map(pickedItemStats => pickedItemStats.core.stat.scale(pickedItemStats.value));
+    return this.pickedTitledStats.map(pickedTitledStats => pickedTitledStats.core.stat.scale(pickedTitledStats.value));
   }
 }

@@ -44,12 +44,12 @@ export class Hero {
 
   static get Knight() {
     let diceSides = [
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM),
-      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.ENEMY),
+      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE])], TargetType.ENEMY),
+      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.ALLY),
+      new DiceSide([new Effect(2, [EffectKeyword.SHIELD])], TargetType.ALLY),
       new DiceSide([], TargetType.NONE),
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.ENEMY),
     ];
     return new Hero('../resources/hero/knight.png', 4, []);
   }
@@ -57,9 +57,9 @@ export class Hero {
   static get Snake() {
     let diceSides = [
       new DiceSide([], TargetType.NONE),
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), new Effect(2, [EffectKeyword.POISON])], TargetType.ENEMY),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.ENEMY),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.POISON])], TargetType.ENEMY),
       new DiceSide([], TargetType.NONE),
       new DiceSide([], TargetType.NONE),
     ];
@@ -82,8 +82,8 @@ export class Hero {
     let diceSides = [
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
       new DiceSide([new Effect(2, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL_ENEMIES])], TargetType.SELF),
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.ENEMY),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.ENEMY),
       new DiceSide([new Effect(3, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.SELF),
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_ALL])], TargetType.SELF),
     ];
@@ -93,12 +93,12 @@ export class Hero {
   static get Giant() {
     let enrage = new Effect(1, [EffectKeyword.ENRAGE]);
     let diceSides = [
-      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN])], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE]), enrage], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.OTHER_TEAM),
-      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.OTHER_TEAM),
+      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN])], TargetType.ENEMY),
+      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE]), enrage], TargetType.ENEMY),
+      new DiceSide([new Effect(3, [EffectKeyword.DAMAGE]), enrage], TargetType.ENEMY),
+      new DiceSide([new Effect(2, [EffectKeyword.DAMAGE]), enrage], TargetType.ENEMY),
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), enrage], TargetType.ENEMY),
+      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.ON_NEXT_TURN]), enrage], TargetType.ENEMY),
     ];
     return new Hero('../resources/hero/giant.png', 5, []);
   }
@@ -177,9 +177,9 @@ export class Hero {
       case TargetType.SELF:
         this.target = new Target(this.rolled.targetType, selfTeam, selfHero);
         break;
-      case TargetType.SAME_TEAM:
-      case TargetType.OTHER_TEAM:
-        let targetTeam = this.rolled.targetType === TargetType.SAME_TEAM ? selfTeam : 1 - selfTeam;
+      case TargetType.ALLY:
+      case TargetType.ENEMY:
+        let targetTeam = this.rolled.targetType === TargetType.ALLY ? selfTeam : 1 - selfTeam;
         let targetHeroLives = teams[targetTeam].heroes
             .map((hero, i, a) => {
               if (hero.isDead)

@@ -36,21 +36,21 @@ export class Dungeon extends Emitter {
     this.dungeonUi.addListener('hover-hero', (teamI: number, heroI: number) => {
       let hero = this.teams[teamI].heroes[heroI];
       if (hero.target.targetType !== TargetType.NONE)
-        this.dungeonUi.showTargetIndicator(hero.target.team, hero.target.hero, hero.target.targetType !== TargetType.OTHER_TEAM);
+        this.dungeonUi.showTargetIndicator(hero.target.team, hero.target.hero, hero.target.targetType !== TargetType.ENEMY);
     });
     this.dungeonUi.addListener('hover-end-hero', (teamI: number, heroI: number) => this.dungeonUi.hideTargetIndicator());
     this.dungeonUi.addListener('click-hero', (teamI: number, heroI: number) => {
       if (this.stage !== Stage.PLAYER_TARGETING)
         return;
       if (this.selectedHero.targetType === TargetType.NONE && !teamI && !this.teams[0].heroes[heroI].isDead)
-        this.selectedHero = new Target(TargetType.SAME_TEAM, 0, heroI);
-      else if (this.selectedHero.targetType === TargetType.SAME_TEAM) {
+        this.selectedHero = new Target(TargetType.ALLY, 0, heroI);
+      else if (this.selectedHero.targetType === TargetType.ALLY) {
         let selectedHero = this.teams[0].heroes[this.selectedHero.hero];
         let targetType = teamI ?
-            TargetType.OTHER_TEAM :
+            TargetType.ENEMY :
             heroI === this.selectedHero.hero && selectedHero.rolled.targetType == TargetType.SELF ?
                 TargetType.SELF :
-                TargetType.SAME_TEAM;
+                TargetType.ALLY;
         selectedHero.target = targetType === selectedHero.rolled.targetType && !this.teams[teamI].heroes[heroI].isDead ?
             new Target(targetType, teamI, heroI) :
             new Target();
@@ -145,7 +145,7 @@ export class Dungeon extends Emitter {
 
     this.dungeonUi.clearTargetLines();
     this.teams.forEach((team, teamI) => team.heroes.forEach((hero, heroI) => {
-      if (hero.target.targetType === TargetType.OTHER_TEAM)
+      if (hero.target.targetType === TargetType.ENEMY)
         this.dungeonUi.addTargetLine(teamI, heroI, hero.target.team, hero.target.hero);
 
       hero.heroUi.selected =

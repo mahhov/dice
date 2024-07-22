@@ -10,31 +10,31 @@ export class ItemDiceSide {
   static Blank = new ItemDiceSide('Blank', 'X', 'Blank',
       new DiceSide([], TargetType.NONE));
   static Sword = new ItemDiceSide('Sword', '🗡️', 'Do N damage',
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.ENEMY));
   static Bow = new ItemDiceSide('Bow', '🏹', 'Do N ranged damage',
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.OTHER_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.ENEMY));
   static Spear = new ItemDiceSide('Spear', '☄️', 'Do N damage, ignore shields',
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.PIERCE])], TargetType.OTHER_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.PIERCE])], TargetType.ENEMY));
   static Dagger = new ItemDiceSide('Dagger', '☠️', 'Inflict N poison',
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.POISON])], TargetType.OTHER_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.POISON])], TargetType.ENEMY));
   static Axe = new ItemDiceSide('Axe', '🗡️🔱', 'Do N damage, cleave',
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.ENEMY));
   static Rapier = new ItemDiceSide('Rapier', '❤️🗡️', 'Do N damage, heal self',
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_SELF])], TargetType.ENEMY));
   static Broadsword = new ItemDiceSide('Broadsword', '🛡️🗡️', 'Do N damage, shield self',
-      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.OTHER_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.ENEMY));
   static Potion = new ItemDiceSide('Potion', '❤️', 'Heal ally for N',
-      new DiceSide([new Effect(1, [EffectKeyword.HEAL])], TargetType.SAME_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.HEAL])], TargetType.ALLY));
   static SplashPotion = new ItemDiceSide('Splash Potion', '❤️🔱', 'Heal ally for N, cleave',
-      new DiceSide([new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_CLEAVE])], TargetType.SAME_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_CLEAVE])], TargetType.ALLY));
   static Shield = new ItemDiceSide('Shield', '🛡️', 'Shield ally for N',
-      new DiceSide([new Effect(1, [EffectKeyword.SHIELD])], TargetType.SAME_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD])], TargetType.ALLY));
   static LargeShield = new ItemDiceSide('Large shield', '🛡️🔱', 'Shield ally for N, cleave',
-      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_CLEAVE])], TargetType.SAME_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_CLEAVE])], TargetType.ALLY));
   static Staff = new ItemDiceSide('Staff', '🌀', 'Stun',
-      new DiceSide([new Effect(1, [EffectKeyword.STUN])], TargetType.OTHER_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.STUN])], TargetType.ENEMY));
   static LongStaff = new ItemDiceSide('Long Staff', '🌀🔱', 'Stun, cleave',
-      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.TARGET_CLEAVE])], TargetType.OTHER_TEAM));
+      new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.TARGET_CLEAVE])], TargetType.ENEMY));
 
   readonly name: string;
   readonly icon: string;

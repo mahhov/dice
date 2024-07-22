@@ -1,8 +1,8 @@
 export enum TargetType {
   NONE,
   SELF,
-  SAME_TEAM, // todo rename to ALLY & ENEMY for consistency
-  OTHER_TEAM,
+  ALLY,
+  ENEMY,
 }
 
 export class Target {

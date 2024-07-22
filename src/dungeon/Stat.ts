@@ -6,6 +6,8 @@ export enum StatTarget {
   SELF_INCOMING,
   ALLY_OUTGOING, // todo
   ALLY_INCOMING, // todo
+  ENEMY_OUTGOING,
+  ENEMY_INCOMING,
 }
 
 export class Stat {

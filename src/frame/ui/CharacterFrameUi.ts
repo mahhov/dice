@@ -16,10 +16,10 @@ export class CharacterFrameUi extends Ui {
   constructor() {
     super();
 
-    let startDungeonSelectButton = new SelectableButton2('Ready', buttonSize, Color.CYAN);
-    startDungeonSelectButton.addListener('click', () => this.emit('start-dungeon-select'));
-    startDungeonSelectButton.container.position = new Vector(1, 0).subtract(buttonSize.setY(0)).add(margin.multiply(new Vector(-1, 1)));
-    this.container.addChild(startDungeonSelectButton.container);
+    let startDungeonMapButton = new SelectableButton2('Ready', buttonSize, Color.CYAN);
+    startDungeonMapButton.addListener('click', () => this.emit('start-dungeon-map'));
+    startDungeonMapButton.container.position = new Vector(1, 0).subtract(buttonSize.setY(0)).add(margin.multiply(new Vector(-1, 1)));
+    this.container.addChild(startDungeonMapButton.container);
 
     let rect = new Rect2(teamRectSize, .003, Color.CYAN, .004);
     rect.container.position = DungeonUi.panelPosition(true);

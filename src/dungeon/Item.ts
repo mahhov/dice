@@ -5,6 +5,7 @@ import {Effect, EffectKeyword} from './Effect.js';
 import {Stat, StatTarget} from './Stat.js';
 import {TargetType} from './Target.js';
 
+// TODO rename to TitledDiceSide and TitledItemStat
 export class ItemDiceSide {
   static Blank = new ItemDiceSide('Blank', 'X', 'Blank',
       new DiceSide([], TargetType.NONE));

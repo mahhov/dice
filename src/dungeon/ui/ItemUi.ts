@@ -1,3 +1,5 @@
+// import {MapRoom} from '../../playerData/DungeonMap.js';
+import {MapRoom} from '../../playerData/DungeonMap.js';
 import {DragHandler} from '../../ui/DragHandler.js';
 import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
@@ -31,11 +33,24 @@ export class ItemUiData {
     return new ItemUiData('../resources/item.png', hoverLines);
   }
 
+  static createFromMapRoom(mapRoom: MapRoom): ItemUiData {
+    if (mapRoom.isComplete)
+      return new ItemUiData('../resources/completeDungeon.png', mapRoom.pickedItemStats[0].map(picked =>
+          ItemUiData.textWithValue(picked.core.text, picked.value)));
+
+
+    if (mapRoom.isPrepared)
+      return new ItemUiData('../resources/openDungeon.png', []);
+
+    return new ItemUiData('../resources/lockedDungeon.png', []);
+  }
+
   static textWithValue(text: string, value: number) {
     return text.replace(/N/, String(value));
   }
 }
 
+// todo rename to HoverImageUi
 export class ItemUi extends Ui {
   private readonly image: ImageUi2;
   private hoverLines: string[] = [];

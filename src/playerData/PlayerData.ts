@@ -1,6 +1,7 @@
 import {Hero} from '../dungeon/Hero.js';
 import {Item} from '../dungeon/Item.js';
 import {Team} from '../dungeon/Team.js';
+import {DungeonMap} from './DungeonMap.js';
 
 export class ItemPosition {
   readonly heroI: number; // -1 for items
@@ -15,6 +16,7 @@ export class ItemPosition {
 export class PlayerData {
   readonly heroes: Hero[] = [];
   readonly items: (Item | undefined)[] = [];
+  readonly dungeonMap: DungeonMap = new DungeonMap();
 
   constructor() {
     for (let i = 0; i < 4; i++)

@@ -1,6 +1,6 @@
 import * as PIXI from 'pixi.js';
 import {CharacterFrame} from './frame/CharacterFrame.js';
-import {DungeonSelectFrame} from './frame/DungeonSelectFrame.js';
+import {DungeonMapFrame} from './frame/DungeonMapFrame.js';
 import {Frame} from './frame/Frame.js';
 import {GameFrame} from './frame/GameFrame.js';
 import {PlayerData} from './playerData/PlayerData.js';
@@ -34,11 +34,11 @@ class Main {
     let playerData = new PlayerData();
 
     let characterFrame = new CharacterFrame(playerData);
-    characterFrame.addListener('start-dungeon-select', () => this.activateFrame(dungeonSelectFrame));
+    characterFrame.addListener('start-dungeon-map', () => this.activateFrame(dungeonMapFrame));
 
-    let dungeonSelectFrame = new DungeonSelectFrame(playerData);
-    dungeonSelectFrame.addListener('back-character', () => this.activateFrame(characterFrame));
-    dungeonSelectFrame.addListener('start-dungeon', () => this.activateFrame(gameFrame));
+    let dungeonMapFrame = new DungeonMapFrame(playerData);
+    dungeonMapFrame.addListener('back-character', () => this.activateFrame(characterFrame));
+    dungeonMapFrame.addListener('start-dungeon', () => this.activateFrame(gameFrame));
 
     let gameFrame = new GameFrame(playerData);
     gameFrame.addListener('leave-dungeon', () => this.activateFrame(characterFrame));

@@ -25,7 +25,7 @@ export class ItemUiData {
     let hoverLines = [
       `${item.name} ${item.icon}, level ${item.level}`,
       '',
-      ...item.pickedItemDiceSides.map(picked => ItemUiData.textWithValue(picked.core.text, picked.value)),
+      ...item.pickedTitledDiceSides.map(picked => ItemUiData.textWithValue(picked.core.text, picked.value)),
       '',
       ...item.pickedItemStats.map(picked => ItemUiData.textWithValue(picked.core.text, picked.value)),
     ];

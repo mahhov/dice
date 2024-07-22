@@ -6,34 +6,34 @@ import {Stat, StatTarget} from './Stat.js';
 import {TargetType} from './Target.js';
 
 // TODO rename to TitledDiceSide and TitledItemStat
-export class ItemDiceSide {
-  static Blank = new ItemDiceSide('Blank', 'X', 'Blank',
+export class TitledDiceSide {
+  static Blank = new TitledDiceSide('Blank', 'X', 'Blank',
       new DiceSide([], TargetType.NONE));
-  static Sword = new ItemDiceSide('Sword', '🗡️', 'Do N damage',
+  static Sword = new TitledDiceSide('Sword', '🗡️', 'Do N damage',
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.ENEMY));
-  static Bow = new ItemDiceSide('Bow', '🏹', 'Do N ranged damage',
+  static Bow = new TitledDiceSide('Bow', '🏹', 'Do N ranged damage',
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE])], TargetType.ENEMY));
-  static Spear = new ItemDiceSide('Spear', '☄️', 'Do N damage, ignore shields',
+  static Spear = new TitledDiceSide('Spear', '☄️', 'Do N damage, ignore shields',
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.PIERCE])], TargetType.ENEMY));
-  static Dagger = new ItemDiceSide('Dagger', '☠️', 'Inflict N poison',
+  static Dagger = new TitledDiceSide('Dagger', '☠️', 'Inflict N poison',
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.POISON])], TargetType.ENEMY));
-  static Axe = new ItemDiceSide('Axe', '🗡️🔱', 'Do N damage, cleave',
+  static Axe = new TitledDiceSide('Axe', '🗡️🔱', 'Do N damage, cleave',
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE, EffectKeyword.TARGET_CLEAVE])], TargetType.ENEMY));
-  static Rapier = new ItemDiceSide('Rapier', '❤️🗡️', 'Do N damage, heal self',
+  static Rapier = new TitledDiceSide('Rapier', '❤️🗡️', 'Do N damage, heal self',
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_SELF])], TargetType.ENEMY));
-  static Broadsword = new ItemDiceSide('Broadsword', '🛡️🗡️', 'Do N damage, shield self',
+  static Broadsword = new TitledDiceSide('Broadsword', '🛡️🗡️', 'Do N damage, shield self',
       new DiceSide([new Effect(1, [EffectKeyword.DAMAGE]), new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_SELF])], TargetType.ENEMY));
-  static Potion = new ItemDiceSide('Potion', '❤️', 'Heal ally for N',
+  static Potion = new TitledDiceSide('Potion', '❤️', 'Heal ally for N',
       new DiceSide([new Effect(1, [EffectKeyword.HEAL])], TargetType.ALLY));
-  static SplashPotion = new ItemDiceSide('Splash Potion', '❤️🔱', 'Heal ally for N, cleave',
+  static SplashPotion = new TitledDiceSide('Splash Potion', '❤️🔱', 'Heal ally for N, cleave',
       new DiceSide([new Effect(1, [EffectKeyword.HEAL, EffectKeyword.TARGET_CLEAVE])], TargetType.ALLY));
-  static Shield = new ItemDiceSide('Shield', '🛡️', 'Shield ally for N',
+  static Shield = new TitledDiceSide('Shield', '🛡️', 'Shield ally for N',
       new DiceSide([new Effect(1, [EffectKeyword.SHIELD])], TargetType.ALLY));
-  static LargeShield = new ItemDiceSide('Large shield', '🛡️🔱', 'Shield ally for N, cleave',
+  static LargeShield = new TitledDiceSide('Large shield', '🛡️🔱', 'Shield ally for N, cleave',
       new DiceSide([new Effect(1, [EffectKeyword.SHIELD, EffectKeyword.TARGET_CLEAVE])], TargetType.ALLY));
-  static Staff = new ItemDiceSide('Staff', '🌀', 'Stun',
+  static Staff = new TitledDiceSide('Staff', '🌀', 'Stun',
       new DiceSide([new Effect(1, [EffectKeyword.STUN])], TargetType.ENEMY));
-  static LongStaff = new ItemDiceSide('Long Staff', '🌀🔱', 'Stun, cleave',
+  static LongStaff = new TitledDiceSide('Long Staff', '🌀🔱', 'Stun, cleave',
       new DiceSide([new Effect(1, [EffectKeyword.STUN, EffectKeyword.TARGET_CLEAVE])], TargetType.ENEMY));
 
   readonly name: string;
@@ -48,22 +48,22 @@ export class ItemDiceSide {
     this.diceSide = diceSide;
   }
 
-  static get pickables(): Pickable<ItemDiceSide>[] {
+  static get pickables(): Pickable<TitledDiceSide>[] {
     return [
-      new Pickable(ItemDiceSide.Blank, 1, 1, 1),
-      new Pickable(ItemDiceSide.Sword, 1, 8, 1, 5),
-      new Pickable(ItemDiceSide.Bow, 1, 6, 2),
-      new Pickable(ItemDiceSide.Spear, 1, 6, 2),
-      new Pickable(ItemDiceSide.Dagger, 1, 3, 3),
-      new Pickable(ItemDiceSide.Axe, 1, 4, 2),
-      new Pickable(ItemDiceSide.Rapier, 1, 8, 3),
-      new Pickable(ItemDiceSide.Broadsword, 1, 8, 3),
-      new Pickable(ItemDiceSide.Potion, 1, 6, 2),
-      new Pickable(ItemDiceSide.SplashPotion, 1, 3, 3),
-      new Pickable(ItemDiceSide.Shield, 1, 6, 2),
-      new Pickable(ItemDiceSide.LargeShield, 1, 3, 3),
-      new Pickable(ItemDiceSide.Staff, 1, 1, 3),
-      new Pickable(ItemDiceSide.LongStaff, 1, 1, 10),
+      new Pickable(TitledDiceSide.Blank, 1, 1, 1),
+      new Pickable(TitledDiceSide.Sword, 1, 8, 1, 5),
+      new Pickable(TitledDiceSide.Bow, 1, 6, 2),
+      new Pickable(TitledDiceSide.Spear, 1, 6, 2),
+      new Pickable(TitledDiceSide.Dagger, 1, 3, 3),
+      new Pickable(TitledDiceSide.Axe, 1, 4, 2),
+      new Pickable(TitledDiceSide.Rapier, 1, 8, 3),
+      new Pickable(TitledDiceSide.Broadsword, 1, 8, 3),
+      new Pickable(TitledDiceSide.Potion, 1, 6, 2),
+      new Pickable(TitledDiceSide.SplashPotion, 1, 3, 3),
+      new Pickable(TitledDiceSide.Shield, 1, 6, 2),
+      new Pickable(TitledDiceSide.LargeShield, 1, 3, 3),
+      new Pickable(TitledDiceSide.Staff, 1, 1, 3),
+      new Pickable(TitledDiceSide.LongStaff, 1, 1, 10),
     ];
   }
 }
@@ -178,32 +178,32 @@ export class ItemStat {
 
 export class Item {
   readonly level: number;
-  readonly pickedItemDiceSides: Picked<ItemDiceSide>[];
+  readonly pickedTitledDiceSides: Picked<TitledDiceSide>[];
   readonly pickedItemStats: Picked<ItemStat>[];
 
-  constructor(level: number, pickedItemDiceSides: Picked<ItemDiceSide>[], pickedItemStats: Picked<ItemStat>[]) {
+  constructor(level: number, pickedTitledDiceSides: Picked<TitledDiceSide>[], pickedItemStats: Picked<ItemStat>[]) {
     this.level = level;
-    this.pickedItemDiceSides = pickedItemDiceSides;
+    this.pickedTitledDiceSides = pickedTitledDiceSides;
     this.pickedItemStats = pickedItemStats;
   }
 
   static generateItem(level: number) {
     level = randInt(Math.max(level / 2, 1), 1);
-    let pickedItemDiceSides = Pickable.pick(ItemDiceSide.pickables, level);
+    let pickedTitledDiceSides = Pickable.pick(TitledDiceSide.pickables, level);
     let pickedItemStats = Pickable.pick(ItemStat.pickables, level);
-    return new Item(level * 2, pickedItemDiceSides, pickedItemStats);
+    return new Item(level * 2, pickedTitledDiceSides, pickedItemStats);
   }
 
   get name(): string {
-    return this.pickedItemDiceSides[0]?.core.name || '';
+    return this.pickedTitledDiceSides[0]?.core.name || '';
   }
 
   get icon(): string {
-    return this.pickedItemDiceSides[0]?.core.icon || '';
+    return this.pickedTitledDiceSides[0]?.core.icon || '';
   }
 
   get diceSides(): DiceSide[] {
-    return this.pickedItemDiceSides.map(pickedItemDiceSide => pickedItemDiceSide.core.diceSide.scale(pickedItemDiceSide.value));
+    return this.pickedTitledDiceSides.map(pickedTitledDiceSide => pickedTitledDiceSide.core.diceSide.scale(pickedTitledDiceSide.value));
   }
 
   get stats(): Stat[] {

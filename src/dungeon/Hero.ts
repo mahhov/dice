@@ -2,7 +2,7 @@ import {Picked} from '../util/RandomPicker.js';
 import {randInt, randPick} from '../util/util.js';
 import {DiceSide} from './DiceSide.js';
 import {Effect, EffectKeyword, EffectList} from './Effect.js';
-import {Item, ItemDiceSide} from './Item.js';
+import {Item, TitledDiceSide} from './Item.js';
 import {Stat, StatTarget} from './Stat.js';
 import {Target, TargetType} from './Target.js';
 import {Team} from './Team.js';
@@ -31,12 +31,12 @@ export class Hero {
   static get Peasant() {
     let items = [
       new Item(1, [
-        new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
-        new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
-        new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
-        new Picked<ItemDiceSide>(ItemDiceSide.Blank, 1, 1),
-        new Picked<ItemDiceSide>(ItemDiceSide.Blank, 1, 1),
-        new Picked<ItemDiceSide>(ItemDiceSide.Sword, 1, 1),
+        new Picked<TitledDiceSide>(TitledDiceSide.Sword, 1, 1),
+        new Picked<TitledDiceSide>(TitledDiceSide.Sword, 1, 1),
+        new Picked<TitledDiceSide>(TitledDiceSide.Sword, 1, 1),
+        new Picked<TitledDiceSide>(TitledDiceSide.Blank, 1, 1),
+        new Picked<TitledDiceSide>(TitledDiceSide.Blank, 1, 1),
+        new Picked<TitledDiceSide>(TitledDiceSide.Sword, 1, 1),
       ], [])
     ];
     return Hero.createFromItems(items, 3);
@@ -123,7 +123,7 @@ export class Hero {
   get diceSides(): DiceSide[] {
     return this.items
         .flatMap(item => item?.diceSides || [])
-        .concat(Array(6).fill(ItemDiceSide.Blank.diceSide))
+        .concat(Array(6).fill(TitledDiceSide.Blank.diceSide))
         .slice(0, 6)
         .map(diceSide =>
             new DiceSide(diceSide.effects.map(effect => {

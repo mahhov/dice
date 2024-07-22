@@ -35,7 +35,7 @@
 		pre.textContent = [
 			`${item.name} ${item.icon}, level ${item.level}`,
 			'',
-			...item.pickedItemDiceSides.map(picked => textWithValue(picked.core.text, picked.value)),
+			...item.pickedTitledDiceSides.map(picked => textWithValue(picked.core.text, picked.value)),
 			'',
 			...item.pickedItemStats.map(picked => textWithValue(picked.core.text, picked.value)),
 		].join('\n');

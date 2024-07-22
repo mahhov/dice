@@ -35,7 +35,7 @@ export class DungeonMapFrameUi extends Ui {
     this.container.addChild(resetButton.container);
   }
 
-  setCompletedDungeons(datas: ItemUiData[]) {
+  setDungeonRooms(datas: ItemUiData[]) {
     datas.forEach((data, i) => this.dungeonRooms[i].data = data);
   }
 

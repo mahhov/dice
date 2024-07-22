@@ -21,6 +21,6 @@ export class DungeonMapFrame extends Frame {
     this.dungeonMapFrameUi = new DungeonMapFrameUi();
     this.dungeonMapFrameUi.addListener('back-character', () => this.emit('back-character'));
 
-    this.dungeonMapFrameUi.setCompletedDungeons(this.playerData.dungeonMap.rooms.map(ItemUiData.createFromMapRoom));
+    this.dungeonMapFrameUi.setDungeonRooms(this.playerData.dungeonMap.rooms.map(ItemUiData.createFromMapRoom));
   }
 }

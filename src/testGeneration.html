@@ -23,12 +23,22 @@
 <script type="module">
 	import {Item} from '../lib/dungeon/Item.js';
 
+	let textWithValue = (text, value) => {
+		return text.replace(/N/, String(value));
+	};
+
 	let generatePre = () => {
 		let level = Number(document.querySelector('#max-level').value);
 		let item = Item.generateItem(level);
 
 		let pre = document.createElement('pre');
-		pre.textContent = item.hoverText.join('\n');
+		pre.textContent = [
+			`${item.name} ${item.icon}, level ${item.level}`,
+			'',
+			...item.pickedItemDiceSides.map(picked => textWithValue(picked.core.text, picked.value)),
+			'',
+			...item.pickedItemStats.map(picked => textWithValue(picked.core.text, picked.value)),
+		].join('\n');
 		return {pre, level: item.level};
 	};
 

@@ -1,5 +1,6 @@
 import * as PIXI from 'pixi.js';
 import {CharacterFrame} from './frame/CharacterFrame.js';
+import {DungeonSelectFrame} from './frame/DungeonSelectFrame.js';
 import {Frame} from './frame/Frame.js';
 import {GameFrame} from './frame/GameFrame.js';
 import {PlayerData} from './frame/PlayerData.js';
@@ -32,11 +33,15 @@ class Main {
     DragHandler.initSingleton(this.app.stage);
     let playerData = new PlayerData();
 
+    let characterFrame = new CharacterFrame(playerData);
+    characterFrame.addListener('start-dungeon-select', () => this.activateFrame(dungeonSelectFrame));
+
+    let dungeonSelectFrame = new DungeonSelectFrame(playerData);
+    dungeonSelectFrame.addListener('back-character', () => this.activateFrame(characterFrame));
+    dungeonSelectFrame.addListener('start-dungeon', () => this.activateFrame(gameFrame));
+
     let gameFrame = new GameFrame(playerData);
     gameFrame.addListener('leave-dungeon', () => this.activateFrame(characterFrame));
-
-    let characterFrame = new CharacterFrame(playerData);
-    characterFrame.addListener('start-dungeon', () => this.activateFrame(gameFrame));
 
     this.activateFrame(characterFrame);
 

@@ -10,16 +10,16 @@ import {Vector} from '../../util/Vector.js';
 import {ItemPosition} from '../PlayerData.js';
 
 export class CharacterFrameUi extends Ui {
-  private readonly startDungeonButton: SelectableButton2;
   private readonly items: ItemUi[] = [];
   private teamUi?: TeamUi;
 
   constructor() {
     super();
-    this.startDungeonButton = new SelectableButton2('Start', buttonSize, Color.CYAN);
-    this.startDungeonButton.addListener('click', () => this.emit('start-dungeon'));
-    this.startDungeonButton.container.position = new Vector(1, 0).subtract(buttonSize.setY(0)).add(margin.multiply(new Vector(-1, 1)));
-    this.container.addChild(this.startDungeonButton.container);
+
+    let startDungeonSelectButton = new SelectableButton2('Ready', buttonSize, Color.CYAN);
+    startDungeonSelectButton.addListener('click', () => this.emit('start-dungeon-select'));
+    startDungeonSelectButton.container.position = new Vector(1, 0).subtract(buttonSize.setY(0)).add(margin.multiply(new Vector(-1, 1)));
+    this.container.addChild(startDungeonSelectButton.container);
 
     let rect = new Rect2(teamRectSize, .003, Color.CYAN, .004);
     rect.container.position = DungeonUi.panelPosition(true);

@@ -23,7 +23,7 @@ export class CharacterFrame extends Frame {
     this.team = this.playerData.createPlayerTeam();
 
     this.characterFrameUi = new CharacterFrameUi();
-    this.characterFrameUi.addListener('start-dungeon', () => this.emit('start-dungeon'));
+    this.characterFrameUi.addListener('start-dungeon-select', () => this.emit('start-dungeon-select'));
     this.characterFrameUi.addListener('move-item', (position1: ItemPosition, position2: ItemPosition) => {
       this.playerData.swapItems(position1, position2);
       this.updateUi();
@@ -32,7 +32,7 @@ export class CharacterFrame extends Frame {
     this.updateUi();
   }
 
-  updateUi() {
+  private updateUi() {
     this.team!.updateUi();
     this.characterFrameUi!.setItems(this.playerData.items.map(ItemUiData.createFromItem));
   }

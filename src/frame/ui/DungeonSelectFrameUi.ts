@@ -1,0 +1,44 @@
+import {Item} from '../../dungeon/Item.js';
+import {buttonSize, Color, heroSmallRectSize, margin} from '../../dungeon/ui/constants.js';
+import {ItemUi, ItemUiData} from '../../dungeon/ui/ItemUi.js';
+import {Line} from '../../ui/Line.js';
+import {SelectableButton2} from '../../ui/SelectableButton2.js';
+import {Ui} from '../../ui/Ui.js';
+import {Vector} from '../../util/Vector.js';
+
+export class DungeonSelectFrameUi extends Ui {
+  private dungeonRoomUis: ItemUi[];
+
+  constructor() {
+    super();
+
+    let backCharacter = new SelectableButton2('Back', buttonSize, Color.CYAN);
+    backCharacter.addListener('click', () => this.emit('back-character'));
+    backCharacter.container.position = new Vector(1, 0).subtract(buttonSize.setY(0)).add(margin.multiply(new Vector(-1, 1)));
+    this.container.addChild(backCharacter.container);
+
+    let lineStart = new Vector(.3, .35);
+    let lineEnd = lineStart.flipX(1);
+    this.container.addChild(new Line(lineStart, lineEnd, Color.LIGHT_BLUE_HSL).container);
+    this.dungeonRoomUis = [...Array(5)].map((_, i) => {
+      let ui = new ItemUi(heroSmallRectSize);
+      ui.container.position = lineStart.add(lineEnd.subtract(lineStart).scale(i / 4)).subtract(heroSmallRectSize.scale(.5));
+      this.container.addChild(ui.container);
+      return ui;
+    });
+
+    let resetButtonSize = buttonSize.multiply(new Vector(2, 1));
+    let resetButton = new SelectableButton2('Reset dungeon', resetButtonSize, Color.CYAN);
+    resetButton.addListener('click', () => this.emit('reset-dungeon'));
+    resetButton.container.position = new Vector(.5, .6).subtract(resetButtonSize.scale(.5));
+    this.container.addChild(resetButton.container);
+  }
+
+  setDungeonStatus(index: number, item: Item) {
+    this.dungeonRoomUis[index].data = ItemUiData.createFromItem(item);
+  }
+
+  setDungeonSelections(index: number, item: Item[]) {
+
+  }
+}

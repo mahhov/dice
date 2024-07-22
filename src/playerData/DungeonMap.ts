@@ -18,28 +18,51 @@ const MapRoomTitledStatPickables: Pickable<TitledStat>[] = [
       1, 5, 2, 5),
 ];
 
+export class MapRoomOption {
+  readonly pickedTitledStats: Picked<TitledStat>[] = [];
+
+  constructor(pickedTitledStats: Picked<TitledStat>[]) {
+    this.pickedTitledStats = pickedTitledStats;
+  }
+}
+
 export class MapRoom {
-  pickedTitledStats: Picked<TitledStat>[][] = [];
+  options: MapRoomOption[] = [];
 
   get isComplete() {
-    return this.pickedTitledStats.length === 1;
+    return this.options.length === 1;
   }
 
-  get isPrepared() {
-    return this.pickedTitledStats.length === 3;
+  get isOpen() {
+    return this.options.length === 3;
   }
 
-  prepare(level: number) {
-    this.pickedTitledStats = [...Array(3)].map(() => Pickable.pick(MapRoomTitledStatPickables, level));
+  open(level: number) {
+    this.options = [...Array(3)].map(() => new MapRoomOption(Pickable.pick(MapRoomTitledStatPickables, level)));
+  }
+
+  pick(index: number) {
+    this.options = [this.options[index]];
   }
 }
 
 export class DungeonMap {
-  static readonly size = 5;
+  static readonly numRooms = 5;
+  static readonly numOptions = 3;
   readonly rooms: MapRoom[];
 
   constructor() {
-    this.rooms = [...Array(DungeonMap.size)].map(() => new MapRoom());
-    this.rooms[0].prepare(10);
+    this.rooms = [...Array(DungeonMap.numRooms)].map(() => new MapRoom());
+    this.rooms[0].open(10);
+    this.rooms[0].pick(0);
+    this.rooms[1].open(10);
+  }
+
+  get openRoomI(): number {
+    return this.rooms.findIndex(room => room.isOpen);
+  }
+
+  get openRoom(): MapRoom {
+    return this.rooms[this.openRoomI];
   }
 }

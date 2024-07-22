@@ -1,10 +1,11 @@
 // import {MapRoom} from '../../playerData/DungeonMap.js';
-import {MapRoom} from '../../playerData/DungeonMap.js';
+import {MapRoom, MapRoomOption} from '../../playerData/DungeonMap.js';
 import {DragHandler} from '../../ui/DragHandler.js';
 import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
 import {Rect2} from '../../ui/Rect2.js';
 import {Ui} from '../../ui/Ui.js';
+import {Picked} from '../../util/RandomPicker.js';
 import {Vector} from '../../util/Vector.js';
 import {Item} from '../Item.js';
 import {Color} from './constants.js';
@@ -25,9 +26,9 @@ export class HoverImageUiData {
     let hoverLines = [
       `${item.name} ${item.icon}, level ${item.level}`,
       '',
-      ...item.pickedTitledDiceSides.map(picked => HoverImageUiData.textWithValue(picked.core.text, picked.value)),
+      ...HoverImageUiData.textsWithValue(item.pickedTitledDiceSides),
       '',
-      ...item.pickedTitledStats.map(picked => HoverImageUiData.textWithValue(picked.core.text, picked.value)),
+      ...HoverImageUiData.textsWithValue(item.pickedTitledStats),
     ];
 
     return new HoverImageUiData('../resources/item.png', hoverLines);
@@ -35,22 +36,29 @@ export class HoverImageUiData {
 
   static createFromMapRoom(mapRoom: MapRoom): HoverImageUiData {
     if (mapRoom.isComplete)
-      return new HoverImageUiData('../resources/completeDungeon.png', mapRoom.pickedTitledStats[0].map(picked =>
-          HoverImageUiData.textWithValue(picked.core.text, picked.value)));
+      return new HoverImageUiData('../resources/map/completeDungeon.png', HoverImageUiData.textsWithValue(mapRoom.options[0].pickedTitledStats));
 
+    if (mapRoom.isOpen)
+      return new HoverImageUiData('../resources/map/openDungeon.png', ['Pick a curse']);
 
-    if (mapRoom.isPrepared)
-      return new HoverImageUiData('../resources/openDungeon.png', []);
-
-    return new HoverImageUiData('../resources/lockedDungeon.png', []);
+    return new HoverImageUiData('../resources/map/lockedDungeon.png', ['Complete the previous rooms to unlock']);
   }
 
-  static textWithValue(text: string, value: number) {
+  static createFromMapRoomOption(mapRoomOption: MapRoomOption): HoverImageUiData {
+    let hoverLines = HoverImageUiData.textsWithValue(mapRoomOption.pickedTitledStats);
+    return new HoverImageUiData('../resources/map/roomOption.png', hoverLines);
+  }
+
+  static textsWithValue<T extends { text: string }>(pickeds: Picked<T>[]): string[] {
+    return pickeds.map(picked => HoverImageUiData.textWithValue(picked.core.text, picked.value));
+  }
+
+  static textWithValue(text: string, value: number): string {
     return text.replace(/N/, String(value));
   }
 }
 
-// todo rename to HoverImageUi
+// todo allow disabling dragging
 export class HoverImageUi extends Ui {
   private readonly image: ImageUi2;
   private hoverLines: string[] = [];

@@ -1,5 +1,4 @@
-import {Item} from '../../dungeon/Item.js';
-import {buttonSize, Color, heroSmallRectSize, margin} from '../../dungeon/ui/constants.js';
+import {buttonSize, Color, heroLargeRectSize, margin} from '../../dungeon/ui/constants.js';
 import {HoverImageUi, HoverImageUiData} from '../../dungeon/ui/HoverImageUi.js';
 import {DungeonMap} from '../../playerData/DungeonMap.js';
 import {Line} from '../../ui/Line.js';
@@ -8,7 +7,8 @@ import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
 
 export class DungeonMapFrameUi extends Ui {
-  private dungeonRooms: HoverImageUi[];
+  private readonly dungeonRooms: HoverImageUi[];
+  private readonly dungeonRoomOptions: HoverImageUi[];
 
   constructor() {
     super();
@@ -18,12 +18,16 @@ export class DungeonMapFrameUi extends Ui {
     backCharacter.container.position = new Vector(1, 0).subtract(buttonSize.setY(0)).add(margin.multiply(new Vector(-1, 1)));
     this.container.addChild(backCharacter.container);
 
-    let lineStart = new Vector(.3, .35);
-    let lineEnd = lineStart.flipX(1);
-    this.container.addChild(new Line(lineStart, lineEnd, Color.LIGHT_BLUE_HSL).container);
-    this.dungeonRooms = [...Array(DungeonMap.size)].map((_, i) => {
-      let ui = new HoverImageUi(heroSmallRectSize);
-      ui.container.position = lineStart.add(lineEnd.subtract(lineStart).scale(i / (DungeonMap.size - 1))).subtract(heroSmallRectSize.scale(.5));
+    this.container.addChild(new Line(DungeonMapFrameUi.getLinePoint(0), DungeonMapFrameUi.getLinePoint(DungeonMap.numRooms - 1), Color.LIGHT_BLUE_HSL).container);
+    this.dungeonRooms = [...Array(DungeonMap.numRooms)].map((_, i) => {
+      let ui = new HoverImageUi(heroLargeRectSize);
+      ui.container.position = DungeonMapFrameUi.getLinePoint(i).subtract(heroLargeRectSize.scale(.5));
+      this.container.addChild(ui.container);
+      return ui;
+    });
+
+    this.dungeonRoomOptions = [...Array(DungeonMap.numOptions)].map((_, i) => {
+      let ui = new HoverImageUi(heroLargeRectSize);
       this.container.addChild(ui.container);
       return ui;
     });
@@ -35,11 +39,20 @@ export class DungeonMapFrameUi extends Ui {
     this.container.addChild(resetButton.container);
   }
 
+  static getLinePoint(roomI: number, optionI: number = 1) {
+    let lineStart = new Vector(.2, .35);
+    let lineEnd = lineStart.flipX(1);
+    return lineStart.add(lineEnd.subtract(lineStart).scale(roomI / (DungeonMap.numRooms - 1))).add(heroLargeRectSize.add(margin).multiply(new Vector(optionI - 1, 0)));
+  }
+
   setDungeonRooms(datas: HoverImageUiData[]) {
     datas.forEach((data, i) => this.dungeonRooms[i].data = data);
   }
 
-  setOpenDungeon(index: number, item: Item[]) {
-
+  setOpenRoomOptions(roomI: number, datas: HoverImageUiData[]) {
+    this.dungeonRoomOptions.forEach((ui, optionI) => {
+      ui.data = datas[optionI];
+      ui.container.position = DungeonMapFrameUi.getLinePoint(roomI, optionI).subtract(heroLargeRectSize.scale(.5)).subtract(heroLargeRectSize.add(margin).setX(0));
+    });
   }
 }

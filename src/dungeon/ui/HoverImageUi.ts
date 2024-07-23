@@ -1,10 +1,7 @@
 // import {MapRoom} from '../../playerData/DungeonMap.js';
 import {MapRoom, MapRoomOption} from '../../playerData/DungeonMap.js';
-import {DragHandler} from '../../ui/DragHandler.js';
-import {HoverTextBox} from '../../ui/HoverTextBox.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
-import {Rect2} from '../../ui/Rect2.js';
-import {Ui} from '../../ui/Ui.js';
+import {InteractiveUi} from '../../ui/InteractiveUi.js';
 import {Picked} from '../../util/RandomPicker.js';
 import {Vector} from '../../util/Vector.js';
 import {Item} from '../Item.js';
@@ -69,30 +66,20 @@ export class HoverImageUiData {
   }
 }
 
-// todo allow disabling dragging
-// todo create a [clickable, hoverable, selectable] x [image, text] button
-export class HoverImageUi extends Ui {
+// todo rename HoverDragImageUi
+export class HoverImageUi extends InteractiveUi {
   private readonly image: ImageUi2;
-  private hoverLines: string[] = [];
 
   constructor(size: Vector) {
-    super();
-    this.container.addChild(new Rect2(size, .003, Color.LIGHT_BLUE_HSL, .004).container);
+    super({
+      outlineColor: Color.LIGHT_BLUE_HSL,
+      size,
+      hoverLines: [],
+      draggable: true,
+      dropTargetClasses: [HoverImageUi],
+    });
     this.image = new ImageUi2(size);
     this.container.addChild(this.image.container);
-
-    this.container.eventMode = 'static';
-    // todo add hover colors like `SelectableButton2`
-    // todo this pointer up doesn't work well with dragging enabled
-    this.container.on('pointerup', () => this.emit('click'));
-    this.container.on('pointermove', () => HoverTextBox.singleton.show(this.hoverLines));
-    this.container.on('pointerout', () => HoverTextBox.singleton.hide());
-
-    DragHandler.singleton.addDraggable(this);
-    DragHandler.singleton.addDropArea(this, target => {
-      if (target instanceof HoverImageUi)
-        this.emit('receive-drag', target);
-    });
   }
 
   set data(data: HoverImageUiData) {

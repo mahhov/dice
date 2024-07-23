@@ -1,6 +1,6 @@
 import {HoverTextBox} from '../../ui/HoverTextBox.js';
-import {ImageUi2} from '../../ui/ImageUi2.js';
-import {Rect2} from '../../ui/Rect2.js';
+import {ImageUi} from '../../ui/ImageUi.js';
+import {Rect} from '../../ui/Rect.js';
 import {Ui} from '../../ui/Ui.js';
 import {enumEntries} from '../../util/util.js';
 import {Vector} from '../../util/Vector.js';
@@ -75,19 +75,19 @@ export class DiceSideUiData {
 }
 
 export class DiceSideUi extends Ui {
-  private readonly image: ImageUi2;
+  private readonly image: ImageUi;
   private readonly valueUi: DiceValueUi;
-  private readonly targetImage: ImageUi2;
+  private readonly targetImage: ImageUi;
   private hoverLines: string[] = [];
 
   constructor(size: Vector) {
     super();
-    this.container.addChild(new Rect2(size, .003, Color.ORANGE_HSL, .004).container);
-    this.image = new ImageUi2(size);
+    this.container.addChild(new Rect(size, .003, Color.ORANGE_HSL, .004).container);
+    this.image = new ImageUi(size);
     this.container.addChild(this.image.container);
     this.valueUi = new DiceValueUi();
     this.container.addChild(this.valueUi.container);
-    this.targetImage = new ImageUi2(size.scale(.4));
+    this.targetImage = new ImageUi(size.scale(.4));
     this.targetImage.container.position = size.scale(.6).setY(0);
     this.container.addChild(this.targetImage.container);
 

@@ -1,7 +1,7 @@
 import * as PIXI from 'pixi.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
-import {ImageUi2} from '../../ui/ImageUi2.js';
-import {Rect2} from '../../ui/Rect2.js';
+import {ImageUi} from '../../ui/ImageUi.js';
+import {Rect} from '../../ui/Rect.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Vector} from '../../util/Vector.js';
 import {Color, heartSize, heroLargeRectSize, heroSize, heroSmallRectSize, margin} from './constants.js';
@@ -10,7 +10,7 @@ import {HoverImageUiData, InteractiveImageUi} from './InteractiveImageUi.js';
 
 export class HeroUi extends SelectableButton2 {
   readonly flowGrid: FlowGrid;
-  private readonly portraitImageButton: ImageUi2;
+  private readonly portraitImageButton: ImageUi;
   private readonly heartGrid = new FlowGrid();
   private readonly smallDiceSides: DiceSideUi[] = [];
   private readonly bigDiceSide: DiceSideUi;
@@ -23,11 +23,11 @@ export class HeroUi extends SelectableButton2 {
     this.container.addChild(this.flowGrid.container);
 
     // portrait
-    this.portraitImageButton = new ImageUi2(heroLargeRectSize);
+    this.portraitImageButton = new ImageUi(heroLargeRectSize);
     this.flowGrid.addUi(this.portraitImageButton, new Vector());
 
     // portrait outline
-    this.flowGrid.addUi(new Rect2(heroLargeRectSize, .003, Color.RED, .004), heroLargeRectSize, 0);
+    this.flowGrid.addUi(new Rect(heroLargeRectSize, .003, Color.RED, .004), heroLargeRectSize, 0);
 
     // hearts
     this.setHearts([[25, Color.NONE, Color.NONE]]);
@@ -84,7 +84,7 @@ export class HeroUi extends SelectableButton2 {
     colorCountTuples.forEach(([count, outlineColor, fillColor]) => {
       for (let j = 0; j < count; j++, i++) {
         let x = i % 5;
-        this.heartGrid.addUi(new Rect2(heartSize, .003, outlineColor, .004, fillColor), heartSize, x ? margin.x : 0);
+        this.heartGrid.addUi(new Rect(heartSize, .003, outlineColor, .004, fillColor), heartSize, x ? margin.x : 0);
         if (x === 4 && j !== 24)
           this.heartGrid.addRow(margin.y);
       }

@@ -1,18 +1,18 @@
 import {Vector} from '../util/Vector.js';
-import {Rect2} from './Rect2.js';
+import {Rect} from './Rect.js';
 import {TextUi} from './TextUi.js';
 import {Ui} from './Ui.js';
 
 export class TextBox extends Ui {
   private unclampedPosition: Vector = new Vector();
 
-  private readonly rect: Rect2;
+  private readonly rect: Rect;
   private texts: TextUi [] = [];
 
   constructor() {
     super();
 
-    this.rect = new Rect2(new Vector(), .003, '#fff', .004, '#000');
+    this.rect = new Rect(new Vector(), .003, '#fff', .004, '#000');
     this.container.addChild(this.rect.container);
     this.lines = [];
   }

@@ -1,15 +1,15 @@
 import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
-import {Button} from './Button.js';
+import {Ui} from './Ui.js';
 
-export class ImageButton extends Button {
+export class ImageUi extends Ui {
+  private readonly size: Vector;
   private texturePath_: string = '';
   private sprite?: PIXI.Sprite;
-  private margin: Vector;
 
-  constructor(position: Vector, size: Vector, margin = new Vector(.01)) {
-    super('', position, size);
-    this.margin = margin;
+  constructor(size: Vector) {
+    super();
+    this.size = size;
   }
 
   set texturePath(texturePath: string) {
@@ -25,9 +25,12 @@ export class ImageButton extends Button {
         if (this.sprite)
           this.container.removeChild(this.sprite);
         this.sprite = new PIXI.Sprite(texture);
-        this.sprite.position = this.position.add(this.margin);
-        [this.sprite.width, this.sprite.height] = this.size.subtract(this.margin.scale(2)).array;
+        [this.sprite.width, this.sprite.height] = this.size.array;
         this.container.addChild(this.sprite);
       });
+
+    this.container.eventMode = 'static';
+    this.container.on('pointermove', () => this.emit('hover'));
+    this.container.on('pointerout', () => this.emit('hover-end'));
   }
 }

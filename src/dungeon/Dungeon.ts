@@ -23,6 +23,8 @@ export class Dungeon extends Emitter {
   private selectedHero: Target = new Target();
   readonly dungeonUi;
 
+  // todo make dumb, and not rely on player data
+  // todo support dungeon map mods
   constructor(playerData: PlayerData) {
     super();
     this.dungeonUi = new DungeonUi();

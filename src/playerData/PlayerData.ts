@@ -74,5 +74,5 @@ export class PlayerData {
   }
 }
 
-// todo select dungeon difficulty
+// todo select dungeon type (e.g. onslaught, raid, cursed)
 // todo save/load/reset progress

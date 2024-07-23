@@ -4,7 +4,7 @@ import {HoverImageUiData, InteractiveImageUi} from '../../dungeon/ui/Interactive
 import {TeamUi} from '../../dungeon/ui/TeamUi.js';
 import {ItemPosition} from '../../playerData/PlayerData.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
-import {Rect2} from '../../ui/Rect2.js';
+import {Rect} from '../../ui/Rect.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
@@ -21,7 +21,7 @@ export class CharacterFrameUi extends Ui {
     startDungeonMapButton.container.position = new Vector(1, 0).subtract(buttonSize.setY(0)).add(margin.multiply(new Vector(-1, 1)));
     this.container.addChild(startDungeonMapButton.container);
 
-    let rect = new Rect2(teamRectSize, .003, Color.CYAN, .004);
+    let rect = new Rect(teamRectSize, .003, Color.CYAN, .004);
     rect.container.position = DungeonUi.panelPosition(true);
     this.container.addChild(rect.container);
 

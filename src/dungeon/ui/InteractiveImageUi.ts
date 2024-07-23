@@ -1,6 +1,6 @@
 // import {MapRoom} from '../../playerData/DungeonMap.js';
 import {MapRoom, MapRoomOption} from '../../playerData/DungeonMap.js';
-import {ImageUi2} from '../../ui/ImageUi2.js';
+import {ImageUi} from '../../ui/ImageUi.js';
 import {InteractiveUi, InteractiveUiProperties} from '../../ui/InteractiveUi.js';
 import {Picked} from '../../util/RandomPicker.js';
 import {Vector} from '../../util/Vector.js';
@@ -71,11 +71,11 @@ interface InteractiveUiPropertiesWithSize extends InteractiveUiProperties {
 }
 
 export class InteractiveImageUi extends InteractiveUi {
-  private readonly image: ImageUi2;
+  private readonly image: ImageUi;
 
   constructor(interactiveUiProperties: InteractiveUiPropertiesWithSize) {
     super(interactiveUiProperties);
-    this.image = new ImageUi2(interactiveUiProperties.size);
+    this.image = new ImageUi(interactiveUiProperties.size);
     this.container.addChild(this.image.container);
   }
 

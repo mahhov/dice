@@ -1,7 +1,7 @@
 import {Button} from '../../ui/Button.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
 import {Line} from '../../ui/Line.js';
-import {Rect2} from '../../ui/Rect2.js';
+import {Rect} from '../../ui/Rect.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
 import {TextUi} from '../../ui/TextUi.js';
 import {Ui} from '../../ui/Ui.js';
@@ -15,7 +15,7 @@ export class DungeonUi extends Ui {
   private readonly stageText: TextUi;
   private readonly nextStageButtons: Button[] = [];
   private targetLines: Line[] = [];
-  private readonly targetIndicator: Rect2;
+  private readonly targetIndicator: Rect;
 
   constructor() {
     super();
@@ -40,7 +40,7 @@ export class DungeonUi extends Ui {
 
     flowGrid.generate();
 
-    this.targetIndicator = new Rect2(heartSize, .003, Color.RED, .004);
+    this.targetIndicator = new Rect(heartSize, .003, Color.RED, .004);
     this.hideTargetIndicator();
     this.container.addChild(this.targetIndicator.container);
   }

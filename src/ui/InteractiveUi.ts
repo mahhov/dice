@@ -3,7 +3,7 @@ import {Color} from '../dungeon/ui/constants.js';
 import {Vector} from '../util/Vector.js';
 import {DragHandler} from './DragHandler.js';
 import {HoverTextBox} from './HoverTextBox.js';
-import {Rect2} from './Rect2.js';
+import {Rect} from './Rect.js';
 import {Ui} from './Ui.js';
 
 enum ClickState {
@@ -28,7 +28,7 @@ export class InteractiveUi extends Ui {
   private static readonly hoverColor = '#444';
   private static readonly downColor = '#888';
 
-  private readonly background?: Rect2;
+  private readonly background?: Rect;
 
   // For clicking
   private readonly clickable: boolean = false;
@@ -55,7 +55,7 @@ export class InteractiveUi extends Ui {
     super();
 
     if (backgroundColor || outlineColor) {
-      this.background = new Rect2(size, .003, outlineColor, .004, backgroundColor);
+      this.background = new Rect(size, .003, outlineColor, .004, backgroundColor);
       this.container.addChild(this.background.container);
     }
 

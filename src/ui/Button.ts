@@ -1,6 +1,6 @@
 import * as PIXI from 'pixi.js';
 import {Vector} from '../util/Vector.js';
-import {Rect2} from './Rect2.js';
+import {Rect} from './Rect.js';
 import {TextUi} from './TextUi.js';
 import {Ui} from './Ui.js';
 
@@ -20,7 +20,7 @@ export class Button extends Ui {
   private state_!: ButtonState;
   protected readonly position: Vector;
   protected readonly size: Vector;
-  private readonly bg: Rect2;
+  private readonly bg: Rect;
   private readonly text: TextUi;
 
   constructor(string: string, position: Vector, size: Vector, style: Partial<PIXI.TextStyle> = {fill: '#fff'}) {
@@ -28,7 +28,7 @@ export class Button extends Ui {
     this.position = position;
     this.size = size;
 
-    this.bg = new Rect2(size, .003, '#fff', .004, Button.upColor);
+    this.bg = new Rect(size, .003, '#fff', .004, Button.upColor);
     this.bg.container.position = position;
     this.container.addChild(this.bg.container);
 

@@ -1,5 +1,5 @@
 import {FlowGrid} from '../../ui/FlowGrid.js';
-import {Rect2} from '../../ui/Rect2.js';
+import {Rect} from '../../ui/Rect.js';
 import {Vector} from '../../util/Vector.js';
 import {Color} from './constants.js';
 
@@ -24,12 +24,12 @@ export class DiceValueUi extends FlowGrid {
 
   private addRect(high: boolean) {
     let size = high ? rectSize.multiply(new Vector(2, 1)) : rectSize;
-    let rect = new Rect2(size);
+    let rect = new Rect(size);
     rect.fillColor = high ? Color.BLACK : Color.BLACK;
     this.addUi(rect, size);
     this.addRow();
 
-    let whiteRect = new Rect2(whiteRectSize);
+    let whiteRect = new Rect(whiteRectSize);
     whiteRect.fillColor = Color.WHITE;
     this.addUi(whiteRect, whiteRectSize);
     this.addRow();

@@ -1,6 +1,6 @@
 import {ItemPosition} from '../../playerData/PlayerData.js';
 import {FlowGrid} from '../../ui/FlowGrid.js';
-import {Rect2} from '../../ui/Rect2.js';
+import {Rect} from '../../ui/Rect.js';
 import {Vector} from '../../util/Vector.js';
 import {Color, heroSize, margin, teamRectSize} from './constants.js';
 import {HeroUi} from './HeroUi.js';
@@ -11,7 +11,7 @@ export class TeamUi extends FlowGrid {
 
   constructor() {
     super();
-    this.addUi(new Rect2(teamRectSize, .003, Color.LIGHT_BLUE_HSL, .004), new Vector());
+    this.addUi(new Rect(teamRectSize, .003, Color.LIGHT_BLUE_HSL, .004), new Vector());
     this.generate();
   }
 

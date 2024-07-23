@@ -18,10 +18,15 @@ export class DungeonMapFrame extends Frame {
   }
 
   override init(): void {
+    let dungeonMap = this.playerData.dungeonMap;
     this.dungeonMapFrameUi = new DungeonMapFrameUi();
     this.dungeonMapFrameUi.addListener('back-character', () => this.emit('back-character'));
+    this.dungeonMapFrameUi.addListener('start-dungeon', (mapRoomOptionI: number) => {
+      dungeonMap.openRoom.pick(mapRoomOptionI);
+      this.emit('start-dungeon');
+    });
     this.dungeonMapFrameUi.addListener('reset-dungeon-map', () => {
-      this.playerData.dungeonMap.reset();
+      dungeonMap.reset();
       this.updateUi();
     });
     this.updateUi();

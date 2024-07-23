@@ -18,6 +18,12 @@ const MapRoomTitledStatPickables: Pickable<TitledStat>[] = [
       1, 5, 2, 5),
 ];
 
+enum MapRoomState {
+  COMPLETED,
+  OPEN,
+  LOCKED,
+}
+
 export class MapRoomOption {
   readonly pickedTitledStats: Picked<TitledStat>[] = [];
 
@@ -27,22 +33,28 @@ export class MapRoomOption {
 }
 
 export class MapRoom {
+  private state: MapRoomState = MapRoomState.LOCKED;
   options: MapRoomOption[] = [];
 
   get isComplete() {
-    return this.options.length === 1;
+    return this.state === MapRoomState.COMPLETED;
   }
 
   get isOpen() {
-    return this.options.length === 3;
+    return this.state === MapRoomState.OPEN;
   }
 
   open(level: number) {
+    this.state = MapRoomState.OPEN;
     this.options = [...Array(3)].map(() => new MapRoomOption(Pickable.pick(MapRoomTitledStatPickables, level)));
   }
 
   pick(index: number) {
     this.options = [this.options[index]];
+  }
+
+  complete() {
+    this.state = MapRoomState.COMPLETED;
   }
 }
 
@@ -54,8 +66,10 @@ export class DungeonMap {
   constructor() {
     this.reset();
     this.rooms[0].pick(0);
+    this.rooms[0].complete();
     this.rooms[1].open(10);
     this.rooms[1].pick(0);
+    this.rooms[1].complete();
     this.rooms[2].open(10);
   }
 

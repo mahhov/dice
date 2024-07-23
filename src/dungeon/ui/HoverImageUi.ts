@@ -70,6 +70,7 @@ export class HoverImageUiData {
 }
 
 // todo allow disabling dragging
+// todo create a [clickable, hoverable, selectable] x [image, text] button
 export class HoverImageUi extends Ui {
   private readonly image: ImageUi2;
   private hoverLines: string[] = [];
@@ -81,6 +82,9 @@ export class HoverImageUi extends Ui {
     this.container.addChild(this.image.container);
 
     this.container.eventMode = 'static';
+    // todo add hover colors like `SelectableButton2`
+    // todo this pointer up doesn't work well with dragging enabled
+    this.container.on('pointerup', () => this.emit('click'));
     this.container.on('pointermove', () => HoverTextBox.singleton.show(this.hoverLines));
     this.container.on('pointerout', () => HoverTextBox.singleton.hide());
 

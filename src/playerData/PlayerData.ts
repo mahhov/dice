@@ -31,6 +31,13 @@ export class PlayerData {
     return team;
   }
 
+  createOpponentTeam() {
+    let team = new Team();
+    for (let i = 0; i < 4; i++)
+      team.addHero(Hero.Peasant);
+    return team;
+  }
+
   createRandTeam() {
     let team = new Team();
     for (let i = 0; i < 4; i++)

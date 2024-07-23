@@ -29,7 +29,7 @@ export class Dungeon extends Emitter {
     this.dungeonUi.addListener('leave-dungeon', () => this.emit('leave-dungeon', this.stage === Stage.END_VICTORY));
 
     this.addTeam(playerData.createPlayerTeam());
-    this.addTeam(playerData.createRandTeam());
+    this.addTeam(playerData.createOpponentTeam());
 
     this.dungeonUi.addListener('next-stage', () => this.nextStage());
 

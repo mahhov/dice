@@ -28,6 +28,7 @@ export class DungeonMapFrameUi extends Ui {
 
     this.dungeonRoomOptions = [...Array(DungeonMap.numOptions)].map((_, i) => {
       let ui = new HoverImageUi(heroLargeRectSize);
+      ui.addListener('click', () => this.emit('start-dungeon', i));
       this.container.addChild(ui.container);
       return ui;
     });

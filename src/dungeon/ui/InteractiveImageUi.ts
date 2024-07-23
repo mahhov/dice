@@ -70,7 +70,7 @@ interface InteractiveUiPropertiesWithSize extends InteractiveUiProperties {
   size: Vector;
 }
 
-export class HoverImageUi extends InteractiveUi {
+export class InteractiveImageUi extends InteractiveUi {
   private readonly image: ImageUi2;
 
   constructor(interactiveUiProperties: InteractiveUiPropertiesWithSize) {
@@ -79,31 +79,35 @@ export class HoverImageUi extends InteractiveUi {
     this.container.addChild(this.image.container);
   }
 
-  set data(data: HoverImageUiData) {
-    this.image.texturePath = data.texturePath;
-    this.hoverLines = data.hoverLines;
+  static createHoverable(size: Vector) {
+    return new InteractiveImageUi({
+      outlineColor: Color.LIGHT_BLUE_HSL,
+      size,
+      hoverLines: [],
+    });
   }
-}
 
-export class DragHoverImageUi extends HoverImageUi {
-  constructor(size: Vector) {
-    super({
+  static createDraggable(size: Vector) {
+    return new InteractiveImageUi({
       outlineColor: Color.LIGHT_BLUE_HSL,
       size,
       hoverLines: [],
       draggable: true,
-      dropTargetClasses: [DragHoverImageUi],
+      dropTargetClasses: [InteractiveImageUi],
     });
   }
-}
 
-export class ClickHoverImageUi extends HoverImageUi {
-  constructor(size: Vector) {
-    super({
+  static createClickable(size: Vector) {
+    return new InteractiveImageUi({
       outlineColor: Color.LIGHT_BLUE_HSL,
       size,
       clickable: true,
       hoverLines: [],
     });
+  }
+
+  set data(data: HoverImageUiData) {
+    this.image.texturePath = data.texturePath;
+    this.hoverLines = data.hoverLines;
   }
 }

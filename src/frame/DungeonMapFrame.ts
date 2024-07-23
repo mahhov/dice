@@ -1,4 +1,4 @@
-import {HoverImageUiData} from '../dungeon/ui/DragHoverImageUi.js';
+import {HoverImageUiData} from '../dungeon/ui/InteractiveImageUi.js';
 import {PlayerData} from '../playerData/PlayerData.js';
 import {Ui} from '../ui/Ui.js';
 import {Frame} from './Frame.js';

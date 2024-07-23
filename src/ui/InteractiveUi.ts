@@ -6,10 +6,20 @@ import {HoverTextBox} from './HoverTextBox.js';
 import {Rect2} from './Rect2.js';
 import {Ui} from './Ui.js';
 
-export enum ClickState {
+enum ClickState {
   UP,
   HOVER,
   DOWN
+}
+
+export class InteractiveUiProperties {
+  backgroundColor?: PIXI.ColorSource;
+  outlineColor?: PIXI.ColorSource;
+  size?: Vector;
+  clickable?: boolean;
+  hoverLines?: string[];
+  draggable?: boolean;
+  dropTargetClasses?: any[];
 }
 
 export class InteractiveUi extends Ui {
@@ -33,24 +43,15 @@ export class InteractiveUi extends Ui {
   // For dragging
   private readonly draggable: boolean = false;
 
-  constructor(
-      {
-        backgroundColor = Color.NONE,
-        outlineColor = Color.NONE,
-        size = new Vector(),
-        clickable = false,
-        hoverLines = undefined,
-        draggable = false,
-        dropTargetClasses = [],
-      }: {
-        backgroundColor?: PIXI.ColorSource,
-        outlineColor?: PIXI.ColorSource,
-        size?: Vector,
-        clickable?: boolean,
-        hoverLines?: string[],
-        draggable?: boolean,
-        dropTargetClasses?: any[],
-      }) {
+  constructor({
+                backgroundColor = Color.NONE,
+                outlineColor = Color.NONE,
+                size = new Vector(),
+                clickable = false,
+                hoverLines = undefined,
+                draggable = false,
+                dropTargetClasses = [],
+              }: InteractiveUiProperties) {
     super();
 
     if (backgroundColor || outlineColor) {

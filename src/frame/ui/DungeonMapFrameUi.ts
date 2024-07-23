@@ -1,5 +1,5 @@
 import {buttonSize, Color, heroLargeRectSize, margin} from '../../dungeon/ui/constants.js';
-import {HoverImageUi, HoverImageUiData} from '../../dungeon/ui/HoverImageUi.js';
+import {ClickHoverImageUi, DragHoverImageUi, HoverImageUiData} from '../../dungeon/ui/DragHoverImageUi.js';
 import {DungeonMap} from '../../playerData/DungeonMap.js';
 import {Line} from '../../ui/Line.js';
 import {SelectableButton2} from '../../ui/SelectableButton2.js';
@@ -7,8 +7,8 @@ import {Ui} from '../../ui/Ui.js';
 import {Vector} from '../../util/Vector.js';
 
 export class DungeonMapFrameUi extends Ui {
-  private readonly dungeonRooms: HoverImageUi[];
-  private readonly dungeonRoomOptions: HoverImageUi[];
+  private readonly dungeonRooms: DragHoverImageUi[];
+  private readonly dungeonRoomOptions: DragHoverImageUi[];
 
   constructor() {
     super();
@@ -20,14 +20,14 @@ export class DungeonMapFrameUi extends Ui {
 
     this.container.addChild(new Line(DungeonMapFrameUi.getLinePoint(0), DungeonMapFrameUi.getLinePoint(DungeonMap.numRooms - 1), Color.LIGHT_BLUE_HSL).container);
     this.dungeonRooms = [...Array(DungeonMap.numRooms)].map((_, i) => {
-      let ui = new HoverImageUi(heroLargeRectSize);
+      let ui = new ClickHoverImageUi(heroLargeRectSize);
       ui.container.position = DungeonMapFrameUi.getLinePoint(i).subtract(heroLargeRectSize.scale(.5));
       this.container.addChild(ui.container);
       return ui;
     });
 
     this.dungeonRoomOptions = [...Array(DungeonMap.numOptions)].map((_, i) => {
-      let ui = new HoverImageUi(heroLargeRectSize);
+      let ui = new ClickHoverImageUi(heroLargeRectSize);
       ui.addListener('click', () => this.emit('start-dungeon', i));
       this.container.addChild(ui.container);
       return ui;

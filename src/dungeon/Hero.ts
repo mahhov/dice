@@ -9,7 +9,7 @@ import {Team} from './Team.js';
 import {Color} from './ui/constants.js';
 import {DiceSideUiData} from './ui/DiceSideUi.js';
 import {HeroUi} from './ui/HeroUi.js';
-import {HoverImageUiData} from './ui/HoverImageUi.js';
+import {HoverImageUiData} from './ui/DragHoverImageUi.js';
 
 export class Hero {
   private readonly baseHealth: number;

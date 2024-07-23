@@ -1,7 +1,7 @@
 // import {MapRoom} from '../../playerData/DungeonMap.js';
 import {MapRoom, MapRoomOption} from '../../playerData/DungeonMap.js';
 import {ImageUi2} from '../../ui/ImageUi2.js';
-import {InteractiveUi} from '../../ui/InteractiveUi.js';
+import {InteractiveUi, InteractiveUiProperties} from '../../ui/InteractiveUi.js';
 import {Picked} from '../../util/RandomPicker.js';
 import {Vector} from '../../util/Vector.js';
 import {Item} from '../Item.js';
@@ -66,24 +66,44 @@ export class HoverImageUiData {
   }
 }
 
-// todo rename HoverDragImageUi
+interface InteractiveUiPropertiesWithSize extends InteractiveUiProperties {
+  size: Vector;
+}
+
 export class HoverImageUi extends InteractiveUi {
   private readonly image: ImageUi2;
 
-  constructor(size: Vector) {
-    super({
-      outlineColor: Color.LIGHT_BLUE_HSL,
-      size,
-      hoverLines: [],
-      draggable: true,
-      dropTargetClasses: [HoverImageUi],
-    });
-    this.image = new ImageUi2(size);
+  constructor(interactiveUiProperties: InteractiveUiPropertiesWithSize) {
+    super(interactiveUiProperties);
+    this.image = new ImageUi2(interactiveUiProperties.size);
     this.container.addChild(this.image.container);
   }
 
   set data(data: HoverImageUiData) {
     this.image.texturePath = data.texturePath;
     this.hoverLines = data.hoverLines;
+  }
+}
+
+export class DragHoverImageUi extends HoverImageUi {
+  constructor(size: Vector) {
+    super({
+      outlineColor: Color.LIGHT_BLUE_HSL,
+      size,
+      hoverLines: [],
+      draggable: true,
+      dropTargetClasses: [DragHoverImageUi],
+    });
+  }
+}
+
+export class ClickHoverImageUi extends HoverImageUi {
+  constructor(size: Vector) {
+    super({
+      outlineColor: Color.LIGHT_BLUE_HSL,
+      size,
+      clickable: true,
+      hoverLines: [],
+    });
   }
 }

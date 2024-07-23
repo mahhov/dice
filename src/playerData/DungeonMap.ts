@@ -49,11 +49,10 @@ export class MapRoom {
 export class DungeonMap {
   static readonly numRooms = 5;
   static readonly numOptions = 3;
-  readonly rooms: MapRoom[];
+  rooms!: MapRoom[];
 
   constructor() {
-    this.rooms = [...Array(DungeonMap.numRooms)].map(() => new MapRoom());
-    this.rooms[0].open(10);
+    this.reset();
     this.rooms[0].pick(0);
     this.rooms[1].open(10);
     this.rooms[1].pick(0);
@@ -66,5 +65,10 @@ export class DungeonMap {
 
   get openRoom(): MapRoom {
     return this.rooms[this.openRoomI];
+  }
+
+  reset() {
+    this.rooms = [...Array(DungeonMap.numRooms)].map(() => new MapRoom());
+    this.rooms[0].open(10);
   }
 }

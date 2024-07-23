@@ -34,7 +34,7 @@ export class DungeonMapFrameUi extends Ui {
 
     let resetButtonSize = buttonSize.multiply(new Vector(2, 1));
     let resetButton = new SelectableButton2('Reset dungeon', resetButtonSize, Color.CYAN);
-    resetButton.addListener('click', () => this.emit('reset-dungeon'));
+    resetButton.addListener('click', () => this.emit('reset-dungeon-map'));
     resetButton.container.position = new Vector(.5, .6).subtract(resetButtonSize.scale(.5));
     this.container.addChild(resetButton.container);
   }

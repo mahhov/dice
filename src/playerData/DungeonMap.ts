@@ -56,6 +56,8 @@ export class DungeonMap {
     this.rooms[0].open(10);
     this.rooms[0].pick(0);
     this.rooms[1].open(10);
+    this.rooms[1].pick(0);
+    this.rooms[2].open(10);
   }
 
   get openRoomI(): number {

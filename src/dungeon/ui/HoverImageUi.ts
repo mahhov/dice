@@ -34,9 +34,12 @@ export class HoverImageUiData {
     return new HoverImageUiData('../resources/item.png', hoverLines);
   }
 
-  static createFromMapRoom(mapRoom: MapRoom): HoverImageUiData {
-    if (mapRoom.isComplete)
-      return new HoverImageUiData('../resources/map/completeDungeon.png', HoverImageUiData.textsWithValue(mapRoom.options[0].pickedTitledStats));
+  static createFromMapRoom(previousMapRooms: MapRoom[], mapRoom: MapRoom): HoverImageUiData {
+    if (mapRoom.isComplete) {
+      let hoverLines = HoverImageUiData.getHoverLinesForMapRoomOptions([...previousMapRooms, mapRoom]
+          .map(mapRoom => mapRoom.options[0]));
+      return new HoverImageUiData('../resources/map/completeDungeon.png', hoverLines);
+    }
 
     if (mapRoom.isOpen)
       return new HoverImageUiData('../resources/map/openDungeon.png', ['Pick a curse']);
@@ -44,9 +47,17 @@ export class HoverImageUiData {
     return new HoverImageUiData('../resources/map/lockedDungeon.png', ['Complete the previous rooms to unlock']);
   }
 
-  static createFromMapRoomOption(mapRoomOption: MapRoomOption): HoverImageUiData {
-    let hoverLines = HoverImageUiData.textsWithValue(mapRoomOption.pickedTitledStats);
+  static createFromMapRoomOption(previousMapRooms: MapRoom[], mapRoomOption: MapRoomOption): HoverImageUiData {
+    let hoverLines = HoverImageUiData.getHoverLinesForMapRoomOptions(previousMapRooms
+        .map(mapRoom => mapRoom.options[0])
+        .concat(mapRoomOption));
     return new HoverImageUiData('../resources/map/roomOption.png', hoverLines);
+  }
+
+  static getHoverLinesForMapRoomOptions(mapRoomOptions: MapRoomOption[]): string[] {
+    return mapRoomOptions
+        .map(mapRoomOption => HoverImageUiData.textsWithValue(mapRoomOption.pickedTitledStats))
+        .reduce((aggregatedHoverLines: string[], hoverLines: string[]) => [...aggregatedHoverLines, '', ...hoverLines]);
   }
 
   static textsWithValue<T extends { text: string }>(pickeds: Picked<T>[]): string[] {

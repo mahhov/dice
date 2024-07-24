@@ -1,4 +1,3 @@
-import {PlayerData} from '../playerData/PlayerData.js';
 import {Emitter} from '../util/Emitter.js';
 import {enumEntries} from '../util/util.js';
 import {EffectKeyword} from './Effect.js';
@@ -18,20 +17,18 @@ export enum Stage {
 }
 
 export class Dungeon extends Emitter {
-  private readonly teams: Team[] = [];
+  private readonly teams: [Team, Team];
   private stage: Stage = Stage.TURN_START;
   private selectedHero: Target = new Target();
   readonly dungeonUi;
 
-  // todo make dumb, and not rely on player data
-  // todo support dungeon map mods
-  constructor(playerData: PlayerData) {
+  constructor(teams: [Team, Team]) {
     super();
     this.dungeonUi = new DungeonUi();
     this.dungeonUi.addListener('leave-dungeon', () => this.emit('leave-dungeon', this.stage === Stage.END_VICTORY));
 
-    this.addTeam(playerData.createPlayerTeam());
-    this.addTeam(playerData.createOpponentTeam());
+    this.teams = teams;
+    this.teams.forEach(team => this.dungeonUi.addTeamUi(team.teamUi));
 
     this.dungeonUi.addListener('next-stage', () => this.nextStage());
 
@@ -69,11 +66,6 @@ export class Dungeon extends Emitter {
   static stageToTurnText(stage: Stage) {
     let text = enumEntries(Stage)[stage][0].replaceAll('_', ' ').toLowerCase();
     return text[0].toUpperCase() + text.slice(1);
-  }
-
-  addTeam(team: Team) {
-    this.teams.push(team);
-    this.dungeonUi.addTeamUi(team.teamUi);
   }
 
   nextStage() {

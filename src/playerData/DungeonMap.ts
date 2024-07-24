@@ -86,3 +86,5 @@ export class DungeonMap {
     this.rooms[0].open(10);
   }
 }
+
+// todo increment rooms when leaving dungeon. reset options, when abandoning/losing. open next room when winning. get reward when winning last room

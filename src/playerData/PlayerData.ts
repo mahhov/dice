@@ -38,11 +38,9 @@ export class PlayerData {
     return team;
   }
 
-  createRandTeam() {
-    let team = new Team();
-    for (let i = 0; i < 4; i++)
-      team.addHero(Hero.Rand(0, 3, 5));
-    return team;
+  createDungeonTeams(): [Team, Team] {
+    // todo incorporate map affects
+    return [this.createPlayerTeam(), this.createOpponentTeam()];
   }
 
   swapItems(position1: ItemPosition, position2: ItemPosition) {

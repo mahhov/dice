@@ -1,6 +1,6 @@
 import {Dungeon} from '../dungeon/Dungeon.js';
-import {Frame} from './Frame.js';
 import {PlayerData} from '../playerData/PlayerData.js';
+import {Frame} from './Frame.js';
 
 export class GameFrame extends Frame {
   private readonly playerData: PlayerData;
@@ -16,10 +16,10 @@ export class GameFrame extends Frame {
   }
 
   override init() {
-    this.dungeon = new Dungeon(this.playerData);
+    this.dungeon = new Dungeon(this.playerData.createDungeonTeams());
     this.dungeon.addListener('leave-dungeon', (victory: boolean) => {
       if (victory)
-        this.playerData.reward()
+        this.playerData.reward();
       this.emit('leave-dungeon');
     });
   }

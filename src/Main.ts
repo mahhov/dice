@@ -3,8 +3,8 @@ import {CharacterFrame} from './frame/CharacterFrame.js';
 import {DungeonMapFrame} from './frame/DungeonMapFrame.js';
 import {Frame} from './frame/Frame.js';
 import {GameFrame} from './frame/GameFrame.js';
-import {PlayerData} from './playerData/PlayerData.js';
 import {Input} from './input/Input.js';
+import {PlayerData} from './playerData/PlayerData.js';
 import {DragHandler} from './ui/DragHandler.js';
 import {HoverTextBox} from './ui/HoverTextBox.js';
 import {Vector} from './util/Vector.js';
@@ -51,6 +51,7 @@ class Main {
   private activateFrame(frame: Frame) {
     if (this.activeFrame)
       this.app.stage.removeChild(this.activeFrame.ui.container);
+    HoverTextBox.singleton.hide();
     this.activeFrame = frame;
     frame.init();
     this.app.stage.addChild(frame.ui.container);

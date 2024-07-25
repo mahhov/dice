@@ -34,6 +34,6 @@ export class CharacterFrame extends Frame {
 
   private updateUi() {
     this.team!.updateUi();
-    this.characterFrameUi!.setItems(this.playerData.items.map(HoverImageUiData.createFromItem));
+    this.characterFrameUi!.setItems(this.playerData.inventory.map(HoverImageUiData.createFromItem));
   }
 }

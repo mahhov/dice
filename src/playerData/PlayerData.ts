@@ -15,14 +15,14 @@ export class ItemPosition {
 
 export class PlayerData {
   readonly heroes: Hero[] = [];
-  readonly items: (Item | undefined)[] = []; // todo rename inventory
+  readonly inventory: (Item | undefined)[] = [];
   readonly dungeonMap: DungeonMap = new DungeonMap();
 
   constructor() {
     for (let i = 0; i < 4; i++)
       this.heroes.push(new Hero('../resources/hero/peasant.png', 5, [], []));
     for (let i = 0; i < 10; i++)
-      this.items.push(Item.generateItem(5));
+      this.inventory.push(Item.generateItem(5));
   }
 
   createPlayerTeam(includeMapStats: boolean) {
@@ -64,21 +64,21 @@ export class PlayerData {
     if (position.heroI >= 0)
       return this.heroes[position.heroI].items[position.itemI];
     else
-      return this.items[position.itemI];
+      return this.inventory[position.itemI];
   }
 
   private setItem(position: ItemPosition, item?: Item) {
     if (position.heroI >= 0)
       this.heroes[position.heroI].items[position.itemI] = item;
     else
-      this.items[position.itemI] = item;
+      this.inventory[position.itemI] = item;
   }
 
   reward() {
-    let itemI = this.items.indexOf(undefined);
+    let itemI = this.inventory.indexOf(undefined);
     if (itemI === -1)
-      itemI = this.items.length;
-    this.items[itemI] = Item.generateItem(5);
+      itemI = this.inventory.length;
+    this.inventory[itemI] = Item.generateItem(5);
   }
 }
 

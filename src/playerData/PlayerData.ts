@@ -4,7 +4,7 @@ import {Team} from '../dungeon/Team.js';
 import {DungeonMap} from './DungeonMap.js';
 
 export class ItemPosition {
-  readonly heroI: number; // -1 for items
+  readonly heroI: number; // -1 for inventory
   readonly itemI: number;
 
   constructor(heroI: number, itemI: number) {
@@ -15,32 +15,42 @@ export class ItemPosition {
 
 export class PlayerData {
   readonly heroes: Hero[] = [];
-  readonly items: (Item | undefined)[] = [];
+  readonly items: (Item | undefined)[] = []; // todo rename inventory
   readonly dungeonMap: DungeonMap = new DungeonMap();
 
   constructor() {
     for (let i = 0; i < 4; i++)
-      this.heroes.push(Hero.Dumb(5));
+      this.heroes.push(new Hero('../resources/hero/peasant.png', 5, [], []));
     for (let i = 0; i < 10; i++)
       this.items.push(Item.generateItem(5));
   }
 
-  createPlayerTeam() {
+  createPlayerTeam(includeMapStats: boolean) {
     let team = new Team();
-    this.heroes.forEach(hero => team.addHero(hero));
+    this.heroes.forEach(hero => {
+      hero.mapStats = includeMapStats ?
+          this.dungeonMap.allStats
+              .filter(stat => stat.isAllyTarget) : [];
+      team.addHero(hero);
+    });
     return team;
   }
 
-  createOpponentTeam() {
+  createOpponentTeam(includeMapStats: boolean) {
     let team = new Team();
-    for (let i = 0; i < 4; i++)
-      team.addHero(Hero.Peasant);
+    for (let i = 0; i < 4; i++) {
+      let hero = Hero.Peasant;
+      hero.mapStats = includeMapStats ?
+          this.dungeonMap.allStats
+              .map(stat => stat.flipTarget())
+              .filter(stat => stat.isAllyTarget) : [];
+      team.addHero(hero);
+    }
     return team;
   }
 
   createDungeonTeams(): [Team, Team] {
-    // todo incorporate map affects
-    return [this.createPlayerTeam(), this.createOpponentTeam()];
+    return [this.createPlayerTeam(true), this.createOpponentTeam(true)];
   }
 
   swapItems(position1: ItemPosition, position2: ItemPosition) {

@@ -20,7 +20,7 @@ export class CharacterFrame extends Frame {
   }
 
   override init(): void {
-    this.team = this.playerData.createPlayerTeam();
+    this.team = this.playerData.createPlayerTeam(false);
 
     this.characterFrameUi = new CharacterFrameUi();
     this.characterFrameUi.addListener('start-dungeon-map', () => this.emit('start-dungeon-map'));

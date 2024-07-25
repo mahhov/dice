@@ -23,6 +23,29 @@ export class Stat {
     this.multiply = multiply;
   }
 
+  get isAllyTarget(): boolean {
+    return this.target === StatTarget.ALLY_OUTGOING || this.target === StatTarget.ALLY_INCOMING;
+  }
+
+  flipTarget(): Stat {
+    let target = this.target;
+    switch (target) {
+      case StatTarget.ALLY_OUTGOING:
+        target = StatTarget.ENEMY_OUTGOING;
+        break;
+      case StatTarget.ALLY_INCOMING:
+        target = StatTarget.ENEMY_INCOMING;
+        break;
+      case StatTarget.ENEMY_OUTGOING:
+        target = StatTarget.ALLY_OUTGOING;
+        break;
+      case StatTarget.ENEMY_INCOMING:
+        target = StatTarget.ALLY_INCOMING;
+        break;
+    }
+    return new Stat(target, this.effectKeyword, this.add, this.multiply);
+  }
+
   scale(multiply: number): Stat {
     return new Stat(this.target, this.effectKeyword, this.add * multiply, this.multiply * multiply);
   }

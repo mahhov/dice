@@ -8,14 +8,23 @@ const MapRoomTitledStatPickables: Pickable<TitledStat>[] = [
       new TitledStat('+N to all enemy attacks',
           new Stat(StatTarget.ENEMY_OUTGOING, EffectKeyword.DAMAGE, 1, 0)),
       1, 3, 1),
-  new Pickable(
-      new TitledStat('+N to all enemy max health',
-          new Stat(StatTarget.ENEMY_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
-      1, 5, 2, 5),
-  new Pickable(
-      new TitledStat('-N to all ally max health',
-          new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.MAX_HEALTH, -1, 0)),
-      1, 5, 2, 5),
+  // todo
+  // new Pickable(
+  //     new TitledStat('+N to all enemy max health',
+  //         new Stat(StatTarget.ENEMY_INCOMING, EffectKeyword.MAX_HEALTH, 1, 0)),
+  //     1, 5, 2, 5),
+  // new Pickable(
+  //     new TitledStat('-N to all ally max health',
+  //         new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.MAX_HEALTH, -1, 0)),
+  //     1, 5, 2, 5),
+  // new Pickable(
+  //     new TitledStat('Enemies respawn once after death',
+  //         new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.MAX_HEALTH, -1, 0)),
+  //     1, 5, 2, 5),
+  // new Pickable(
+  //     new TitledStat('Enemies reflect N damage on hit',
+  //         new Stat(StatTarget.ALLY_INCOMING, EffectKeyword.MAX_HEALTH, -1, 0)),
+  //     1, 5, 2, 5),
 ];
 
 enum MapRoomState {
@@ -79,6 +88,14 @@ export class DungeonMap {
 
   get openRoom(): MapRoom {
     return this.rooms[this.openRoomI];
+  }
+
+  get allStats(): Stat[] {
+    return this.rooms
+        .filter(room => room.isComplete || room.isOpen)
+        .map(room => room.options[0].pickedTitledStats)
+        .flat()
+        .map(pickedTitledStat => pickedTitledStat.core.stat.scale(pickedTitledStat.value));
   }
 
   reset() {

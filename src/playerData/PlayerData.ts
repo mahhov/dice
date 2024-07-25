@@ -30,7 +30,8 @@ export class PlayerData {
     this.heroes.forEach(hero => {
       hero.mapStats = includeMapStats ?
           this.dungeonMap.allStats
-              .filter(stat => stat.isAllyTarget) : [];
+              .filter(stat => stat.isAllyTarget)
+              .map(stat => stat.flattenTargetToSelf()) : [];
       team.addHero(hero);
     });
     return team;
@@ -42,8 +43,8 @@ export class PlayerData {
       let hero = Hero.Peasant;
       hero.mapStats = includeMapStats ?
           this.dungeonMap.allStats
-              .map(stat => stat.flipTarget())
-              .filter(stat => stat.isAllyTarget) : [];
+              .filter(stat => !stat.isAllyTarget)
+              .map(stat => stat.flattenTargetToSelf()) : [];
       team.addHero(hero);
     }
     return team;

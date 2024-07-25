@@ -4,8 +4,8 @@ import {EffectKeyword} from './Effect.js';
 export enum StatTarget {
   SELF_OUTGOING,
   SELF_INCOMING,
-  ALLY_OUTGOING, // todo
-  ALLY_INCOMING, // todo
+  ALLY_OUTGOING,
+  ALLY_INCOMING,
   ENEMY_OUTGOING,
   ENEMY_INCOMING,
 }
@@ -27,22 +27,12 @@ export class Stat {
     return this.target === StatTarget.ALLY_OUTGOING || this.target === StatTarget.ALLY_INCOMING;
   }
 
-  flipTarget(): Stat {
-    let target = this.target;
-    switch (target) {
-      case StatTarget.ALLY_OUTGOING:
-        target = StatTarget.ENEMY_OUTGOING;
-        break;
-      case StatTarget.ALLY_INCOMING:
-        target = StatTarget.ENEMY_INCOMING;
-        break;
-      case StatTarget.ENEMY_OUTGOING:
-        target = StatTarget.ALLY_OUTGOING;
-        break;
-      case StatTarget.ENEMY_INCOMING:
-        target = StatTarget.ALLY_INCOMING;
-        break;
-    }
+  flattenTargetToSelf(): Stat {
+    let target =
+        this.target === StatTarget.SELF_OUTGOING ||
+        this.target === StatTarget.ALLY_OUTGOING ||
+        this.target === StatTarget.ENEMY_OUTGOING ?
+            StatTarget.SELF_OUTGOING : StatTarget.SELF_INCOMING;
     return new Stat(target, this.effectKeyword, this.add, this.multiply);
   }
 

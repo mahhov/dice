@@ -119,7 +119,9 @@ export class Hero {
   }
 
   private get stats(): Stat[] {
-    return this.items.flatMap(item => item?.stats || []);
+    return this.items
+        .flatMap(item => item?.stats || [])
+        .concat(this.mapStats);
   }
 
   get diceSides(): DiceSide[] {

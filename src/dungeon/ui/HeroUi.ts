@@ -9,7 +9,6 @@ import {DiceSideUi, DiceSideUiData} from './DiceSideUi.js';
 import {HoverImageUiData, InteractiveImageUi} from './InteractiveImageUi.js';
 
 export class HeroUi extends SelectableButton2 {
-  readonly flowGrid: FlowGrid;
   private readonly portraitImageButton: ImageUi;
   private readonly heartGrid = new FlowGrid();
   private readonly smallDiceSides: DiceSideUi[] = [];
@@ -19,19 +18,19 @@ export class HeroUi extends SelectableButton2 {
   constructor() {
     super('', heroSize, Color.CYAN);
 
-    this.flowGrid = new FlowGrid(margin);
-    this.container.addChild(this.flowGrid.container);
+    let flowGrid = new FlowGrid(margin);
+    this.container.addChild(flowGrid.container);
 
     // portrait
     this.portraitImageButton = new ImageUi(heroLargeRectSize);
-    this.flowGrid.addUi(this.portraitImageButton, new Vector());
+    flowGrid.addUi(this.portraitImageButton, new Vector());
 
     // portrait outline
-    this.flowGrid.addUi(new Rect(heroLargeRectSize, .003, Color.RED, .004), heroLargeRectSize, 0);
+    flowGrid.addUi(new Rect(heroLargeRectSize, .003, Color.RED, .004), heroLargeRectSize, 0);
 
     // hearts
     this.setHearts([[25, Color.NONE, Color.NONE]]);
-    this.flowGrid.addUi(this.heartGrid, this.heartGrid.size);
+    flowGrid.addUi(this.heartGrid, this.heartGrid.size);
     this.setHearts([[0, Color.NONE, Color.NONE]]);
 
     // small dice
@@ -47,25 +46,25 @@ export class HeroUi extends SelectableButton2 {
     diceSideGrid.addWhitespace(heroSmallRectSize);
     this.addSmallDiceSide(diceSideGrid);
     diceSideGrid.generate();
-    this.flowGrid.addUi(diceSideGrid, diceSideGrid.size, margin.x * 4);
+    flowGrid.addUi(diceSideGrid, diceSideGrid.size, margin.x * 4);
 
     // big dice
     this.bigDiceSide = new DiceSideUi(heroLargeRectSize);
-    this.flowGrid.addUi(this.bigDiceSide, heroLargeRectSize);
+    flowGrid.addUi(this.bigDiceSide, heroLargeRectSize);
 
     // end padding
-    this.flowGrid.addWhitespace(margin.setY(0));
+    flowGrid.addWhitespace(margin.setY(0));
 
     // items
-    this.flowGrid.addRow();
+    flowGrid.addRow();
     for (let i = 0; i < 6; i++) {
       let item = InteractiveImageUi.createDraggable(heroSmallRectSize);
       item.addListener('receive-drag', (target: InteractiveImageUi) => this.emit('move-item', target, i));
       this.items.push(item);
-      this.flowGrid.addUi(item, heroSmallRectSize);
+      flowGrid.addUi(item, heroSmallRectSize);
     }
 
-    this.flowGrid.generate();
+    flowGrid.generate();
   }
 
   private addSmallDiceSide(grid: FlowGrid) {

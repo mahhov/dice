@@ -40,10 +40,10 @@ export class DungeonMapFrameUi extends Ui {
     this.container.addChild(resetButton.container);
   }
 
-  static getLinePoint(roomI: number, optionI: number = 1) {
+  static getLinePoint(roomI: number, optionI: number = 0) {
     let lineStart = new Vector(.2, .35);
     let lineEnd = lineStart.flipX(1);
-    return lineStart.add(lineEnd.subtract(lineStart).scale(roomI / (DungeonMap.numRooms - 1))).add(heroLargeRectSize.add(margin).multiply(new Vector(optionI - 1, 0)));
+    return lineStart.add(lineEnd.subtract(lineStart).scale(roomI / (DungeonMap.numRooms - 1))).add(heroLargeRectSize.add(margin).multiply(new Vector(optionI, 0)));
   }
 
   setDungeonRooms(datas: HoverImageUiData[]) {
@@ -52,8 +52,11 @@ export class DungeonMapFrameUi extends Ui {
 
   setOpenRoomOptions(roomI: number, datas: HoverImageUiData[]) {
     this.dungeonRoomOptions.forEach((ui, optionI) => {
-      ui.data = datas[optionI];
-      ui.container.position = DungeonMapFrameUi.getLinePoint(roomI, optionI).subtract(heroLargeRectSize.scale(.5)).subtract(heroLargeRectSize.add(margin).setX(0));
+      ui.container.visible = optionI < datas.length;
+      if (ui.container.visible) {
+        ui.data = datas[optionI];
+        ui.container.position = DungeonMapFrameUi.getLinePoint(roomI, optionI - (datas.length - 1) / 2).subtract(heroLargeRectSize.scale(.5)).subtract(heroLargeRectSize.add(margin).setX(0));
+      }
     });
   }
 }

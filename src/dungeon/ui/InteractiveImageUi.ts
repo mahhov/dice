@@ -5,6 +5,7 @@ import {InteractiveUi, InteractiveUiProperties} from '../../ui/InteractiveUi.js'
 import {Picked} from '../../util/RandomPicker.js';
 import {Vector} from '../../util/Vector.js';
 import {Item} from '../Item.js';
+import {Stat} from '../Stat.js';
 import {Color} from './constants.js';
 
 export class HoverImageUiData {
@@ -26,6 +27,14 @@ export class HoverImageUiData {
       ...HoverImageUiData.textsWithValue(item.pickedTitledDiceSides),
       '',
       ...HoverImageUiData.textsWithValue(item.pickedTitledStats),
+    ];
+
+    return new HoverImageUiData('../resources/item.png', hoverLines);
+  }
+
+  static createFromStats(stats: Stat[]){
+    let hoverLines = [
+      ...HoverImageUiData.textsWithValuev(item.pickedTitledDiceSides),
     ];
 
     return new HoverImageUiData('../resources/item.png', hoverLines);

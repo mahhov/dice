@@ -318,5 +318,6 @@ export class Hero {
     this.heroUi.setBigDiceSide(DiceSideUiData.createFromDiceSide(this.rolled));
 
     this.heroUi.setItems(this.items.map(HoverImageUiData.createFromItem));
+    this.heroUi.setMapStats(HoverImageUiData.createFromItem(this.mapStats));
   }
 }

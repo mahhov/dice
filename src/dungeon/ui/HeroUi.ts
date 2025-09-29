@@ -14,6 +14,7 @@ export class HeroUi extends SelectableButton2 {
   private readonly smallDiceSides: DiceSideUi[] = [];
   private readonly bigDiceSide: DiceSideUi;
   readonly items: InteractiveImageUi[] = [];
+  readonly mapStats: InteractiveImageUi;
 
   constructor() {
     super('', heroSize, Color.CYAN);
@@ -64,6 +65,10 @@ export class HeroUi extends SelectableButton2 {
       flowGrid.addUi(item, heroSmallRectSize);
     }
 
+    // map stats
+    this.mapStats = InteractiveImageUi.createHoverable(heroSmallRectSize);
+    flowGrid.addUi(this.mapStats, heroSmallRectSize, margin.add(heroSmallRectSize).x);
+
     flowGrid.generate();
   }
 
@@ -102,5 +107,9 @@ export class HeroUi extends SelectableButton2 {
 
   setItems(datas: HoverImageUiData[]) {
     datas.forEach((data, i) => this.items[i].data = data);
+  }
+
+  setMapStats(data: HoverImageUiData) {
+    this.mapStats.data = data;
   }
 }
